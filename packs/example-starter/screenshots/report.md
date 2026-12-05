@@ -1,6 +1,6 @@
-# Simulation report: example-starter 1.0.0
+# Simulation report: example-starter 1.0.1
 
-Result: **PASSED** (simulator 1.0.0, source b823d64b382c3ad6)
+Result: **PASSED** (simulator 1.0.0, source b7bf53355508e69c)
 
 Resolutions: landscape 384x216, portrait 216x384. Sheets: columns = opaque | transparent | video1; rows = states in order.
 

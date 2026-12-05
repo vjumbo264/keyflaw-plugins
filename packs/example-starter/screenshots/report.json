@@ -3,8 +3,8 @@
   "pack": "example-starter",
   "kind": "kfplug",
   "id": "motionsalt.starter",
-  "version": "1.0.0",
-  "source_hash": "b823d64b382c3ad6",
+  "version": "1.0.1",
+  "source_hash": "b7bf53355508e69c",
   "result": "passed",
   "resolutions": [
     {

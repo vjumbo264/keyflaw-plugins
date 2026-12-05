@@ -1,7 +1,6 @@
 """Validator for .kfplug (Keyflaw plugin api 1) pack folders. Rules from skills/keyflaw-effect-builder/SKILL.md section P.
 
-Improvements over the skill's embedded kfplug_build.py (see docs/FINDINGS.md): loop bounds may be `const int`
-names, uniform declarations may carry precision qualifiers or comma lists, JSON errors carry line numbers,
+Improvements over the skill's embedded kfplug_build.py (see docs/FINDINGS.md): uniform declarations may carry precision qualifiers or comma lists, JSON errors carry line numbers,
 file/line locations map back through shared includes.
 """
 import re

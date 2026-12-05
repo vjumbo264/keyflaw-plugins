@@ -92,8 +92,9 @@ def parse_varyings(code):
 
 
 class Loop:
-    def __init__(self, pos, line, cond, bound, body_start, body_end):
+    def __init__(self, pos, line, cond, bound, body_start, body_end, literal=False):
         self.pos, self.line, self.cond, self.bound = pos, line, cond, bound
+        self.literal = literal  # True only when the bound is written as a number in the for(...) header
         self.body_start, self.body_end = body_start, body_end
         self.children = []
 
@@ -124,13 +125,14 @@ def find_loops(code):
         parts = header.split(";")
         cond = parts[1].strip() if len(parts) >= 2 else ""
         bound = None
+        literal = False
         cm = re.fullmatch(r"\w+\s*(<=|<|>=|>|!=)\s*(\w+(?:\.\d*)?)", cond)
         if cm:
             tok = cm.group(2)
             if re.fullmatch(r"\d+", tok):
-                bound = int(tok)
+                bound, literal = int(tok), True
             elif NUM_RE.match(tok):
-                bound = int(float(tok))
+                bound, literal = int(float(tok)), True
             elif tok in consts:
                 bound = consts[tok]
             elif tok in floats:
@@ -145,7 +147,7 @@ def find_loops(code):
         else:
             end = code.find(";", j)
         end = len(code) - 1 if end < 0 else end
-        loops.append(Loop(m.start(), line_of(code, m.start()), cond, bound, j, end))
+        loops.append(Loop(m.start(), line_of(code, m.start()), cond, bound, j, end, literal))
     # nest
     top = []
     for lp in loops:

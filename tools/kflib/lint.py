@@ -12,7 +12,7 @@ Rules (ids are stable; suppress one line with `// kf-lint-ignore: <rule-id> <rea
   log-guard         log()/inversesqrt() argument must be strictly positive (max(x, eps))
   normalize-guard   normalize() argument must carry an epsilon or be guarded
   sample-guard      texture2D() coordinates must be in 0..1 (clamp / fract / mirror wrap) or plain vTex
-  loop-bound        for-loop bound must be a literal or const int
+  loop-bound        for-loop bound must be a NUMERIC LITERAL (Keyflaw rejects const int names on the phone)
   loop-cap          (warn) a single loop over 64 iterations; (error) any loop over 256
   loop-total        nested loops multiply to more than 256 iterations
   loop-while        while / do loops are refused by Keyflaw
@@ -228,8 +228,11 @@ def lint_shader(relpath, raw, linemap, diags, level_override=None):
         report("loop-while", m.start(), f"'{m.group(1)}' loops are refused by Keyflaw; use for (int i = 0; i < N; i++)")
     top, loops = find_loops(code)
     for lp in loops:
-        if lp.bound is None:
-            report("loop-bound", lp.pos, f"loop bound must be a literal or 'const int' (got: for(...;{lp.cond};...))")
+        if lp.bound is None or not lp.literal:
+            report("loop-bound", lp.pos, f"loop bound must be a numeric literal such as `i < 16` (got: for(...;{lp.cond};...)). "
+                   "Keyflaw on the phone refuses const int / #define names: 'for loop condition must compare i with a constant'")
+            if lp.bound is None:
+                continue
         elif lp.bound > 256:
             report("loop-cap", lp.pos, f"loop runs {lp.bound} iterations; Keyflaw refuses more than 256")
         elif lp.bound > 64:

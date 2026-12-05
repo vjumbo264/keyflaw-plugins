@@ -101,16 +101,22 @@
       "id": "D12",
       "decision": "Example pack has no animated effect, so the GIF path is covered by a unit test (tests/test_sim.py::test_animated_effect_writes_gif) rather than the release.",
       "reason": "Keep the example simple; behaviour still verified."
+    },
+    {
+      "id": "D13",
+      "decision": "Loop bounds must be numeric literals (lint ERROR otherwise). Reverses the session-1 decision to allow const int.",
+      "reason": "Real Keyflaw rejected const-int bound: 'for loop condition must compare i with a constant' (soft_glow/pass0.frag:41)."
     }
   ],
   "known_issues": [
     "Simulator cannot run Keyflaw: orientation (vTex.y), skipped-pass output, compOctaves, expandBounds, usesNativeMotionBlur, stacking, real GPU precision are assumptions (docs/SIMULATOR_LIMITS.md). Nothing is 'confirmed on phone' until Victor sets packs/<name>/STATUS.json.",
     "Skill zip contained only SKILL.md; the SKILL.md kfplug validator bug (const-int loop bound) is fixed in tools/kflib, not upstream.",
-    "Sheets are ~450 KB each; screenshots+references are committed per pack, so repo size grows with every pack (prune old refs/screenshots only via new commits; releases are never touched)."
+    "Sheets are ~450 KB each; screenshots+references are committed per pack, so repo size grows with every pack (prune old refs/screenshots only via new commits; releases are never touched).",
+    "Phone validator is stricter than the simulator; v1.0.0 of example-starter fails to install on the phone (superseded by 1.0.1). Further phone-only errors may exist behind the first one."
   ],
   "next_steps": [
-    "Victor: import the example release on the phone, then set packs/example-starter/STATUS.json confirmed_on_phone if it works; report any difference vs the simulation (orientation, skipped pass) so SIMULATOR_LIMITS can be corrected.",
-    "Later (not now): run the real Keyflaw app in an emulator; build new effects (ask an agent: Read AGENTS.md in vjumbo264/keyflaw-plugins and build a new pack: ...)."
+    "Victor: install example-starter 1.0.1 (release example-starter-v1.0.1) and report any new Problems text so it becomes a lint rule.",
+    "Later: emulator run of the real app."
   ],
-  "last_session_note": "Session 3: simulator, workflows, example pack, release, AGENTS.md, SIMULATOR_LIMITS.md and tests (82) finished and pushed; CI, simulate and release workflows verified on GitHub Actions."
+  "last_session_note": "Session 4: fixed loop-bound rule after phone feedback, bumped example to 1.0.1; push, run CI, simulate(approve) and release on Actions."
 }

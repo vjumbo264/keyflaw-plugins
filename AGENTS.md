@@ -46,7 +46,7 @@ Edit `source/`. **Bump `version` (MAJOR.MINOR.PATCH) and, for `.kfplug`, `versio
 ## 4. Writing shaders: the rules the lint enforces (rule ids in brackets)
 - Start every shader with the 5-line `GL_FRAGMENT_PRECISION_HIGH` header, floats are `highp`. [precision-highp]
 - GLSL ES 1.00 only: `texture2D`, `varying`, `gl_FragColor`; no `#version`, `#extension`, `while`, `do`, arrays of dynamic size.
-- Loops: `for (int i = 0; i < N; i++)` with N a literal or `const int`, N <= 256; keep taps small (phones are slow). [loop-bound, loop-cap, loop-total, loop-while]
+- Loops: `for (int i = 0; i < N; i++)` with N a NUMERIC LITERAL (never a `const int` or #define name: the phone rejects it with "for loop condition must compare i with a constant"), N <= 256; keep taps small (phones are slow). [loop-bound, loop-cap, loop-total, loop-while]
 - Float literals (`1.0`, never `1`). Integers only as loop counters.
 - **Colour is premultiplied** in and out: `kfUnpremul(c)`, do colour maths, `kfPremul(rgb, a)` (`shared/premul.glsl`).
 - No `sin()` based hashes (`fract(sin(dot(..))*43758.5)`): use `shared/hash.glsl`. [hash-sin]

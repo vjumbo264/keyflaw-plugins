@@ -28,7 +28,7 @@ class LintRules(unittest.TestCase):
         self.assertIn(rule, e, d.render())
 
     def test_clean_shader(self):
-        self.ok("const int N = 8;\nvoid main(){ vec4 a = vec4(0.0); for (int i = 0; i < N; i++) { "
+        self.ok("const int N = 8;\nvoid main(){ vec4 a = vec4(0.0); for (int i = 0; i < 8; i++) { "
                 "a += texture2D(uTexture, clamp(vTex + float(i) * uTexelSize, 0.0, 1.0)); } gl_FragColor = a / float(N); }")
 
     def test_precision(self):
@@ -86,8 +86,14 @@ class LintRules(unittest.TestCase):
         self.ok("void main(){\n// kf-lint-ignore: div-guard divisor is a compile-time constant here\n"
                 "gl_FragColor = vec4(1.0 / uA); }")
 
-    def test_const_int_bound_with_float_conversion(self):
-        self.ok("const int TAPS = 20;\nvoid main(){ float s = 0.0; for (int i = 0; i < TAPS; i++) "
+    def test_const_int_bound_is_refused(self):
+        # REAL PHONE FAILURE (2026-12-05): Keyflaw said "for loop condition must compare 'i' with a constant"
+        # for `i < TAPS` with `const int TAPS = 16;`. Only numeric literals pass.
+        self.bad("const int TAPS = 20;\nvoid main(){ float s = 0.0; for (int i = 0; i < TAPS; i++) "
+                 "{ s += (float(i) + 0.5) / float(TAPS); } gl_FragColor = vec4(s); }", "loop-bound")
+
+    def test_literal_bound_with_const_for_math_is_ok(self):
+        self.ok("const int TAPS = 20;\nvoid main(){ float s = 0.0; for (int i = 0; i < 20; i++) "
                 "{ s += (float(i) + 0.5) / float(TAPS); } gl_FragColor = vec4(s); }")
 
 

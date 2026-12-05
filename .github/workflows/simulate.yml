@@ -1,0 +1,54 @@
+name: simulate
+# Run the simulator for one pack (or all) and optionally approve the result:
+#   approve=true  -> current renders become the approved references, and screenshots + report are committed.
+# The agent/owner reviews the screenshots in the run artifact (or in packs/<name>/screenshots/) before approving.
+on:
+  workflow_dispatch:
+    inputs:
+      pack: { description: "pack folder name under packs/ (empty = all)", required: false, default: "" }
+      approve: { description: "approve renders as references and commit screenshots", type: boolean, default: false }
+      update_screenshots: { description: "commit screenshots + report without approving references", type: boolean, default: true }
+permissions:
+  contents: write
+concurrency:
+  group: simulate-main
+  cancel-in-progress: false
+jobs:
+  simulate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: tools/sim/package-lock.json }
+      - name: System libraries for headless GL
+        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1 libglu1-mesa libxi6 libgles2 libegl1
+      - run: cd tools/sim && npm ci --no-audit --no-fund
+      - name: Simulate
+        id: sim
+        continue-on-error: true
+        env: { PACK: "${{ inputs.pack }}", APPROVE: "${{ inputs.approve }}" }
+        run: |
+          args=(--out sim-out --update-screenshots)
+          if [ "$APPROVE" = "true" ]; then args+=(--approve); fi
+          python3 tools/kf.py sim ${PACK:+"$PACK"} "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sim-out, path: sim-out, if-no-files-found: ignore, retention-days: 30 }
+      - name: Commit references, screenshots and reports
+        if: steps.sim.outcome == 'success' && (inputs.approve || inputs.update_screenshots)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/kf.py index
+          git add -A packs README.md
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "sim: ${{ inputs.approve && 'approve references and ' || '' }}update screenshots (${{ inputs.pack || 'all packs' }})"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi
+      - name: Fail the run if the simulation failed
+        if: steps.sim.outcome != 'success'
+        run: echo "simulation failed, see the sim-out artifact and the step log" && exit 1

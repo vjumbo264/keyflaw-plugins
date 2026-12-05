@@ -1,0 +1,56 @@
+{
+  "id": "warmth",
+  "name": "Warmth",
+  "category": "Warna",
+  "params": [
+    {
+      "id": "amount",
+      "label": "Amount",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "displayScale": 100
+    },
+    {
+      "id": "warmth",
+      "label": "Warmth",
+      "type": "scalar",
+      "default": 0,
+      "min": -1,
+      "max": 1,
+      "displayScale": 100
+    }
+  ],
+  "presets": [
+    {
+      "id": "subtle",
+      "label": "Subtle",
+      "values": {
+        "amount": 0.4,
+        "warmth": 0.4
+      }
+    },
+    {
+      "id": "strong",
+      "label": "Strong",
+      "values": {
+        "amount": 1,
+        "warmth": 1
+      }
+    }
+  ],
+  "newInstanceValues": {
+    "amount": 0.6,
+    "warmth": 0.5
+  },
+  "thumbnailValues": {
+    "amount": 1,
+    "warmth": 0.8
+  },
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

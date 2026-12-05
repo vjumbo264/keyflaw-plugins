@@ -1,0 +1,57 @@
+name: release
+# Publishes ONE immutable GitHub Release for one pack version: tag <pack>-v<version>, asset <pack id>-<version>.<ext>.
+# Never overwrites. Preconditions are enforced by `kf.py release-check` (version bump, versionCode bump,
+# CHANGELOG entry, passing + current simulation report, approved references).
+on:
+  workflow_dispatch:
+    inputs:
+      pack: { description: "pack folder name under packs/", required: true }
+permissions:
+  contents: write
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Unit tests that do not need GL
+        run: python3 -m unittest tests.test_lint tests.test_validate_kfpack tests.test_validate_kfplug
+      - name: Release rules
+        env: { PACK: "${{ inputs.pack }}" }
+        run: python3 tools/kf.py release-check "$PACK"
+      - name: Build
+        id: build
+        env: { PACK: "${{ inputs.pack }}" }
+        run: |
+          python3 tools/kf.py build "$PACK" -o dist
+          python3 tools/kf.py release-notes "$PACK" > dist/NOTES.md
+          python3 tools/kf.py release-check "$PACK" | sed -n 's/^tag: //p' > dist/TAG
+          echo "tag=$(cat dist/TAG)" >> "$GITHUB_OUTPUT"
+          ls dist
+      - name: Create the release (fails if the tag exists)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACK: ${{ inputs.pack }}
+          TAG: ${{ steps.build.outputs.tag }}
+        run: |
+          asset=$(ls dist/*.kfplug dist/*.kfpack 2>/dev/null | head -n1)
+          test -n "$asset"
+          gh release create "$TAG" "$asset" --title "$TAG" --notes-file dist/NOTES.md --target "$GITHUB_SHA"
+      - name: Regenerate the README index
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git fetch --tags --force
+          python3 tools/kf.py index
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then echo "index unchanged"; else
+            git commit -m "docs: index after ${{ steps.build.outputs.tag }}"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi

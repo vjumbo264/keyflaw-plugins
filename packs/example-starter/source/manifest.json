@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "motionsalt.starter",
+  "name": "MOTIONSALT Starter",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "MOTIONSALT",
+  "description": "Starter pack: a simple warm/cool tint and a two-pass soft glow. Reference pack for the repo.",
+  "license": "CC0-1.0",
+  "effects": [
+    "warmth",
+    "soft_glow"
+  ]
+}

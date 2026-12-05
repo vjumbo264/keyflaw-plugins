@@ -1,0 +1,47 @@
+name: ci
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "docs/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: tools/sim/package-lock.json }
+      - name: System libraries for headless GL
+        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1 libglu1-mesa libxi6 libgles2 libegl1 mesa-utils
+      - name: Install simulator dependencies
+        run: cd tools/sim && npm ci --no-audit --no-fund
+      - name: Unit tests (validator, lint, packer, simulator)
+        run: python3 -m unittest discover -s tests -t . -v
+      - name: Validate every pack (structure + portability lint)
+        run: python3 tools/kf.py validate
+      - name: Simulate every pack
+        run: python3 tools/kf.py sim --out sim-out
+      - name: Build every pack
+        run: for p in packs/*/; do python3 tools/kf.py build "$(basename "$p")" -o dist; done
+      - name: README index is up to date
+        run: |
+          python3 tools/kf.py index
+          git diff --exit-code README.md || { echo "README.md is stale: run 'python3 tools/kf.py index' and commit"; exit 1; }
+      - name: Upload simulation output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: sim-out, path: sim-out, if-no-files-found: ignore, retention-days: 14 }
+      - name: Upload built packs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist, if-no-files-found: ignore, retention-days: 14 }

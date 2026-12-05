@@ -7,14 +7,14 @@
     {
       "id": 1,
       "title": "Structure and rules (packs/, shared/, skills/, tools/, docs/, AGENTS.md)",
-      "status": "pending",
-      "notes": ""
+      "status": "in_progress",
+      "notes": "Skeleton, shared/ snippets, scaffold done; AGENTS.md + docs to finalize at end"
     },
     {
       "id": 2,
       "title": "Validator and packer (.kfpack and .kfplug, one command)",
-      "status": "pending",
-      "notes": ""
+      "status": "done",
+      "notes": "tools/kf.py validate|build; kfplug+kfpack validators with line-numbered errors; reproducible zips; 49 unit tests (python3 -m unittest discover -s tests -t .)"
     },
     {
       "id": 3,
@@ -25,8 +25,8 @@
     {
       "id": 4,
       "title": "Portability lint (highp, no sin hash, resolution-independent, guarded ops, capped loops)",
-      "status": "pending",
-      "notes": ""
+      "status": "done",
+      "notes": "tools/kflib/lint.py: 15 rule ids, kf-lint-ignore escape hatch; run as part of validate/build. Done before queue item 3 because the validator shares it."
     },
     {
       "id": 5,
@@ -56,13 +56,34 @@
       "id": "D3",
       "decision": "Skill zip contains only SKILL.md (no scripts). The validator/packers embedded in SKILL.md (kfpack_build.py, kfplug_build.py) are the format authority and will be extracted into tools/.",
       "reason": "Only file present in the upload."
+    },
+    {
+      "id": "D4",
+      "decision": "Pack source is packs/<name>/source/ (manifest.json or suite.json at its root). `//@include shared/x.glsl` is expanded at build time (\"staging\") before validation, lint, simulation and zipping, so shipped shaders are self-contained and the simulator tests exactly what ships.",
+      "reason": "Keyflaw shaders have no #include; shared reuse is a repo requirement."
+    },
+    {
+      "id": "D5",
+      "decision": "Primary format for new packs is .kfplug (official, documented pass data-flow). .kfpack stays fully supported by validator/packer/simulator.",
+      "reason": "SKILL.md section P: kfplug is official and documents multi-pass behaviour."
+    },
+    {
+      "id": "D6",
+      "decision": "Release assets are named <pack id>-<version>.<ext>; tags are <pack-folder>-v<version>; releases are immutable (release-check fails if the tag exists, version not greater, or versionCode not greater).",
+      "reason": "Version in the file name prevents Android \"(1)\" confusion; immutability requirement."
+    },
+    {
+      "id": "D7",
+      "decision": "Order of work: item 4 (lint) was built together with item 2 because validate runs lint. Item 3 (simulator) next.",
+      "reason": "Shared code path."
     }
   ],
   "known_issues": [],
   "next_steps": [
-    "Import skill into skills/keyflaw-effect-builder/",
-    "Write AGENTS.md and folder skeleton",
-    "Build tools/kf.py validator/packer"
+    "Simulator: tools/sim (Node + headless-gl), test images, passes/params/states, PNG/GIF/report, references compare",
+    "GitHub Actions: ci.yml (tests+validate+simulate), release.yml",
+    "Example pack motionsalt-starter, release, README index",
+    "Finalize AGENTS.md, docs/SIMULATOR_LIMITS.md, docs/"
   ],
-  "last_session_note": "Repo created, first commit with state files."
+  "last_session_note": "Python tooling (validate/lint/build/new/index/release-check) done and tested."
 }

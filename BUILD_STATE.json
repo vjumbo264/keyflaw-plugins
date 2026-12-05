@@ -118,5 +118,5 @@
     "Victor: install example-starter 1.0.1 (release example-starter-v1.0.1) and report any new Problems text so it becomes a lint rule.",
     "Later: emulator run of the real app."
   ],
-  "last_session_note": "Session 4: fixed loop-bound rule after phone feedback, bumped example to 1.0.1; push, run CI, simulate(approve) and release on Actions."
+  "last_session_note": "Session 4: phone rejected v1.0.0 (const int loop bound). Fixed lint+example, released example-starter-v1.0.1 (asset verified: literal bound), CI green on 4ea82a3."
 }

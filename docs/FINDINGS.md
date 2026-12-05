@@ -37,3 +37,4 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 - FIX: lint rule `loop-bound` now ERRORS unless the bound is a numeric literal (both formats, to be safe); glsl.Loop has a `literal` flag; example shader uses `i < 16`; regression test `test_const_int_bound_is_refused`; AGENTS.md updated. Example pack bumped to 1.0.1 / versionCode 2 (releases are immutable, so v1.0.0 stays as-is and is superseded).
 - LESSON: the phone's validator is stricter than GLSL ES 1.00. Rules from the real app override the simulator. Add every phone-reported message here and as a lint rule.
 - Only the first phone error is visible; further problems may appear after this one is fixed. Record them here when reported.
+- ACTIONS (session 4): ci/simulate(approve)/release all success; release example-starter-v1.0.1 asset motionsalt.starter-1.0.1.kfplug verified to contain `i < 16`. CI on main HEAD 4ea82a3 green (workflow_dispatch; bot commits do not trigger push CI).

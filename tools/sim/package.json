@@ -1,0 +1,7 @@
+{
+  "name": "keyflaw-sim",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Headless GLSL ES 1.00 simulator for Keyflaw packs (headless-gl under xvfb)",
+  "dependencies": { "gl": "8.1.6", "pngjs": "7.0.0", "gifenc": "1.0.3" }
+}

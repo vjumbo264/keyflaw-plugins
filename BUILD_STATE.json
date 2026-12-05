@@ -1,0 +1,68 @@
+{
+  "project": "keyflaw-plugins",
+  "repo": "vjumbo264/keyflaw-plugins",
+  "owner": "vjumbo264 (Victor, brand MOTIONSALT)",
+  "status": "in_progress",
+  "queue": [
+    {
+      "id": 1,
+      "title": "Structure and rules (packs/, shared/, skills/, tools/, docs/, AGENTS.md)",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "title": "Validator and packer (.kfpack and .kfplug, one command)",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "title": "Simulator on GitHub Actions (headless render, PNG/GIF/report, references, docs/SIMULATOR_LIMITS.md)",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "title": "Portability lint (highp, no sin hash, resolution-independent, guarded ops, capped loops)",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": 5,
+      "title": "Releases and auto-generated README index",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": 6,
+      "title": "Scaffold command and one example pack taken through build, simulation, screenshots, release",
+      "status": "pending",
+      "notes": ""
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "decision": "Repo created public via REST API with the owner's PAT; PAT only passed through the GH_TOKEN environment variable and a GIT_ASKPASS helper kept outside the repo.",
+      "reason": "Prompt forbids tokens in files, commits, logs, URLs."
+    },
+    {
+      "id": "D2",
+      "decision": "docs/BUILD_PROMPT.md stores the prompt with the PAT line redacted.",
+      "reason": "The prompt as received contains the live token; committing it would leak it into a public repo."
+    },
+    {
+      "id": "D3",
+      "decision": "Skill zip contains only SKILL.md (no scripts). The validator/packers embedded in SKILL.md (kfpack_build.py, kfplug_build.py) are the format authority and will be extracted into tools/.",
+      "reason": "Only file present in the upload."
+    }
+  ],
+  "known_issues": [],
+  "next_steps": [
+    "Import skill into skills/keyflaw-effect-builder/",
+    "Write AGENTS.md and folder skeleton",
+    "Build tools/kf.py validator/packer"
+  ],
+  "last_session_note": "Repo created, first commit with state files."
+}

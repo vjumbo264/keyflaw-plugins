@@ -1,0 +1,73 @@
+{
+  "simulator_version": "1.0.0",
+  "pack": "example-starter",
+  "kind": "kfplug",
+  "id": "motionsalt.starter",
+  "version": "1.0.0",
+  "source_hash": "b823d64b382c3ad6",
+  "result": "passed",
+  "resolutions": [
+    {
+      "name": "landscape",
+      "w": 384,
+      "h": 216
+    },
+    {
+      "name": "portrait",
+      "w": 216,
+      "h": 384
+    }
+  ],
+  "sheet_columns": [
+    "opaque",
+    "transparent",
+    "video1"
+  ],
+  "sheet_rows": "one row per state, in effect.states order",
+  "tolerance": {
+    "mean": 2,
+    "fraction": 0.005
+  },
+  "effects": [
+    {
+      "id": "warmth",
+      "name": "Warmth",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "newInstance",
+        "thumbnail",
+        "preset-subtle",
+        "preset-strong"
+      ],
+      "renders": 140,
+      "animated": false,
+      "failures": 0,
+      "warnings": []
+    },
+    {
+      "id": "soft_glow",
+      "name": "Soft Glow",
+      "passes": 2,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "newInstance",
+        "thumbnail",
+        "preset-dreamy",
+        "preset-highlights"
+      ],
+      "renders": 140,
+      "animated": false,
+      "failures": 0,
+      "warnings": []
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "references_compared": [],
+  "references_missing": []
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """kf.py - the one command for the keyflaw-plugins repo (Python 3.9+, stdlib only).
 
-  python3 tools/kf.py new <name> [--format kfplug|kfpack]   scaffold packs/<name>/
+  python3 tools/kf.py new <name> [--format kfplug|kfpack]   scaffold packs/<category>/<name>/
   python3 tools/kf.py validate [PACK ...] [--no-lint]       structure + portability lint (default: every pack)
   python3 tools/kf.py build PACK [-o dist]                  validate, lint, then write dist/<id>-<version>.kfplug|kfpack
   python3 tools/kf.py sim [PACK ...] [options]              headless render on test images (needs node + xvfb; see AGENTS.md)
@@ -20,7 +20,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kflib import index as kfindex, packer, release  # noqa: E402
+from kflib import index as kfindex, packer, release
+from kflib.categories import load_categories  # noqa: E402
 from kflib.common import REPO, Diags, discover_packs  # noqa: E402
 from kflib.scaffold import scaffold  # noqa: E402
 
@@ -41,7 +42,7 @@ def packs_from(args):
 
 
 def cmd_new(a):
-    d = scaffold(a.name, a.format, a.id, a.effect, a.author, a.title)
+    d = scaffold(a.name, a.format, a.id, a.effect, a.author, a.title, a.category)
     print(f"created {d.relative_to(REPO)}/  (format {a.format})")
     print("next: edit source/, then  python3 tools/kf.py validate " + a.name)
     return 0
@@ -118,6 +119,11 @@ def cmd_sim(a):
 
 
 def cmd_index(a):
+    if a.check:
+        stale = kfindex.check_index()
+        for path in stale:
+            print(f"stale or missing: {path.relative_to(REPO)}")
+        return int(bool(stale))
     path = kfindex.write_index()
     print(f"wrote {path.relative_to(REPO)}")
     return 0
@@ -175,6 +181,7 @@ def main(argv=None):
     s.add_argument("--effect")
     s.add_argument("--author", default="MOTIONSALT")
     s.add_argument("--title")
+    s.add_argument("--category", choices=[k for k, v in load_categories().items() if v["keyflaw"]], required=True)
     s.set_defaults(fn=cmd_new)
     for name, fn in (("validate", cmd_validate), ("build", cmd_build), ("sim", cmd_sim)):
         s = sub.add_parser(name)
@@ -188,9 +195,11 @@ def main(argv=None):
             s.add_argument("--out", default=str(REPO / "sim-out"))
             s.add_argument("--approve", action="store_true", help="store current renders as approved references")
             s.add_argument("--require-references", action="store_true")
-            s.add_argument("--update-screenshots", action="store_true", help="copy results into packs/<name>/screenshots/")
+            s.add_argument("--update-screenshots", action="store_true", help="copy results into packs/<category>/<name>/screenshots/")
             s.add_argument("--skip-validate", action="store_true", help="(self-tests) do not validate/lint first")
-    sub.add_parser("index").set_defaults(fn=cmd_index)
+    s = sub.add_parser("index")
+    s.add_argument("--check", action="store_true", help="check tracked indexes and metadata without updating them")
+    s.set_defaults(fn=cmd_index)
     s = sub.add_parser("release-check")
     s.add_argument("pack")
     s.add_argument("--report")

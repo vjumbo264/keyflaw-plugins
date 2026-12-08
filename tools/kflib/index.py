@@ -3,12 +3,13 @@ import json
 from pathlib import Path
 
 from . import release
-from .common import PACKS_DIR, REPO, Pack, discover_packs
+from .categories import load_categories
+from .common import PACKS_DIR, REPO, discover_packs
 
 REPO_SLUG = "vjumbo264/keyflaw-plugins"
 HEADER = """# keyflaw-plugins
 
-All Keyflaw (Keyflow) shader effect packs by **MOTIONSALT**, in one place. Every pack lives in `packs/<name>/`,
+All Keyflaw (Keyflow) shader effect packs by **MOTIONSALT**, in one place. Every pack lives in `packs/<category>/<name>/`,
 is validated, linted and rendered headlessly on GitHub Actions, and is published as an importable file on the
 [Releases](https://github.com/{slug}/releases) page.
 
@@ -24,6 +25,8 @@ is validated, linted and rendered headlessly on GitHub Actions, and is published
 **Next pack:** ask any AI agent: *"Read AGENTS.md in {slug} and build a new pack: <describe the effect>."*
 
 ## Packs
+
+{categories}
 
 {table}
 
@@ -58,49 +61,78 @@ def effect_names(pack):
     return names
 
 
+TABLE = "| Pack | Effects | Version | Preview | Status | Download |\n|---|---|---|---|---|---|\n"
+
+
+def pack_entry(pack):
+    meta = pack.meta()
+    rep_path = pack.dir / "screenshots" / "report.json"
+    try:
+        report = json.loads(rep_path.read_text(encoding="utf-8")) if rep_path.exists() else None
+    except (OSError, ValueError):
+        report = None
+    effects = effect_names(pack)
+    return {"name": meta["name"], "category": pack.dir.parent.name, "version": meta["version"],
+            "effects": [eid for eid, _ in effects], "formats": [pack.kind],
+            "status": _status(pack, meta, report)}, effects
+
+
+def row(pack, tags_fn, prefix):
+    entry, effects = pack_entry(pack)
+    ext = pack.kind
+    path = f"{prefix}/{pack.name}"
+    shot = ""
+    for eid, _ in effects:
+        file = f"screenshots/{eid}_landscape.png"
+        if (pack.dir / file).exists():
+            shot = f'<img src="{path}/{file}" width="360">'
+            break
+    tags = tags_fn(pack)
+    links = []
+    for v, t in reversed(tags):
+        asset = f"{pack.meta()['id']}-{v}.{ext}"
+        links.append(f"[{v}](https://github.com/{REPO_SLUG}/releases/download/{t}/{asset})")
+    if tags:
+        dl = f"**{links[0]}** (latest)" + (f"<br>older: {', '.join(links[1:])}" if len(links) > 1 else "")
+        if tags[-1][0] != entry['version']:
+            dl += f"<br>_source is {entry['version']}, unreleased_"
+    else:
+        dl = "not released yet"
+    eff = "<br>".join(f"{n} (`{i}`)" for i, n in effects)
+    return (f"| [{entry['name'] or pack.name}]({path}/)<br>`.{ext}` | {eff} | {entry['version']} | "
+            f"{shot} | {entry['status']} | {dl} |")
+
+
+def table(rows):
+    return TABLE + "\n".join(rows) if rows else "_No packs yet. Scaffold one with `python3 tools/kf.py new <name> --category <category>`._"
+
+
 def build_index(packs=None, tags_fn=release.pack_tags):
     packs = packs if packs is not None else discover_packs()
-    rows = []
-    for pack in packs:
-        if pack.kind is None:
-            continue
-        meta = pack.meta()
-        rep_path = pack.dir / "screenshots" / "report.json"
-        try:
-            report = json.loads(rep_path.read_text(encoding="utf-8")) if rep_path.exists() else None
-        except Exception:
-            report = None
-        ext = "kfplug" if pack.kind == "kfplug" else "kfpack"
-        effects = effect_names(pack)
-        shot = ""
-        for eid, _ in effects:
-            f = pack.dir / "screenshots" / f"{eid}_landscape.png"
-            if f.exists():
-                shot = f'<img src="packs/{pack.name}/screenshots/{eid}_landscape.png" width="360">'
-                break
-        tags = tags_fn(pack)
-        links = []
-        for v, t in reversed(tags):
-            asset = f"{meta['id']}-{v}.{ext}"
-            links.append(f"[{v}](https://github.com/{REPO_SLUG}/releases/download/{t}/{asset})")
-        latest = tags[-1][0] if tags else None
-        if not tags:
-            dl = "not released yet"
-        else:
-            dl = f"**{links[0]}** (latest)" + (f"<br>older: {', '.join(links[1:])}" if len(links) > 1 else "")
-            if latest != meta["version"]:
-                dl += f"<br>_source is {meta['version']}, unreleased_"
-        eff = "<br>".join(f"{n} (`{i}`)" for i, n in effects)
-        rows.append(f"| [{meta['name'] or pack.name}](packs/{pack.name}/)<br>`.{ext}` | {eff} | {meta['version']} | "
-                    f"{shot} | {_status(pack, meta, report)} | {dl} |")
-    if rows:
-        table = "| Pack | Effects | Version | Preview | Status | Download |\n|---|---|---|---|---|---|\n" + "\n".join(rows)
-    else:
-        table = "_No packs yet. Scaffold one with `python3 tools/kf.py new <name>`._"
-    return HEADER.format(slug=REPO_SLUG, table=table)
+    categories = " · ".join(f"[{c['name']}](packs/{slug}/)" for slug, c in load_categories().items())
+    rows = [row(p, tags_fn, p.repo_path.rsplit("/", 1)[0]) for p in packs if p.kind]
+    return HEADER.format(slug=REPO_SLUG, categories=categories, table=table(rows))
+
+
+def index_files(path=None):
+    packs = discover_packs()
+    yield Path(path or REPO / "README.md"), build_index(packs)
+    for slug, category in load_categories().items():
+        local = [p for p in packs if p.dir.parent.name == slug and p.kind]
+        listing = (table([row(p, release.pack_tags, ".") for p in local]) if category["keyflaw"] else
+                   "Not importable. See [shared GLSL](../../shared/) and [build and test tools](../../tools/).")
+        yield (PACKS_DIR / slug / "README.md", f"# {category['name']}\n\n[All categories](../../README.md)\n\n"
+               f"{listing}\n\n_Generated by `python3 tools/kf.py index`._\n")
+        for p in local:
+            yield p.dir / "pack.json", json.dumps(pack_entry(p)[0], indent=2, ensure_ascii=False) + "\n"
+
+
+def check_index():
+    return [path for path, text in index_files() if not path.is_file() or path.read_text(encoding="utf-8") != text]
 
 
 def write_index(path=None):
-    path = Path(path or REPO / "README.md")
-    path.write_text(build_index(), encoding="utf-8")
-    return path
+    for target, text in index_files(path):
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+    return Path(path or REPO / "README.md")

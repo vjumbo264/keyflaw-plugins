@@ -1,0 +1,13 @@
+{
+  "color-and-light": {"name": "Color and Light", "keyflaw": "Warna"},
+  "glow-and-lighting": {"name": "Glow and Lighting", "keyflaw": "Warna"},
+  "blur-and-sharpen": {"name": "Blur and Sharpen", "keyflaw": "Blur"},
+  "shadows": {"name": "Shadows", "keyflaw": "Stilisasi"},
+  "distortion-and-glitch": {"name": "Distortion and Glitch", "keyflaw": "Distorsi"},
+  "motion-and-transform": {"name": "Motion and Transform", "keyflaw": "Gerak"},
+  "stylize": {"name": "Stylize", "keyflaw": "Stilisasi"},
+  "masks-and-cutouts": {"name": "Masks and Cutouts", "keyflaw": "Keying"},
+  "generators": {"name": "Generators", "keyflaw": "Generator"},
+  "transitions": {"name": "Transitions", "keyflaw": "Transisi"},
+  "utilities": {"name": "Utilities", "keyflaw": null}
+}

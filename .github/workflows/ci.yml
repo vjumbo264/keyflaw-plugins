@@ -32,11 +32,9 @@ jobs:
       - name: Simulate every pack
         run: python3 tools/kf.py sim --out sim-out
       - name: Build every pack
-        run: for p in packs/*/; do python3 tools/kf.py build "$(basename "$p")" -o dist; done
-      - name: README index is up to date
-        run: |
-          python3 tools/kf.py index
-          git diff --exit-code README.md || { echo "README.md is stale: run 'python3 tools/kf.py index' and commit"; exit 1; }
+        run: python3 tools/kf.py build -o dist
+      - name: README indexes and pack metadata are up to date
+        run: python3 tools/kf.py index --check
       - name: Upload simulation output
         if: always()
         uses: actions/upload-artifact@v4

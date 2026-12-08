@@ -121,13 +121,13 @@
   "last_session_note": "Session 4: phone rejected v1.0.0 (const int loop bound). Fixed lint+example, released example-starter-v1.0.1 (asset verified: literal bound), CI green on 4ea82a3.",
   "shakes_round": {
     "status": "in progress",
-    "current_phase": "C1",
+    "current_phase": "C2",
     "queue": [
       {
         "id": "C1",
         "title": "Category system",
-        "status": "pending",
-        "notes": ""
+        "status": "awaiting CI",
+        "notes": "Migrated starter without changing its source; categories, indexes, metadata, and historical tag lookup pass local tests."
       },
       {
         "id": "C2",
@@ -160,7 +160,16 @@
         "notes": ""
       }
     ],
-    "decisions": [],
+    "decisions": [
+      {
+        "decision": "Place example-starter in color-and-light",
+        "reason": "Warmth is the lead effect; preserve the existing Blur category on soft_glow and both original releases."
+      },
+      {
+        "decision": "Keep Utilities non-importable",
+        "reason": "Shared GLSL and build tools remain at their existing stable paths."
+      }
+    ],
     "known_issues": [
       "Shakes.zip was not present in the conversation attachments or found by filename in accessible AI Drive. Only the prompt was supplied here. Individual presets, defaults, animations, and effect stacks cannot be verified from it."
     ],

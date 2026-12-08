@@ -124,12 +124,16 @@ class IncludeError(Exception):
 # ---------- packs ----------
 
 class Pack:
-    """A directory packs/<name>/ whose source/ holds manifest.json (kfplug) or suite.json (kfpack)."""
+    """A directory packs/<category>/<name>/ whose source/ holds manifest.json (kfplug) or suite.json (kfpack)."""
 
     def __init__(self, path):
         self.dir = Path(path).resolve()
         self.name = self.dir.name
         self.source = self.dir / "source"
+
+    @property
+    def repo_path(self):
+        return self.dir.relative_to(REPO).as_posix() if REPO in self.dir.parents else f"packs/{self.name}"
 
     @property
     def kind(self):
@@ -191,13 +195,36 @@ class Pack:
 
 
 def discover_packs(names=None):
-    """Return Pack objects. names: list of pack names or paths; None = every packs/*/ with a source/ folder."""
-    if names:
-        out = []
-        for n in names:
-            p = Path(n)
-            if not p.exists():
-                p = PACKS_DIR / n
-            out.append(Pack(p))
-        return out
-    return [Pack(p) for p in sorted(PACKS_DIR.iterdir()) if p.is_dir() and (p / "source").is_dir()]
+    """Discover categorized packs; explicit existing paths also work for local fixtures."""
+    if names is None:
+        from .categories import load_categories
+        categories = load_categories()
+        packs = []
+        for source in sorted(PACKS_DIR.glob("*/*/source")):
+            path = source.parent
+            if not source.is_dir():
+                continue
+            category = path.parent.name
+            if category not in categories or categories[category]["keyflaw"] is None:
+                raise SystemExit(f"{path}: pack is in an unknown or non-importable category")
+            packs.append(Pack(path))
+        for old in PACKS_DIR.glob("*/source"):
+            if old.is_dir():
+                raise SystemExit(f"{old.parent}: move this pack to packs/<category>/<name>/")
+        seen = set()
+        for p in packs:
+            if p.name in seen:
+                raise SystemExit(f"Duplicate pack slug {p.name!r}: slugs must be globally unique for tags")
+            seen.add(p.name)
+        return packs
+    available = discover_packs()
+    by_selector = {k: p for p in available for k in (p.name, p.repo_path, f"{p.dir.parent.name}/{p.name}")}
+    out = []
+    for n in names:
+        if n in by_selector:
+            out.append(by_selector[n])
+        elif (Path(n) / "source").is_dir():
+            out.append(Pack(n))
+        else:
+            raise SystemExit(f"Unknown pack: {n}")
+    return out

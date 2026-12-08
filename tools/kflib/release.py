@@ -49,6 +49,13 @@ def changelog_section(pack, version):
     return m.group(1).strip() if m else None
 
 
+def historical_manifest(pack, tag):
+    paths = git("ls-tree", "-r", "--name-only", tag, "--", "packs/").splitlines()
+    suffix = f"/{pack.name}/source/manifest.json"
+    matches = [p for p in paths if p.endswith(suffix)]
+    return git("show", f"{tag}:{matches[0]}") if len(matches) == 1 else ""
+
+
 def release_check(pack, model, report, diags=None, check_remote=True):
     """Rules every release must satisfy. Returns Diags."""
     diags = diags or Diags()
@@ -67,16 +74,18 @@ def release_check(pack, model, report, diags=None, check_remote=True):
     if higher:
         E("release-version", None, None, f"version {version} is not greater than released {max(higher, key=ver)}")
     if pack.kind == "kfplug" and tags:
-        prev = git("show", f"{tags[-1][1]}:packs/{pack.name}/source/manifest.json")
+        prev = historical_manifest(pack, tags[-1][1])
         try:
             pvc = json.loads(prev).get("versionCode")
         except Exception:
             pvc = None
-        if isinstance(pvc, int) and not (isinstance(meta["versionCode"], int) and meta["versionCode"] > pvc):
+        if not isinstance(pvc, int):
+            E("release-versioncode", None, None, f"cannot establish previous versionCode from {tags[-1][1]}")
+        elif not (isinstance(meta["versionCode"], int) and meta["versionCode"] > pvc):
             E("release-versioncode", None, None, f"versionCode must be greater than {pvc} (released in {tags[-1][1]}); "
                                                  "Keyflow refuses an install with a lower or equal code")
     if not changelog_section(pack, version):
-        E("release-changelog", f"packs/{pack.name}/CHANGELOG.md", None,
+        E("release-changelog", f"{pack.repo_path}/CHANGELOG.md", None,
           f"no '## {version}' section; describe what changed")
     if not report:
         E("release-sim", None, None, "no simulation report; run: python3 tools/kf.py sim " + pack.name)
@@ -101,4 +110,4 @@ def release_notes(pack, model, report, asset, repo_slug):
             f"**Status:** {status}\n\n"
             f"**Import:** download `{asset}` on your phone, then in Keyflaw import it "
             f"({'Settings > Plugins > Install from file' if pack.kind == 'kfplug' else 'add the pack'}).\n\n"
-            f"Source: `packs/{pack.name}/` in {repo_slug}. This release is immutable; later changes get a new tag.\n")
+            f"Source: `{pack.repo_path}/` in {repo_slug}. This release is immutable; later changes get a new tag.\n")

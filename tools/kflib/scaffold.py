@@ -1,8 +1,9 @@
-"""`kf.py new`: scaffold packs/<name>/ with a lint-clean example effect, README, CHANGELOG, test config."""
+"""`kf.py new`: scaffold packs/<category>/<name>/ with a lint-clean example effect, README, CHANGELOG, test config."""
 import json
 import re
 
 from .common import PACKS_DIR
+from .categories import load_categories
 
 SHADER_PLUG = """#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -62,12 +63,16 @@ TEST_JSON = {
 }
 
 
-def scaffold(name, fmt="kfplug", pack_id=None, effect=None, author="MOTIONSALT", title=None):
+def scaffold(name, fmt="kfplug", pack_id=None, effect=None, author="MOTIONSALT", title=None, category="color-and-light"):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,40}", name):
         raise SystemExit("pack name must be lowercase letters, digits and '-' (e.g. glitch-pack)")
-    d = PACKS_DIR / name
-    if d.exists():
-        raise SystemExit(f"packs/{name}/ already exists; pick another name (never overwrite a pack)")
+    categories = load_categories()
+    if category not in categories or categories[category]["keyflaw"] is None:
+        raise SystemExit(f"Unknown or non-importable category: {category!r}")
+    mapped = categories[category]["keyflaw"]
+    d = PACKS_DIR / category / name
+    if d.exists() or (PACKS_DIR / name).exists() or any(PACKS_DIR.glob(f"*/{name}/source")):
+        raise SystemExit(f"Pack slug {name!r} already exists; never overwrite or reuse a slug")
     title = title or name.replace("-", " ").title()
     slug = name.replace("-", "_")
     if fmt == "kfplug":
@@ -80,7 +85,7 @@ def scaffold(name, fmt="kfplug", pack_id=None, effect=None, author="MOTIONSALT",
                                      "versionCode": 1, "author": author, "description": f"{title} effects.",
                                      "license": "CC0-1.0", "effects": [effect]},
             f"source/effects/{effect}/effect.json": {
-                "id": effect, "name": title, "category": "Warna",
+                "id": effect, "name": title, "category": mapped,
                 "params": [
                     {"id": "amount", "label": "Amount", "type": "scalar", "default": 0, "min": 0, "max": 1,
                      "displayScale": 100},
@@ -98,11 +103,11 @@ def scaffold(name, fmt="kfplug", pack_id=None, effect=None, author="MOTIONSALT",
         pack_id = pack_id or f"com.{author.lower()}.{name.replace('-', '')}"
         effect = effect or f"MS_{slug}"
         files = {
-            "source/suite.json": {"id": pack_id, "name": title, "category": "Warna", "author": author,
+            "source/suite.json": {"id": pack_id, "name": title, "category": mapped, "author": author,
                                   "version": "0.1.0", "minAppVersion": "1.2.4",
                                   "description": f"{title} effects.", "effects": [effect]},
             f"source/effects/{effect}/effect.json": {
-                "id": effect, "name": title, "category": "Warna",
+                "id": effect, "name": title, "category": mapped,
                 "parameters": [
                     {"key": "amount", "label": "Amount", "type": "SCALAR", "default": 0.6, "min": 0.0, "max": 1.0,
                      "step": 0.01},
@@ -130,4 +135,7 @@ def scaffold(name, fmt="kfplug", pack_id=None, effect=None, author="MOTIONSALT",
     (d / "references").mkdir()
     (d / "screenshots" / ".gitkeep").write_text("")
     (d / "references" / ".gitkeep").write_text("")
+    (d / "pack.json").write_text(json.dumps({"name": title, "category": category, "version": "0.1.0",
+                                             "effects": [effect], "formats": [ext], "status": "needs simulation"},
+                                            ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return d

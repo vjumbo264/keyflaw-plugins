@@ -50,7 +50,7 @@ jobs:
           python3 tools/kf.py index
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md packs
           if git diff --cached --quiet; then echo "index unchanged"; else
             git commit -m "docs: index after ${{ steps.build.outputs.tag }}"
             git pull --rebase origin main && git push origin HEAD:main

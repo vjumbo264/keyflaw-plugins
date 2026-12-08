@@ -1,0 +1,13 @@
+{
+  "name": "MOTIONSALT Starter",
+  "category": "color-and-light",
+  "version": "1.0.1",
+  "effects": [
+    "soft_glow",
+    "warmth"
+  ],
+  "formats": [
+    "kfplug"
+  ],
+  "status": "passed simulation"
+}

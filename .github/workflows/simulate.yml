@@ -1,7 +1,7 @@
 name: simulate
 # Run the simulator for one pack (or all) and optionally approve the result:
 #   approve=true  -> current renders become the approved references, and screenshots + report are committed.
-# The agent/owner reviews the screenshots in the run artifact (or in packs/<name>/screenshots/) before approving.
+# The agent/owner reviews the screenshots in the run artifact (or in packs/<category>/<name>/screenshots/) before approving.
 on:
   workflow_dispatch:
     inputs:

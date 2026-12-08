@@ -13,13 +13,13 @@ def check_pack(pack, stage_dir, diags=None, do_lint=True):
     """Stage `pack` into stage_dir, validate structure and lint every shader. Returns (model|None, diags)."""
     diags = diags or Diags()
     if pack.kind is None:
-        diags.error("pack-kind", f"packs/{pack.name}/source", None,
+        diags.error("pack-kind", f"{pack.repo_path}/source", None,
                     "no manifest.json (kfplug) or suite.json (kfpack) in source/; run: python3 tools/kf.py new <name>")
         return None, diags
     try:
         linemaps = pack.stage(stage_dir)
     except IncludeError as ex:
-        diags.error("include", f"packs/{pack.name}/source", None, str(ex))
+        diags.error("include", f"{pack.repo_path}/source", None, str(ex))
         return None, diags
     mod = kfplug if pack.kind == "kfplug" else kfpack
     model = mod.validate(stage_dir, diags, linemaps)

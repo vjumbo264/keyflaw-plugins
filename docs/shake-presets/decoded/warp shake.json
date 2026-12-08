@@ -1,0 +1,2856 @@
+{
+ "chain": [
+  [
+   "ADBE Effect Parade",
+   "BCC3Ripple"
+  ],
+  [
+   "ADBE End of path sentinel"
+  ]
+ ],
+ "popups": {
+  "BCC3Ripple-0014": [
+   "Off",
+   "On",
+   "Super Twirl",
+   "Hyper Twirl"
+  ],
+  "BCC3Ripple-0015": [
+   "Sine",
+   "Triangle",
+   "Square",
+   "Sawtooth",
+   "Circle",
+   "Semicircle",
+   "Uncircle",
+   "Half Sine",
+   "Spectrum 1",
+   "Spectrum 2",
+   "Spectrum 3",
+   "Spectrum 4",
+   "Spectrum 5",
+   "Spectrum 6",
+   "Spectrum 7",
+   "Spectrum 8",
+   "Spectrum 9",
+   "Spectrum 10",
+   "Spectrum 11",
+   "Spectrum 12",
+   "Spectrum 13",
+   "Spectrum 14"
+  ],
+  "BCC3Ripple-0019": [
+   "Low",
+   "Normal",
+   "Super"
+  ],
+  "BCC3Ripple-0032": [
+   "Normal",
+   "Lighten",
+   "Darken",
+   "Multiply",
+   "Screen",
+   "Difference",
+   "Lighter",
+   "Darker",
+   "Scale Multiply",
+   "Scale Screen",
+   "Difference X 2",
+   "Difference X 4",
+   "Add",
+   "Subtract",
+   "Overlay",
+   "Soft Light",
+   "Hard Light",
+   "Hue",
+   "Saturation",
+   "Color",
+   "Lightness",
+   "Transparency",
+   "Opacity"
+  ],
+  "BCC3Ripple-0036": [
+   "No Pin",
+   "Pin Edges",
+   "Pin Center",
+   "(-",
+   "Pin Left",
+   "Pin Top",
+   "Pin Right",
+   "Pin Bottom",
+   "(-",
+   "Pin Horiz",
+   "Pin Vertical"
+  ],
+  "BCC3Ripple-11010055": [
+   "Off",
+   "On",
+   "Mask Unchosen Pixels",
+   "View Matte Source"
+  ],
+  "BCC3Ripple-11010067": [
+   "Off",
+   "Shape - Mocha Spline",
+   "Shape - Egg",
+   "Shape - Oval",
+   "Shape - Circle",
+   "Shape - Rectangle",
+   "Gradient - Circle",
+   "Gradient - Rectangle",
+   "Gradient - Linear",
+   "Gradient - Linear Double Edge",
+   "Clock Wipe",
+   "AE Host Mask"
+  ],
+  "BCC3Ripple-11010059": [
+   "Use All",
+   "Choose Single",
+   "Choose by Name"
+  ],
+  "BCC3Ripple-11010061": [
+   "Anything",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "Mask"
+  ],
+  "BCC3Ripple-11010095": [
+   "None",
+   "Luma",
+   "Red",
+   "Green",
+   "Blue",
+   "Alpha",
+   "Key"
+  ],
+  "BCC3Ripple-11010097": [
+   "Levels",
+   "Threshold",
+   "Range"
+  ],
+  "BCC3Ripple-0986": [
+   "Off",
+   "On",
+   "View Chosen Pixels",
+   "Mask Unchosen Pixels",
+   "View Matte Source"
+  ],
+  "BCC3Ripple-0955": [
+   "All",
+   "Inside Rectangle",
+   "Outside Rectangle",
+   "Inside Oval",
+   "Outside Oval",
+   "Distance to Point",
+   "Distance to Edge",
+   "Clock Wipe",
+   "Linear Gradient",
+   "Distance to Line",
+   "Distance to Effect Center"
+  ],
+  "BCC3Ripple-0963": [
+   "None",
+   "Luma",
+   "Red",
+   "Green",
+   "Blue",
+   "Alpha",
+   "Saturation",
+   "Hue",
+   "Lightness",
+   "RGB Diff",
+   "Legacy HSL Diff",
+   "Legacy Chroma Diff",
+   "Legacy Hue Diff",
+   "HSL Diff",
+   "Chroma Diff",
+   "Hue Diff"
+  ],
+  "BCC3Ripple-0965": [
+   "Levels",
+   "Threshold",
+   "Range"
+  ],
+  "BCC3Ripple-3016": [
+   "Mixed",
+   "Left Only",
+   "Right Only"
+  ],
+  "BCC3Ripple-3172": [
+   "Yes",
+   "No",
+   "Only in Draft Mode",
+   "With Black Background"
+  ],
+  "BCC3Ripple-3021": [
+   "Unused",
+   "Radius",
+   "Wave Height",
+   "Wave Width",
+   "Phase",
+   "Perpendicular Height",
+   "Light Level"
+  ],
+  "BCC3Ripple-3086": [
+   "Replace Value",
+   "Add to Value",
+   "Subtract from Value"
+  ],
+  "BCC3Ripple-3031": [
+   "Custom",
+   "0 to Current Value",
+   "Current Value to 0",
+   "0 to Max",
+   "Max to 0",
+   "Min to Max",
+   "Max to Min",
+   "Current Value to Max",
+   "Max to Current Value",
+   "Current Value to Min",
+   "Min to Current Value"
+  ],
+  "BCC3Ripple-3091": [
+   "Unused (Immediate)",
+   "Linear",
+   "Quadratic Hard",
+   "Quadradic Soft",
+   "Sustain",
+   "Build Up to Max",
+   "Build Up Indefinitely"
+  ],
+  "BCC3Ripple-3126": [
+   "Box Percentage",
+   "Max Frequency",
+   "Toggle ON/OFF"
+  ],
+  "BCC3Ripple-3022": [
+   "Unused",
+   "Radius",
+   "Wave Height",
+   "Wave Width",
+   "Phase",
+   "Perpendicular Height",
+   "Light Level"
+  ],
+  "BCC3Ripple-3087": [
+   "Replace Value",
+   "Add to Value",
+   "Subtract from Value"
+  ],
+  "BCC3Ripple-3032": [
+   "Custom",
+   "0 to Current Value",
+   "Current Value to 0",
+   "0 to Max",
+   "Max to 0",
+   "Min to Max",
+   "Max to Min",
+   "Current Value to Max",
+   "Max to Current Value",
+   "Current Value to Min",
+   "Min to Current Value"
+  ],
+  "BCC3Ripple-3092": [
+   "Unused (Immediate)",
+   "Linear",
+   "Quadratic Hard",
+   "Quadradic Soft",
+   "Sustain",
+   "Build Up to Max",
+   "Build Up Indefinitely"
+  ],
+  "BCC3Ripple-3127": [
+   "Box Percentage",
+   "Max Frequency",
+   "Toggle ON/OFF",
+   "Link to Sampler from Apply Options A"
+  ],
+  "BCC3Ripple-3023": [
+   "Unused",
+   "Radius",
+   "Wave Height",
+   "Wave Width",
+   "Phase",
+   "Perpendicular Height",
+   "Light Level"
+  ],
+  "BCC3Ripple-3088": [
+   "Replace Value",
+   "Add to Value",
+   "Subtract from Value"
+  ],
+  "BCC3Ripple-3033": [
+   "Custom",
+   "0 to Current Value",
+   "Current Value to 0",
+   "0 to Max",
+   "Max to 0",
+   "Min to Max",
+   "Max to Min",
+   "Current Value to Max",
+   "Max to Current Value",
+   "Current Value to Min",
+   "Min to Current Value"
+  ],
+  "BCC3Ripple-3093": [
+   "Unused (Immediate)",
+   "Linear",
+   "Quadratic Hard",
+   "Quadradic Soft",
+   "Sustain",
+   "Build Up to Max",
+   "Build Up Indefinitely"
+  ],
+  "BCC3Ripple-3128": [
+   "Box Percentage",
+   "Max Frequency",
+   "Toggle ON/OFF",
+   "Link to Sampler from Apply Options A"
+  ],
+  "BCC3Ripple-3189": [
+   "32",
+   "64",
+   "128",
+   "256",
+   "512",
+   "1028"
+  ]
+ },
+ "params": [
+  {
+   "match": "BCC3Ripple-0000",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0001",
+   "name": "Effect Presets & Docs",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0002",
+   "name": "Correct Non-Square Pixels",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0047",
+   "name": "Process Alpha Only",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0003",
+   "name": "Radius",
+   "static": [
+    550.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 2000.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0004",
+   "name": "Center Point",
+   "static": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0005",
+   "name": "Height",
+   "static": [
+    45.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0006",
+   "name": "Perpendicular Height",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0007",
+   "name": "Wave Width",
+   "static": null,
+   "min": 2.0,
+   "max": 200.0,
+   "keyframes": [
+    {
+     "time_raw": 8953000,
+     "interp_in_out": [
+      2,
+      2
+     ],
+     "value": 115.0
+    },
+    {
+     "time_raw": 8964000,
+     "interp_in_out": [
+      2,
+      2
+     ],
+     "value": 1000.0
+    }
+   ]
+  },
+  {
+   "match": "BCC3Ripple-0008",
+   "name": "Speed",
+   "static": [
+    0.6,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -14.999984741210938,
+   "max": 15.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0009",
+   "name": "Phase",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0010",
+   "name": "Inside Radius",
+   "static": [
+    500.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 2000.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0011",
+   "name": "Falloff",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -99.99998474121094,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0012",
+   "name": "Chaos",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0014",
+   "name": "Twirl",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0015",
+   "name": "WaveForm",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0016",
+   "name": "Chaos Wave",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 1.0,
+   "max": 14.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0017",
+   "name": "Chaos Blend",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0018",
+   "name": "Wave Distortion",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -99.99998474121094,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0019",
+   "name": "Intensity",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0020",
+   "name": "Stretch",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -9.999984741210938,
+   "max": 10.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0021",
+   "name": "Stretch Angle",
+   "static": [
+    90.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0022",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0025",
+   "name": "Light Level",
+   "static": [
+    15.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 400.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0023",
+   "name": "Light",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0026",
+   "name": "Light Color",
+   "static": [
+    255.0,
+    255.0,
+    255.0,
+    192.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0027",
+   "name": "Light Width",
+   "static": [
+    40.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0028",
+   "name": "Light Focus",
+   "static": [
+    30.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -99.99998474121094,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0029",
+   "name": "Light Angle",
+   "static": [
+    90.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0030",
+   "name": "Light Elevation",
+   "static": [
+    75.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0031",
+   "name": "Ambient Light",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0032",
+   "name": "Apply Mode",
+   "static": [
+    13.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0033",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0035",
+   "name": "Pinning",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0036",
+   "name": "Pin",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0037",
+   "name": "Pin Width",
+   "static": [
+    50.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 1.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0038",
+   "name": "Pin Point 1",
+   "static": [
+    0.16666666666666666,
+    0.16666666666666666,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0039",
+   "name": "Point 1 Strength",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -0.9999847412109375,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0040",
+   "name": "Point 1 Range",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 320.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0041",
+   "name": "Point 1 Center %",
+   "static": [
+    25.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0042",
+   "name": "Pin Point 2",
+   "static": [
+    0.5,
+    0.5,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0043",
+   "name": "Point 2 Strength",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -0.9999847412109375,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0044",
+   "name": "Point 2 Range",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 320.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0045",
+   "name": "Point 2 Center %",
+   "static": [
+    25.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0046",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010050",
+   "name": "PixelChooser / Mocha",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010055",
+   "name": "PixelChooser",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010153",
+   "name": "View Mask / Matte",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010068",
+   "name": "Mocha Mask / Track",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010052",
+   "name": "Presets",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010065",
+   "name": "Mask",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010057",
+   "name": "PC Mask Intensity",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -300.0,
+   "max": 300.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010067",
+   "name": "Shape",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010125",
+   "name": "Mocha Data0",
+   "static": [],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010092",
+   "name": "Feather",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010081",
+   "name": "Invert Mask",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010059",
+   "name": "Use AE Host Mask",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010060",
+   "name": "Select Host Mask",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010061",
+   "name": "Name Starts With",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010062",
+   "name": "Host Mask Offset",
+   "static": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010143",
+   "name": "Lock to Effect Center",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010069",
+   "name": "Center",
+   "static": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010078",
+   "name": "Master Scale",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010073",
+   "name": "Scale X",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010074",
+   "name": "Scale Y",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010083",
+   "name": "Gradient Start",
+   "static": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010085",
+   "name": "Gradient Distance",
+   "static": [
+    25.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010086",
+   "name": "Gradation",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010090",
+   "name": "Stretch",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -200.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010087",
+   "name": "Start Angle",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010088",
+   "name": "End Angle",
+   "static": [
+    30.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010091",
+   "name": "Rotation",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010126",
+   "name": "Egg Balance",
+   "static": [
+    45.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -89.99998474121094,
+   "max": 90.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010127",
+   "name": "Rotate Around Shape Center",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010066",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010093",
+   "name": "Matte",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010149",
+   "name": "PC Matte Intensity",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -300.0,
+   "max": 300.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010095",
+   "name": "Channel",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010096",
+   "name": "Matte Layer",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010097",
+   "name": "Matte Type",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010154",
+   "name": "Pre Smoothing Amount",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010161",
+   "name": "Preserve Contrast",
+   "static": [
+    90.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010098",
+   "name": "Black Level",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -49.99998474121094,
+   "max": 150.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010099",
+   "name": "White Level",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -49.99998474121094,
+   "max": 150.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010100",
+   "name": "Threshold",
+   "static": [
+    50.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -49.99998474121094,
+   "max": 150.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010101",
+   "name": "Range From",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -49.99998474121094,
+   "max": 150.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010102",
+   "name": "Range To",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -49.99998474121094,
+   "max": 150.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010105",
+   "name": "Softness",
+   "static": [
+    8.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010144",
+   "name": "Color A",
+   "static": [
+    255.0,
+    170.0,
+    140.0,
+    130.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010145",
+   "name": "Color B",
+   "static": [
+    255.0,
+    210.0,
+    150.0,
+    140.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010146",
+   "name": "Hue Softness",
+   "static": [
+    25.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010147",
+   "name": "Saturation Softness",
+   "static": [
+    25.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010148",
+   "name": "Luma Softness",
+   "static": [
+    30.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010150",
+   "name": "Clip Black",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010151",
+   "name": "Clip White",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010152",
+   "name": "Gamma",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 10.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010108",
+   "name": "Choke",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -19.999984741210938,
+   "max": 20.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010107",
+   "name": "Blur",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010109",
+   "name": "Invert Matte",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010094",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010058",
+   "name": "Render Legacy PixelChooser",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-11010051",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0986",
+   "name": "Legacy PixelChooser",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0988",
+   "name": "PC Intensity",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -300.0,
+   "max": 300.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0989",
+   "name": "Mask",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0955",
+   "name": "Shape",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0956",
+   "name": "Point 1",
+   "static": [
+    0.5,
+    0.5,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0957",
+   "name": "Point 2",
+   "static": [
+    0.9500000000000001,
+    0.9500000000000001,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0958",
+   "name": "From",
+   "static": [
+    -49.99998474121094,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -99.99998474121094,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0959",
+   "name": "To",
+   "static": [
+    30.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -99.99998474121094,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0982",
+   "name": "Scale",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0961",
+   "name": "Stretch/Direction",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -200.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0960",
+   "name": "Region Blend",
+   "static": [
+    10.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0962",
+   "name": "Reverse Range",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0963",
+   "name": "Channel",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0964",
+   "name": "Matte Layer",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0965",
+   "name": "Type",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0966",
+   "name": "Black/Threshold/From",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -99.99998474121094,
+   "max": 400.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0967",
+   "name": "White/To",
+   "static": [
+    255.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -99.99998474121094,
+   "max": 400.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0968",
+   "name": "Matte Softness",
+   "static": [
+    20.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 255.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0969",
+   "name": "Color",
+   "static": [
+    255.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0970",
+   "name": "Blur Matte",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0971",
+   "name": "Choke Matte",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -19.999984741210938,
+   "max": 20.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-0972",
+   "name": "Invert Matte",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3236",
+   "name": "Enable Beat Reactor",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3001",
+   "name": "Beat Reactor",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-10092915",
+   "name": "Beat Reactor Preset",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3233",
+   "name": "placeholder",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3171",
+   "name": "Host Sound Layer",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3234",
+   "name": "placeholder",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3235",
+   "name": "placeholder",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-10158088",
+   "name": "Hidden",
+   "static": [
+    0.100006103515625,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 30000.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3016",
+   "name": "Channel",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3011",
+   "name": "Delay (sec)",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -0.9999847412109375,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3172",
+   "name": "Show Graph",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3021",
+   "name": "Apply Parameter A",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3111",
+   "name": "Audio Apply Options A",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3086",
+   "name": "Effect on Parameter",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3031",
+   "name": "Output Range",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3036",
+   "name": "Output Min",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -200.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3041",
+   "name": "Output Max",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -200.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3081",
+   "name": "Apply Strength (%)",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3091",
+   "name": "Falloff",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3096",
+   "name": "Falloff Time (sec)",
+   "static": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 3.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3126",
+   "name": "Sampler",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3141",
+   "name": "Sampler Corner 1",
+   "static": [
+    0.0,
+    0.3333333333333333,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3156",
+   "name": "Sampler Corner 2",
+   "static": [
+    0.3333333333333333,
+    0.6666666666666666,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3116",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3022",
+   "name": "Apply Parameter B",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3112",
+   "name": "Audio Apply Options B",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3087",
+   "name": "Effect on Parameter",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3032",
+   "name": "Output Range",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3037",
+   "name": "Output Min",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -200.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3042",
+   "name": "Output Max",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -200.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3082",
+   "name": "Apply Strength (%)",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3092",
+   "name": "Falloff",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3097",
+   "name": "Falloff Time (sec)",
+   "static": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 3.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3127",
+   "name": "Sampler",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3142",
+   "name": "Sampler Corner 1",
+   "static": [
+    0.07333333333333333,
+    0.3333333333333333,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3157",
+   "name": "Sampler Corner 2",
+   "static": [
+    0.4066666666666666,
+    0.6666666666666666,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3117",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3023",
+   "name": "Apply Parameter C",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3113",
+   "name": "Audio Apply Options C",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3088",
+   "name": "Effect on Parameter",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3033",
+   "name": "Output Range",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3038",
+   "name": "Output Min",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -200.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3043",
+   "name": "Output Max",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -200.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3083",
+   "name": "Apply Strength (%)",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 200.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3093",
+   "name": "Falloff",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3098",
+   "name": "Falloff Time (sec)",
+   "static": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 3.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3128",
+   "name": "Sampler",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3143",
+   "name": "Sampler Corner 1",
+   "static": [
+    0.14666666666666667,
+    0.3333333333333333,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3158",
+   "name": "Sampler Corner 2",
+   "static": [
+    0.48,
+    0.6666666666666666,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3118",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3190",
+   "name": "Audio Spectrum Options",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3189",
+   "name": "Freq Resolution",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3184",
+   "name": "Scale (%)",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 500.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3181",
+   "name": "Sub-Bass (%)",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 500.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3180",
+   "name": "Bass (%)",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 500.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3182",
+   "name": "Mid-Range (%)",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 500.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3183",
+   "name": "Treble (%)",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 500.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3186",
+   "name": "Low Cutoff dB",
+   "static": [
+    -49.99998474121094,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -119.99998474121094,
+   "max": -9.999984741210938,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3187",
+   "name": "Min Freq (Hz)",
+   "static": [
+    20.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 20000.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3188",
+   "name": "Max Freq (Hz)",
+   "static": [
+    2000.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 20000.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3185",
+   "name": "Smoothness (%)",
+   "static": [
+    5.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3191",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3004",
+   "name": "Audio Graph Options",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3192",
+   "name": "Graph Opacity",
+   "static": [
+    50.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3173",
+   "name": "Graph Top Left Corner",
+   "static": [
+    0.003333333333333333,
+    0.003333333333333333,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3176",
+   "name": "Graph Bottom Right Corner",
+   "static": [
+    0.6599999999999999,
+    0.6599999999999999,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3005",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "BCC3Ripple-3002",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Effect Mask Opacity",
+   "name": "-_0_/-",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Force CPU GPU",
+   "name": "-_0_/-",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  }
+ ]
+}

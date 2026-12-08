@@ -1,0 +1,296 @@
+{
+ "chain": [
+  [
+   "ADBE Effect Parade",
+   "ADBE Turbulent Displace"
+  ],
+  [
+   "ADBE End of path sentinel"
+  ]
+ ],
+ "popups": {
+  "ADBE Turbulent Displace-0001": [
+   "Turbulent",
+   "Bulge",
+   "Twist",
+   "(-",
+   "Turbulent Smoother",
+   "Bulge Smoother",
+   "Twist Smoother",
+   "(-",
+   "Vertical Displacement",
+   "Horizontal Displacement",
+   "Cross Displacement"
+  ],
+  "ADBE Turbulent Displace-0012": [
+   "None",
+   "(-",
+   "Pin All",
+   "Pin Horizontal",
+   "Pin Vertical",
+   "Pin Left",
+   "Pin Right",
+   "Pin Top",
+   "Pin Bottom",
+   "(-",
+   "Pin All Locked",
+   "Pin Horizontal Locked",
+   "Pin Vertical Locked",
+   "Pin Left Locked",
+   "Pin Right Locked",
+   "Pin Top Locked",
+   "Pin Bottom Locked"
+  ],
+  "ADBE Turbulent Displace-0014": [
+   "Low",
+   "High"
+  ]
+ },
+ "params": [
+  {
+   "match": "ADBE Turbulent Displace-0000",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0001",
+   "name": "Displacement",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0002",
+   "name": "Amount",
+   "static": null,
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": [
+    {
+     "time_raw": 8954000,
+     "interp_in_out": [
+      2,
+      2
+     ],
+     "value": 85.0
+    },
+    {
+     "time_raw": 8965000,
+     "interp_in_out": [
+      2,
+      2
+     ],
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "match": "ADBE Turbulent Displace-0003",
+   "name": "Size",
+   "static": null,
+   "min": 5.0,
+   "max": 400.0,
+   "keyframes": [
+    {
+     "time_raw": 8954000,
+     "interp_in_out": [
+      1,
+      1
+     ],
+     "value": 87.0
+    },
+    {
+     "time_raw": 8965000,
+     "interp_in_out": [
+      1,
+      1
+     ],
+     "value": 299.0
+    }
+   ]
+  },
+  {
+   "match": "ADBE Turbulent Displace-0004",
+   "name": "Offset (Turbulence)",
+   "static": [
+    0.33333333333333337,
+    0.3333333333333333,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0005",
+   "name": "Complexity",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 1.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0006",
+   "name": "Evolution",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0007",
+   "name": "Evolution Options",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0008",
+   "name": "Cycle Evolution",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0009",
+   "name": "Cycle (in Revolutions)",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 1.0,
+   "max": 30.0,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0010",
+   "name": "Random Seed",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1000.0,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0011",
+   "name": "Random Seed",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0012",
+   "name": "Pinning",
+   "static": [
+    3.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0013",
+   "name": "Resize Layer",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Turbulent Displace-0014",
+   "name": "Antialiasing for Best Quality",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Effect Mask Opacity",
+   "name": "-_0_/-",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Force CPU GPU",
+   "name": "-_0_/-",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  }
+ ]
+}

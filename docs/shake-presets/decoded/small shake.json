@@ -1,0 +1,1156 @@
+{
+ "chain": [
+  [
+   "ADBE Effect Parade",
+   "S_Shake"
+  ],
+  [
+   "ADBE End of path sentinel"
+  ]
+ ],
+ "popups": {
+  "S_Shake-0001": [
+   "Normal",
+   "Twitchy",
+   "Jumpy"
+  ],
+  "S_Shake-0530": [
+   "Union",
+   "Intersect",
+   "Mocha Only"
+  ],
+  "S_Shake-0057": [
+   "No",
+   "Tile",
+   "Reflect"
+  ],
+  "S_Shake-0058": [
+   "No",
+   "Tile",
+   "Reflect"
+  ],
+  "S_Shake-0079": [
+   "All Opaque",
+   "Normal",
+   "As Premult"
+  ],
+  "S_Shake-0540": [
+   "Luma",
+   "Alpha"
+  ]
+ },
+ "params": [
+  {
+   "match": "S_Shake-0000",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0239",
+   "name": "Load Preset",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0238",
+   "name": "Save Preset",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0002",
+   "name": "Mask from Layer",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0235",
+   "name": "Mask from Path",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0001",
+   "name": "Style",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0520",
+   "name": "mocha",
+   "static": [],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0241",
+   "name": "Edit Mocha",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0250",
+   "name": "Mocha",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0521",
+   "name": "Blur Mocha",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 96.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0522",
+   "name": "Mocha Opacity",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0523",
+   "name": "Invert Mocha",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0524",
+   "name": "Resize Mocha",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0525",
+   "name": "Resize Rel X",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0526",
+   "name": "Resize Rel Y",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 2.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0527",
+   "name": "Shift Mocha X",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -3840.0,
+   "max": 3840.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0528",
+   "name": "Shift Mocha Y",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -3840.0,
+   "max": 3840.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0531",
+   "name": "Bypass Mocha",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0529",
+   "name": "Show Mocha Only",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0530",
+   "name": "Combine Masks",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0251",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0050",
+   "name": "Amplitude",
+   "static": null,
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": [
+    {
+     "time_raw": 18000,
+     "interp_in_out": [
+      2,
+      2
+     ],
+     "value": 2.0
+    },
+    {
+     "time_raw": 29000,
+     "interp_in_out": [
+      2,
+      2
+     ],
+     "value": 2.0
+    }
+   ]
+  },
+  {
+   "match": "S_Shake-0051",
+   "name": "Frequency",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0999908447265625,
+   "max": 30.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0052",
+   "name": "Phase",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -5.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0110",
+   "name": "Stillness",
+   "static": [
+    0.6999969482421875,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0111",
+   "name": "Twitch Frequency",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0999908447265625,
+   "max": 30.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0113",
+   "name": "Drift",
+   "static": [
+    0.29998779296875,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0114",
+   "name": "Center Bias",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0053",
+   "name": "Z Dist",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0999908447265625,
+   "max": 2.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0054",
+   "name": "Motion Blur",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0055",
+   "name": "Mo Blur Length",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0056",
+   "name": "Seed",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0057",
+   "name": "Wrap X",
+   "static": [
+    3.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0058",
+   "name": "Wrap Y",
+   "static": [
+    3.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0252",
+   "name": "X Shake",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0059",
+   "name": "X Rand Amp",
+   "static": [
+    11.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 960.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0060",
+   "name": "X Rand Freq",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0061",
+   "name": "X Wave Amp",
+   "static": [
+    13.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 960.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0062",
+   "name": "X Wave Freq",
+   "static": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0063",
+   "name": "X Phase",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -5.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0253",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0254",
+   "name": "Y Shake",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0064",
+   "name": "Y Rand Amp",
+   "static": [
+    5.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 960.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0065",
+   "name": "Y Rand Freq",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0066",
+   "name": "Y Wave Amp",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 960.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0067",
+   "name": "Y Wave Freq",
+   "static": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0068",
+   "name": "Y Phase",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -5.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0255",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0256",
+   "name": "Z Shake",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0069",
+   "name": "Z Rand Amp",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 960.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0070",
+   "name": "Z Rand Freq",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0071",
+   "name": "Z Wave Amp",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 960.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0072",
+   "name": "Z Wave Freq",
+   "static": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0073",
+   "name": "Z Phase",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -5.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0257",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0258",
+   "name": "Tilt Shake",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0074",
+   "name": "Tilt Rand Amp",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 90.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0075",
+   "name": "Tilt Rand Freq",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0076",
+   "name": "Tilt Wave Amp",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 90.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0077",
+   "name": "Tilt Wave Freq",
+   "static": [
+    0.5,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0078",
+   "name": "Tilt Phase",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -5.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0259",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0260",
+   "name": "Channels",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0100",
+   "name": "Red Amplitude",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0101",
+   "name": "Green Amplitude",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0102",
+   "name": "Blue Amplitude",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0103",
+   "name": "Red Phase",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -0.0999908447265625,
+   "max": 0.0999908447265625,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0104",
+   "name": "Green Phase",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -0.0999908447265625,
+   "max": 0.0999908447265625,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0105",
+   "name": "Blue Phase",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -0.0999908447265625,
+   "max": 0.0999908447265625,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0106",
+   "name": "RGB Randomness",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0107",
+   "name": "RGB Frequency",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0999908447265625,
+   "max": 30.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0261",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0079",
+   "name": "Opacity",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0540",
+   "name": "Mask Use",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0541",
+   "name": "Blur Mask",
+   "static": [
+    12.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 960.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0542",
+   "name": "Invert Mask",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0262",
+   "name": "Crop Input",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0502",
+   "name": "Crop Left",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1920.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0503",
+   "name": "Crop Right",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1920.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0504",
+   "name": "Crop Top",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1920.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0505",
+   "name": "Crop Bottom",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1920.0,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0263",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "S_Shake-0249",
+   "name": "Help",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Effect Mask Opacity",
+   "name": "-_0_/-",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Force CPU GPU",
+   "name": "-_0_/-",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  }
+ ]
+}

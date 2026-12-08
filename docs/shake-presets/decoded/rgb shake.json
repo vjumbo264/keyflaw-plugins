@@ -1,0 +1,1000 @@
+{
+ "chain": [
+  [
+   "ADBE Effect Parade",
+   "Videocopilot Twitch"
+  ],
+  [
+   "ADBE End of path sentinel"
+  ]
+ ],
+ "popups": {
+  "Videocopilot Twitch-0015": [
+   "Mirror",
+   "Tile",
+   "Ignore",
+   "Expand"
+  ],
+  "Videocopilot Twitch-0037": [
+   "None",
+   "Normal",
+   "Screen",
+   "Add",
+   "Multiply",
+   "Overlay"
+  ],
+  "Videocopilot Twitch-0068": [
+   "Brighter",
+   "Darker",
+   "Both"
+  ],
+  "Videocopilot Twitch-0055": [
+   "Both",
+   "Forward Only",
+   "Backward Only"
+  ]
+ },
+ "params": [
+  {
+   "match": "Videocopilot Twitch-0000",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0002",
+   "name": "Amount",
+   "static": null,
+   "min": 0.0,
+   "max": 500.0,
+   "keyframes": [
+    {
+     "time_raw": 0,
+     "interp_in_out": [
+      2,
+      2
+     ],
+     "value": 100.0
+    },
+    {
+     "time_raw": 10240,
+     "interp_in_out": [
+      2,
+      2
+     ],
+     "value": 0.0
+    }
+   ]
+  },
+  {
+   "match": "Videocopilot Twitch-0001",
+   "name": "speed",
+   "static": [
+    150.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 500.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0064",
+   "name": "Enable",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0007",
+   "name": "Blur",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0004",
+   "name": "Color",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0005",
+   "name": "Light",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0006",
+   "name": "Scale",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0008",
+   "name": "Slide",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0009",
+   "name": "Time",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0065",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0066",
+   "name": "Behaviour",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0010",
+   "name": "Ease In",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0011",
+   "name": "Ease Out",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0015",
+   "name": "Border",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0013",
+   "name": "Show Twitch Only",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0016",
+   "name": "Seed",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 999.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0063",
+   "name": "Randomize Minimum",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0067",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0012",
+   "name": "Operator Controls",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0033",
+   "name": "Blur",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0034",
+   "name": "Blur Amount",
+   "static": [
+    50.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0035",
+   "name": "Blur Twitches [sec]",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0039",
+   "name": "Blur Tint",
+   "static": [
+    255.0,
+    255.0,
+    255.0,
+    255.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0040",
+   "name": "Blur Holdout",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0059",
+   "name": "Blur Holdout Sharpness",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 5.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0041",
+   "name": "Blur Boost",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 500.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0036",
+   "name": "Blur Opacity",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0037",
+   "name": "Blur Transfer Mode",
+   "static": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0038",
+   "name": "Blur Aspect",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -1.0,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0060",
+   "name": "Use Lens Blur",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0042",
+   "name": "Unique Blur Seed",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 999.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0043",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0017",
+   "name": "Color",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0018",
+   "name": "Color Amount",
+   "static": [
+    50.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0019",
+   "name": "Color Twitches [sec]",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0003",
+   "name": "Colorize",
+   "static": [
+    255.0,
+    255.0,
+    162.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0020",
+   "name": "Color Randomize",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0021",
+   "name": "Unique Color Seed",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 999.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0022",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0023",
+   "name": "Light",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0024",
+   "name": "Light Amount",
+   "static": [
+    25.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0025",
+   "name": "Light Twitches [sec]",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0068",
+   "name": "Light Behaviour",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0026",
+   "name": "Unique Light Seed",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 999.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0027",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0028",
+   "name": "Scale",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0029",
+   "name": "Scale Amount",
+   "static": [
+    50.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0030",
+   "name": "Scale Twitches [sec]",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0078",
+   "name": "Scale Origin",
+   "static": [
+    0.5,
+    0.5,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0079",
+   "name": "Scale Origin Randomize",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0082",
+   "name": "Scale Motion Blur",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0031",
+   "name": "Unique Scale Seed",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 999.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0032",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0044",
+   "name": "Slide",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0045",
+   "name": "Slide Amount",
+   "static": [
+    20.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0046",
+   "name": "Slide Twitches [sec]",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0049",
+   "name": "Slide Direction",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0061",
+   "name": "Slide Spread",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0062",
+   "name": "Slide Tendency",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": -1.0,
+   "max": 1.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0077",
+   "name": "Slide RGB Split",
+   "static": [
+    78.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0014",
+   "name": "Slide Motion Blur",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0050",
+   "name": "Unique Slide Seed",
+   "static": [
+    253.99999999999994,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 999.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0051",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0052",
+   "name": "Time",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0056",
+   "name": "Time Amount",
+   "static": [
+    50.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0054",
+   "name": "Time Twitches [sec]",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 50.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0055",
+   "name": "Time Direction",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0053",
+   "name": "Unique Time Seed",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 999.0,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0057",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "Videocopilot Twitch-0058",
+   "name": "",
+   "static": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Effect Mask Opacity",
+   "name": "-_0_/-",
+   "static": [
+    100.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 100.0,
+   "keyframes": null
+  },
+  {
+   "match": "ADBE Force CPU GPU",
+   "name": "-_0_/-",
+   "static": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "min": null,
+   "max": null,
+   "keyframes": null
+  }
+ ]
+}

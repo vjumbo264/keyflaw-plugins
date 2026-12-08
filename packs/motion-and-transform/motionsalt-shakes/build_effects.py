@@ -242,8 +242,8 @@ make("ms_twitch", "MS Twitch Shake", "Gerak", TWITCH, P_TWITCH, vals(P_TWITCH, "
      vals(P_TWITCH, "rgb_shake", envMode=0))
 make("ms_dissolve_shake", "MS Dissolve Shake", "Gerak", SHD, P_DISS, vals(P_DISS, "shake_3"),
      vals(P_DISS, "shake_3", dissolve=35, dissolveEnd=35))
-make("ms_turbulent_shake", "MS Turbulent Shake", "Distorsi", TURB, P_TURB, vals(P_TURB, "turbulent_2"),
-     vals(P_TURB, "turbulent_2", amount=70))
+make("ms_turbulent_shake", "MS Turbulent Shake", "Distorsi", TURB, P_TURB, vals(P_TURB, "turbulent_2", evolutionSpeed=2),
+     vals(P_TURB, "turbulent_2", amount=70, evolutionSpeed=2))
 make("ms_warp_shake", "MS Warp Shake", "Distorsi", WARP, P_WARP, vals(P_WARP, "warp_shake", morphTime=0.01),
      vals(P_WARP, "warp_shake", morphTime=0.01))
 

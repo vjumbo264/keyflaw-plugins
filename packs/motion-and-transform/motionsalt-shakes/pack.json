@@ -12,5 +12,5 @@
   "formats": [
     "kfplug"
   ],
-  "status": "needs simulation"
+  "status": "passed simulation"
 }

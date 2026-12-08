@@ -12,16 +12,4 @@ Resolutions: landscape 384x216, portrait 216x384. Sheets: columns = opaque | tra
 | ms_turbulent_shake | 1 | 212 | yes | default, min, max, newInstance, thumbnail, preset-turbulent_2, preset-xenoz_style, preset-trurb_shake, stress | 0 |
 | ms_warp_shake | 1 | 172 | yes | default, min, max, newInstance, thumbnail, preset-warp_shake, stress | 0 |
 
-## Missing approved references
-- ms_shake_landscape.png
-- ms_shake_portrait.png
-- ms_twitch_landscape.png
-- ms_twitch_portrait.png
-- ms_dissolve_shake_landscape.png
-- ms_dissolve_shake_portrait.png
-- ms_turbulent_shake_landscape.png
-- ms_turbulent_shake_portrait.png
-- ms_warp_shake_landscape.png
-- ms_warp_shake_portrait.png
-
 What the simulator cannot verify: see docs/SIMULATOR_LIMITS.md.

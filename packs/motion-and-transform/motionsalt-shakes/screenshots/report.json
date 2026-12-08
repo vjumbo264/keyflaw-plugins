@@ -133,16 +133,5 @@
   "failures": [],
   "warnings": [],
   "references_compared": [],
-  "references_missing": [
-    "ms_shake_landscape.png",
-    "ms_shake_portrait.png",
-    "ms_twitch_landscape.png",
-    "ms_twitch_portrait.png",
-    "ms_dissolve_shake_landscape.png",
-    "ms_dissolve_shake_portrait.png",
-    "ms_turbulent_shake_landscape.png",
-    "ms_turbulent_shake_portrait.png",
-    "ms_warp_shake_landscape.png",
-    "ms_warp_shake_portrait.png"
-  ]
+  "references_missing": []
 }

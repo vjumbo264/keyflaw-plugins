@@ -121,7 +121,7 @@
   "last_session_note": "Session 4: phone rejected v1.0.0 (const int loop bound). Fixed lint+example, released example-starter-v1.0.1 (asset verified: literal bound), CI green on 4ea82a3.",
   "shakes_round": {
     "status": "in progress",
-    "current_phase": "C3",
+    "current_phase": "C4",
     "queue": [
       {
         "id": "C1",
@@ -138,26 +138,26 @@
       {
         "id": "C3",
         "title": "Shared building blocks",
-        "status": "pending",
-        "notes": ""
+        "status": "awaiting CI",
+        "notes": "Shared GLSL implemented; local lint and nested fingerprint tests passed. Actions exercises real GLSL via synthetic fixture. Integration into actual shake packs blocked on C4."
       },
       {
         "id": "C4",
         "title": "Convert shakes",
-        "status": "pending",
-        "notes": ""
+        "status": "blocked",
+        "notes": "No binaries to recover the requested per-preset defaults or behavior; no guessed pack shipped. Provisional behavior and format constraints documented in MAPPING.md."
       },
       {
         "id": "C5",
         "title": "Verify",
-        "status": "pending",
-        "notes": ""
+        "status": "blocked",
+        "notes": "No converted effects to simulate/review; shared fixture is not an AE fidelity test. Simulator limitations appended."
       },
       {
         "id": "C6",
         "title": "Build and release",
-        "status": "pending",
-        "notes": ""
+        "status": "blocked",
+        "notes": "No verified conversion or release asset. Existing starter releases remain untouched."
       }
     ],
     "decisions": [
@@ -172,6 +172,10 @@
       {
         "decision": "Identify Twitch as a candidate, not a verified match",
         "reason": "The public documentation matches distinctive control names but cannot identify per-file match names, disabled effects, or stack order."
+      },
+      {
+        "decision": "Hold the pack release until source presets are available",
+        "reason": "Named presets and exact defaults are required; inferred settings and single-input substitutes do not verify fidelity."
       }
     ],
     "known_issues": [
@@ -181,6 +185,10 @@
       "tag": null,
       "urls": []
     },
-    "last_updated": "2026-12-08"
+    "last_updated": "2026-12-08",
+    "next_steps": [
+      "Provide Shakes.zip containing the 11 .ffx files as a private attachment, not a public repo commit.",
+      "Inspect and diff the actual files, finalize mappings, build and simulate the converted pack, then publish only a verified artifact."
+    ]
   }
 }

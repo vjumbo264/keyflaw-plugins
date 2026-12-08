@@ -154,8 +154,21 @@ class Pack:
                 "name": d.get("name"), "description": d.get("description"), "author": d.get("author")}
 
     def source_hash(self):
-        """Hash of everything that affects simulation output: source tree, test.json, expanded shared files, sim version."""
+        """Fingerprint the source tree, test config and transitive GLSL includes."""
         h = hashlib.sha256()
+
+        def add_dependencies(text, depth=0):
+            if depth >= MAX_INCLUDE_DEPTH:
+                return
+            for line in text.split("\n"):
+                match = INCLUDE_RE.match(line)
+                if not match or not match.group(1).startswith("shared/"):
+                    continue
+                include = (REPO / match.group(1)).resolve()
+                if (REPO / "shared").resolve() in include.parents and include.is_file():
+                    content = include.read_bytes()
+                    h.update(content)
+                    add_dependencies(content.decode("utf-8", errors="replace"), depth + 1)
         files = sorted(p for p in self.source.rglob("*") if p.is_file())
         for p in files:
             h.update(p.relative_to(self.source).as_posix().encode())
@@ -163,10 +176,7 @@ class Pack:
             h.update(p.read_bytes())
             h.update(b"\0")
             if p.suffix in (".frag", ".glsl"):
-                for line in p.read_text(encoding="utf-8", errors="replace").split("\n"):
-                    m = INCLUDE_RE.match(line)
-                    if m and (REPO / m.group(1)).is_file():
-                        h.update((REPO / m.group(1)).read_bytes())
+                add_dependencies(p.read_text(encoding="utf-8", errors="replace"))
         t = self.dir / "test.json"
         if t.exists():
             h.update(b"test.json\0" + t.read_bytes())

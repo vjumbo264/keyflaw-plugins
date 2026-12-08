@@ -33,3 +33,7 @@ regress against an approved render**. It does **not** prove an effect works or l
 - `blank-output`: output max alpha == 0 or max colour == 0 in the 8-bit render. A legitimately blank state (e.g. brightness at minimum) must be listed in `allowBlank`.
 - `reference-mismatch`: contact sheet vs approved sheet; also fires when the sheet size changes (a state/param was added) - re-approve after reviewing.
 - Premultiplied check, animation-static check and pass-setting notes are warnings only.
+
+## MOTIONSALT Shakes: additional checks needed
+
+The shared-motion test exercises a synthetic fixture, not a conversion of the `.ffx` presets. The simulator can compare generated images and catch compile errors, nonfinite values and blank output; it cannot validate After Effects match names, animation curves, proprietary random sequences or visual parity. A spatial blur or a shader shutter integration reuses the current video texture; this is not proof of Keyflaw's native temporal blur or that preview matches export. Neither expanded geometry nor native shutter timing is certified by these tests. Verify layer sizes, preview and export, installation/literal loop handling, and performance on the actual phone separately.

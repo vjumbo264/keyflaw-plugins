@@ -3,8 +3,8 @@
   "pack": "motionsalt-shakes",
   "kind": "kfplug",
   "id": "motionsalt.shakes",
-  "version": "2.0.0",
-  "source_hash": "ee2d2c25f0baf45a",
+  "version": "2.1.0",
+  "source_hash": "c75e693a3f7d1e10",
   "result": "passed",
   "resolutions": [
     {
@@ -39,9 +39,13 @@
         "max",
         "stress",
         "half",
-        "hit-active"
+        "hit-active",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 152,
+      "renders": 232,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -58,9 +62,13 @@
         "max",
         "stress",
         "half",
-        "hit-active"
+        "hit-active",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 152,
+      "renders": 232,
       "animated": true,
       "failures": 0,
       "warnings": []
@@ -75,9 +83,13 @@
         "max",
         "stress",
         "half",
-        "hit-active"
+        "hit-active",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 152,
+      "renders": 232,
       "animated": true,
       "failures": 0,
       "warnings": []
@@ -91,12 +103,18 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 132,
+      "renders": 212,
       "animated": true,
       "failures": 0,
-      "warnings": []
+      "warnings": [
+        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+      ]
     },
     {
       "id": "rgb_shake",
@@ -108,9 +126,13 @@
         "max",
         "stress",
         "half",
-        "hit-active"
+        "hit-active",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 152,
+      "renders": 232,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -126,12 +148,18 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 132,
+      "renders": 212,
       "animated": true,
       "failures": 0,
-      "warnings": []
+      "warnings": [
+        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+      ]
     },
     {
       "id": "build_up_shake",
@@ -143,9 +171,13 @@
         "max",
         "stress",
         "half",
-        "hit-active"
+        "hit-active",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 152,
+      "renders": 232,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -161,12 +193,18 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 132,
+      "renders": 212,
       "animated": true,
       "failures": 0,
-      "warnings": []
+      "warnings": [
+        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+      ]
     },
     {
       "id": "turbulent_2",
@@ -177,12 +215,18 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 132,
+      "renders": 212,
       "animated": true,
       "failures": 0,
-      "warnings": []
+      "warnings": [
+        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+      ]
     },
     {
       "id": "xenoz_style_turb",
@@ -194,9 +238,13 @@
         "max",
         "stress",
         "half",
-        "hit-active"
+        "hit-active",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 152,
+      "renders": 232,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -213,9 +261,13 @@
         "max",
         "stress",
         "half",
-        "hit-active"
+        "hit-active",
+        "mb-strong",
+        "mb-off",
+        "short-1s",
+        "never-settles"
       ],
-      "renders": 152,
+      "renders": 232,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -230,11 +282,27 @@
       "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
     },
     {
+      "effect": "small_shake",
+      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+    },
+    {
       "effect": "rgb_shake",
       "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
     },
     {
+      "effect": "small_constent_shake",
+      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+    },
+    {
       "effect": "build_up_shake",
+      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+    },
+    {
+      "effect": "warp_shake",
+      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+    },
+    {
+      "effect": "turbulent_2",
       "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
     },
     {

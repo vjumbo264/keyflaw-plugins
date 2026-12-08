@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "motionsalt.shakes",
+  "name": "MOTIONSALT Shakes",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "MOTIONSALT",
+  "description": "Shake presets rebuilt as Keyflaw effects: Sapphire-style shake, dissolve shake, Twitch-style slide/RGB shakes, turbulent displace and ripple warp.",
+  "license": "CC0-1.0",
+  "effects": [
+    "ms_shake",
+    "ms_twitch",
+    "ms_dissolve_shake",
+    "ms_turbulent_shake",
+    "ms_warp_shake"
+  ]
+}

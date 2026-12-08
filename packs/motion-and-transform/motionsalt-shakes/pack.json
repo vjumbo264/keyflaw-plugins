@@ -1,0 +1,12 @@
+{
+  "name": "MOTIONSALT Shakes",
+  "category": "motion-and-transform",
+  "version": "0.1.0",
+  "effects": [
+    "ms_shake"
+  ],
+  "formats": [
+    "kfplug"
+  ],
+  "status": "needs simulation"
+}

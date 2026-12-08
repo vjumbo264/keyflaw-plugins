@@ -1,0 +1,529 @@
+{
+  "id": "ms_twitch",
+  "name": "MS Twitch Shake",
+  "category": "Gerak",
+  "params": [
+    {
+      "id": "amount",
+      "label": "Amount (%)",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 500,
+      "group": "Twitch"
+    },
+    {
+      "id": "speed",
+      "label": "Speed (%)",
+      "type": "scalar",
+      "default": 100,
+      "min": 0,
+      "max": 500,
+      "group": "Twitch"
+    },
+    {
+      "id": "seed",
+      "label": "Seed",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 999,
+      "group": "Twitch"
+    },
+    {
+      "id": "randMin",
+      "label": "Randomize Minimum (%)",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "group": "Twitch"
+    },
+    {
+      "id": "border",
+      "label": "Border",
+      "type": "choice",
+      "options": [
+        "Mirror",
+        "Tile",
+        "Ignore",
+        "Expand"
+      ],
+      "default": 0,
+      "group": "Twitch"
+    },
+    {
+      "id": "slideOn",
+      "label": "Slide",
+      "type": "bool",
+      "default": 1,
+      "group": "Slide"
+    },
+    {
+      "id": "slideAmount",
+      "label": "Slide Amount (%)",
+      "type": "scalar",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "group": "Slide"
+    },
+    {
+      "id": "slideTwitches",
+      "label": "Slide Twitches (per s)",
+      "type": "scalar",
+      "default": 1,
+      "min": 0,
+      "max": 50,
+      "group": "Slide"
+    },
+    {
+      "id": "slideAngle",
+      "label": "Slide Direction (deg)",
+      "type": "scalar",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "group": "Slide"
+    },
+    {
+      "id": "slideSpread",
+      "label": "Slide Spread",
+      "type": "scalar",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "group": "Slide",
+      "displayScale": 100
+    },
+    {
+      "id": "slideTendency",
+      "label": "Slide Tendency",
+      "type": "scalar",
+      "default": 0,
+      "min": -1,
+      "max": 1,
+      "group": "Slide",
+      "displayScale": 100
+    },
+    {
+      "id": "rgbSplit",
+      "label": "Slide RGB Split (%)",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "group": "Slide"
+    },
+    {
+      "id": "slideBlur",
+      "label": "Slide Motion Blur (%)",
+      "type": "scalar",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "group": "Slide"
+    },
+    {
+      "id": "slideSeed",
+      "label": "Unique Slide Seed",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 999,
+      "group": "Slide"
+    },
+    {
+      "id": "snap",
+      "label": "Slide Snap",
+      "type": "scalar",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "group": "Slide",
+      "displayScale": 100
+    },
+    {
+      "id": "lightOn",
+      "label": "Light",
+      "type": "bool",
+      "default": 0,
+      "group": "Light"
+    },
+    {
+      "id": "lightAmount",
+      "label": "Light Amount (%)",
+      "type": "scalar",
+      "default": 25,
+      "min": 0,
+      "max": 200,
+      "group": "Light"
+    },
+    {
+      "id": "lightTwitches",
+      "label": "Light Twitches (per s)",
+      "type": "scalar",
+      "default": 1,
+      "min": 0,
+      "max": 50,
+      "group": "Light"
+    },
+    {
+      "id": "lightMode",
+      "label": "Light Behaviour",
+      "type": "choice",
+      "options": [
+        "Brighter",
+        "Darker",
+        "Both"
+      ],
+      "default": 0,
+      "group": "Light"
+    },
+    {
+      "id": "lightSeed",
+      "label": "Unique Light Seed",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 999,
+      "group": "Light"
+    },
+    {
+      "id": "envMode",
+      "label": "Timing Mode",
+      "type": "choice",
+      "options": [
+        "Constant",
+        "One Hit",
+        "Looping"
+      ],
+      "default": 0,
+      "group": "Timing"
+    },
+    {
+      "id": "startTime",
+      "label": "Start Time (s)",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 60,
+      "group": "Timing",
+      "shownForChoice": "envMode",
+      "shownForValues": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "rise",
+      "label": "Rise (s)",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "group": "Timing",
+      "shownForChoice": "envMode",
+      "shownForValues": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "hold",
+      "label": "Hold (s)",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "group": "Timing",
+      "shownForChoice": "envMode",
+      "shownForValues": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "release",
+      "label": "Release (s)",
+      "type": "scalar",
+      "default": 0.5,
+      "min": 0,
+      "max": 10,
+      "group": "Timing",
+      "shownForChoice": "envMode",
+      "shownForValues": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gap",
+      "label": "Loop Gap (s)",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "group": "Timing",
+      "shownForChoice": "envMode",
+      "shownForValues": [
+        2
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "shake_1_twitch",
+      "label": "Shake 1 Twitch",
+      "values": {
+        "amount": 100,
+        "speed": 150,
+        "seed": 0,
+        "randMin": 0,
+        "border": 0,
+        "slideOn": 1,
+        "slideAmount": 50,
+        "slideTwitches": 1,
+        "slideAngle": 0,
+        "slideSpread": 1,
+        "slideTendency": 0,
+        "rgbSplit": 0,
+        "slideBlur": 100,
+        "slideSeed": 59,
+        "snap": 0.5,
+        "lightOn": 1,
+        "lightAmount": 25,
+        "lightTwitches": 1,
+        "lightMode": 0,
+        "lightSeed": 0,
+        "envMode": 1,
+        "startTime": 0,
+        "rise": 0,
+        "hold": 0,
+        "release": 0.17,
+        "gap": 0
+      }
+    },
+    {
+      "id": "shake_2_twitch",
+      "label": "Shake 2 Twitch",
+      "values": {
+        "amount": 100,
+        "speed": 150,
+        "seed": 0,
+        "randMin": 0,
+        "border": 0,
+        "slideOn": 1,
+        "slideAmount": 50,
+        "slideTwitches": 1,
+        "slideAngle": 0,
+        "slideSpread": 1,
+        "slideTendency": 0,
+        "rgbSplit": 0,
+        "slideBlur": 100,
+        "slideSeed": 40,
+        "snap": 0.5,
+        "lightOn": 1,
+        "lightAmount": 25,
+        "lightTwitches": 1,
+        "lightMode": 0,
+        "lightSeed": 0,
+        "envMode": 1,
+        "startTime": 0,
+        "rise": 0,
+        "hold": 0,
+        "release": 0.17,
+        "gap": 0
+      }
+    },
+    {
+      "id": "shake_3_twitch",
+      "label": "Shake 3 Twitch",
+      "values": {
+        "amount": 70,
+        "speed": 45,
+        "seed": 0,
+        "randMin": 0,
+        "border": 0,
+        "slideOn": 1,
+        "slideAmount": 50,
+        "slideTwitches": 1,
+        "slideAngle": 0,
+        "slideSpread": 1,
+        "slideTendency": 0,
+        "rgbSplit": 0,
+        "slideBlur": 100,
+        "slideSeed": 0,
+        "snap": 0.5,
+        "lightOn": 0,
+        "lightAmount": 50,
+        "lightTwitches": 1,
+        "lightMode": 0,
+        "lightSeed": 0,
+        "envMode": 1,
+        "startTime": 0,
+        "rise": 0,
+        "hold": 0,
+        "release": 0.32,
+        "gap": 0
+      }
+    },
+    {
+      "id": "rgb_shake",
+      "label": "RGB Shake",
+      "values": {
+        "amount": 100,
+        "speed": 150,
+        "seed": 0,
+        "randMin": 0,
+        "border": 0,
+        "slideOn": 1,
+        "slideAmount": 20,
+        "slideTwitches": 1,
+        "slideAngle": 0,
+        "slideSpread": 1,
+        "slideTendency": 0,
+        "rgbSplit": 78,
+        "slideBlur": 100,
+        "slideSeed": 254,
+        "snap": 0.5,
+        "lightOn": 0,
+        "lightAmount": 25,
+        "lightTwitches": 1,
+        "lightMode": 0,
+        "lightSeed": 0,
+        "envMode": 1,
+        "startTime": 0,
+        "rise": 0,
+        "hold": 0,
+        "release": 0.33,
+        "gap": 0
+      }
+    },
+    {
+      "id": "small_constant",
+      "label": "Small Constant Shake",
+      "values": {
+        "amount": 4,
+        "speed": 125,
+        "seed": 0,
+        "randMin": 0,
+        "border": 0,
+        "slideOn": 1,
+        "slideAmount": 25,
+        "slideTwitches": 9,
+        "slideAngle": 0,
+        "slideSpread": 1,
+        "slideTendency": 0,
+        "rgbSplit": 50,
+        "slideBlur": 35,
+        "slideSeed": 0,
+        "snap": 0.5,
+        "lightOn": 1,
+        "lightAmount": 150,
+        "lightTwitches": 1,
+        "lightMode": 0,
+        "lightSeed": 0,
+        "envMode": 0,
+        "startTime": 0,
+        "rise": 0,
+        "hold": 0,
+        "release": 0.5,
+        "gap": 0
+      }
+    },
+    {
+      "id": "build_up",
+      "label": "Build Up Shake",
+      "values": {
+        "amount": 100,
+        "speed": 150,
+        "seed": 0,
+        "randMin": 0,
+        "border": 0,
+        "slideOn": 1,
+        "slideAmount": 50,
+        "slideTwitches": 1,
+        "slideAngle": 0,
+        "slideSpread": 1,
+        "slideTendency": 0,
+        "rgbSplit": 15,
+        "slideBlur": 100,
+        "slideSeed": 40,
+        "snap": 0.5,
+        "lightOn": 0,
+        "lightAmount": 20,
+        "lightTwitches": 1,
+        "lightMode": 0,
+        "lightSeed": 0,
+        "envMode": 1,
+        "startTime": 0,
+        "rise": 0.27,
+        "hold": 0,
+        "release": 0.18,
+        "gap": 0
+      }
+    }
+  ],
+  "newInstanceValues": {
+    "amount": 40,
+    "speed": 125,
+    "seed": 0,
+    "randMin": 0,
+    "border": 0,
+    "slideOn": 1,
+    "slideAmount": 25,
+    "slideTwitches": 9,
+    "slideAngle": 0,
+    "slideSpread": 1,
+    "slideTendency": 0,
+    "rgbSplit": 50,
+    "slideBlur": 35,
+    "slideSeed": 0,
+    "snap": 0.5,
+    "lightOn": 1,
+    "lightAmount": 150,
+    "lightTwitches": 1,
+    "lightMode": 0,
+    "lightSeed": 0,
+    "envMode": 0,
+    "startTime": 0,
+    "rise": 0,
+    "hold": 0,
+    "release": 0.5,
+    "gap": 0
+  },
+  "thumbnailValues": {
+    "amount": 100,
+    "speed": 150,
+    "seed": 0,
+    "randMin": 0,
+    "border": 0,
+    "slideOn": 1,
+    "slideAmount": 20,
+    "slideTwitches": 1,
+    "slideAngle": 0,
+    "slideSpread": 1,
+    "slideTendency": 0,
+    "rgbSplit": 78,
+    "slideBlur": 100,
+    "slideSeed": 254,
+    "snap": 0.5,
+    "lightOn": 0,
+    "lightAmount": 25,
+    "lightTwitches": 1,
+    "lightMode": 0,
+    "lightSeed": 0,
+    "envMode": 0,
+    "startTime": 0,
+    "rise": 0,
+    "hold": 0,
+    "release": 0.33,
+    "gap": 0
+  },
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

@@ -38,3 +38,7 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 - LESSON: the phone's validator is stricter than GLSL ES 1.00. Rules from the real app override the simulator. Add every phone-reported message here and as a lint rule.
 - Only the first phone error is visible; further problems may appear after this one is fixed. Record them here when reported.
 - ACTIONS (session 4): ci/simulate(approve)/release all success; release example-starter-v1.0.1 asset motionsalt.starter-1.0.1.kfplug verified to contain `i < 16`. CI on main HEAD 4ea82a3 green (workflow_dispatch; bot commits do not trigger push CI).
+
+## 2026-12-08 MOTIONSALT Shakes round
+- GitHub repository lookup returned HTTP 200 with and without authentication; authenticated metadata reports push access. Cloned existing `main` and read the original state and findings. The builder skill is already in the repo. This host does not require an applet.
+- Input blocker: the only chat attachment is `keyflaw-categories-and-shakes-prompt.md`. An AI Drive filename search for `Shakes.zip` returned no matching files, and the repo tree has no `.ffx` files. Continue the category migration and work that does not need the binaries; don't claim recovered values or publish a conversion against guessed defaults.

@@ -118,5 +118,56 @@
     "Victor: install example-starter 1.0.1 (release example-starter-v1.0.1) and report any new Problems text so it becomes a lint rule.",
     "Later: emulator run of the real app."
   ],
-  "last_session_note": "Session 4: phone rejected v1.0.0 (const int loop bound). Fixed lint+example, released example-starter-v1.0.1 (asset verified: literal bound), CI green on 4ea82a3."
+  "last_session_note": "Session 4: phone rejected v1.0.0 (const int loop bound). Fixed lint+example, released example-starter-v1.0.1 (asset verified: literal bound), CI green on 4ea82a3.",
+  "shakes_round": {
+    "status": "in progress",
+    "current_phase": "C1",
+    "queue": [
+      {
+        "id": "C1",
+        "title": "Category system",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "C2",
+        "title": "Preset analysis",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "C3",
+        "title": "Shared building blocks",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "C4",
+        "title": "Convert shakes",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "C5",
+        "title": "Verify",
+        "status": "pending",
+        "notes": ""
+      },
+      {
+        "id": "C6",
+        "title": "Build and release",
+        "status": "pending",
+        "notes": ""
+      }
+    ],
+    "decisions": [],
+    "known_issues": [
+      "Shakes.zip was not present in the conversation attachments or found by filename in accessible AI Drive. Only the prompt was supplied here. Individual presets, defaults, animations, and effect stacks cannot be verified from it."
+    ],
+    "deployment": {
+      "tag": null,
+      "urls": []
+    },
+    "last_updated": "2026-12-08"
+  }
 }

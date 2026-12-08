@@ -3,17 +3,17 @@
   "category": "motion-and-transform",
   "version": "2.0.0",
   "effects": [
+    "build_up_shake",
+    "rgb_shake",
     "shake_1",
     "shake_2",
     "shake_3",
-    "small_shake",
-    "rgb_shake",
     "small_constent_shake",
-    "build_up_shake",
-    "warp_shake",
+    "small_shake",
+    "trurb_shake",
     "turbulent_2",
-    "xenoz_style_turb",
-    "trurb_shake"
+    "warp_shake",
+    "xenoz_style_turb"
   ],
   "formats": [
     "kfplug"

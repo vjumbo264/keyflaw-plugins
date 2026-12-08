@@ -1,0 +1,267 @@
+{
+  "simulator_version": "1.0.0",
+  "pack": "motionsalt-shakes",
+  "kind": "kfplug",
+  "id": "motionsalt.shakes",
+  "version": "2.0.0",
+  "source_hash": "722a5039d096d189",
+  "result": "passed",
+  "resolutions": [
+    {
+      "name": "landscape",
+      "w": 384,
+      "h": 216
+    },
+    {
+      "name": "portrait",
+      "w": 216,
+      "h": 384
+    }
+  ],
+  "sheet_columns": [
+    "opaque",
+    "transparent",
+    "video1"
+  ],
+  "sheet_rows": "one row per state, in effect.states order",
+  "tolerance": {
+    "mean": 2,
+    "fraction": 0.005
+  },
+  "effects": [
+    {
+      "id": "shake_1",
+      "name": "Shake 1",
+      "passes": 2,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": [
+        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+      ]
+    },
+    {
+      "id": "shake_2",
+      "name": "Shake 2",
+      "passes": 2,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": []
+    },
+    {
+      "id": "shake_3",
+      "name": "Shake 3",
+      "passes": 2,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": []
+    },
+    {
+      "id": "small_shake",
+      "name": "Small Shake",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": []
+    },
+    {
+      "id": "rgb_shake",
+      "name": "RGB Shake",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": [
+        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+      ]
+    },
+    {
+      "id": "small_constent_shake",
+      "name": "Small Constent Shake",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": []
+    },
+    {
+      "id": "build_up_shake",
+      "name": "Build Up Shake",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": [
+        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+      ]
+    },
+    {
+      "id": "warp_shake",
+      "name": "Warp Shake",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": []
+    },
+    {
+      "id": "turbulent_2",
+      "name": "Turbulent 2",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": []
+    },
+    {
+      "id": "xenoz_style_turb",
+      "name": "Xenoz Style Turb",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": [
+        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+      ]
+    },
+    {
+      "id": "trurb_shake",
+      "name": "Trurb Shake",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "stress",
+        "half"
+      ],
+      "renders": 132,
+      "animated": true,
+      "failures": 0,
+      "warnings": [
+        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+      ]
+    }
+  ],
+  "failures": [],
+  "warnings": [
+    {
+      "effect": "shake_1",
+      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+    },
+    {
+      "effect": "rgb_shake",
+      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+    },
+    {
+      "effect": "build_up_shake",
+      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+    },
+    {
+      "effect": "xenoz_style_turb",
+      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+    },
+    {
+      "effect": "trurb_shake",
+      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
+    }
+  ],
+  "references_compared": [],
+  "references_missing": [
+    "shake_1_landscape.png",
+    "shake_1_portrait.png",
+    "shake_2_landscape.png",
+    "shake_2_portrait.png",
+    "shake_3_landscape.png",
+    "shake_3_portrait.png",
+    "small_shake_landscape.png",
+    "small_shake_portrait.png",
+    "rgb_shake_landscape.png",
+    "rgb_shake_portrait.png",
+    "small_constent_shake_landscape.png",
+    "small_constent_shake_portrait.png",
+    "build_up_shake_landscape.png",
+    "build_up_shake_portrait.png",
+    "warp_shake_landscape.png",
+    "warp_shake_portrait.png",
+    "turbulent_2_landscape.png",
+    "turbulent_2_portrait.png",
+    "xenoz_style_turb_landscape.png",
+    "xenoz_style_turb_portrait.png",
+    "trurb_shake_landscape.png",
+    "trurb_shake_portrait.png"
+  ]
+}

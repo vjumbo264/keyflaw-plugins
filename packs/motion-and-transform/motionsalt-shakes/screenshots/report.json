@@ -4,7 +4,7 @@
   "kind": "kfplug",
   "id": "motionsalt.shakes",
   "version": "2.0.0",
-  "source_hash": "722a5039d096d189",
+  "source_hash": "ee2d2c25f0baf45a",
   "result": "passed",
   "resolutions": [
     {
@@ -38,9 +38,10 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "hit-active"
       ],
-      "renders": 132,
+      "renders": 152,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -56,9 +57,10 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "hit-active"
       ],
-      "renders": 132,
+      "renders": 152,
       "animated": true,
       "failures": 0,
       "warnings": []
@@ -72,9 +74,10 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "hit-active"
       ],
-      "renders": 132,
+      "renders": 152,
       "animated": true,
       "failures": 0,
       "warnings": []
@@ -104,9 +107,10 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "hit-active"
       ],
-      "renders": 132,
+      "renders": 152,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -138,9 +142,10 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "hit-active"
       ],
-      "renders": 132,
+      "renders": 152,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -188,9 +193,10 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "hit-active"
       ],
-      "renders": 132,
+      "renders": 152,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -206,9 +212,10 @@
         "min",
         "max",
         "stress",
-        "half"
+        "half",
+        "hit-active"
       ],
-      "renders": 132,
+      "renders": 152,
       "animated": true,
       "failures": 0,
       "warnings": [
@@ -240,28 +247,5 @@
     }
   ],
   "references_compared": [],
-  "references_missing": [
-    "shake_1_landscape.png",
-    "shake_1_portrait.png",
-    "shake_2_landscape.png",
-    "shake_2_portrait.png",
-    "shake_3_landscape.png",
-    "shake_3_portrait.png",
-    "small_shake_landscape.png",
-    "small_shake_portrait.png",
-    "rgb_shake_landscape.png",
-    "rgb_shake_portrait.png",
-    "small_constent_shake_landscape.png",
-    "small_constent_shake_portrait.png",
-    "build_up_shake_landscape.png",
-    "build_up_shake_portrait.png",
-    "warp_shake_landscape.png",
-    "warp_shake_portrait.png",
-    "turbulent_2_landscape.png",
-    "turbulent_2_portrait.png",
-    "xenoz_style_turb_landscape.png",
-    "xenoz_style_turb_portrait.png",
-    "trurb_shake_landscape.png",
-    "trurb_shake_portrait.png"
-  ]
+  "references_missing": []
 }

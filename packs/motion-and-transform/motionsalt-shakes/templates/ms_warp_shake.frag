@@ -38,6 +38,11 @@ float rpWave(float ph, float wf) {
     return abs(sin(6.2831853 * x)) * 2.0 - 1.0;
 }
 
+float rpSmooth(float a, float b, float x) {
+    float t = clamp((x - a) / max(b - a, 0.0001), 0.0, 1.0);
+    return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+}
+
 void main() {
     float aspect = kfAspect(uTexelSize);
     float refW = kfRefWidth();
@@ -57,14 +62,18 @@ void main() {
     float r = length(rp);
     vec2 dir = r > 0.0001 ? rp / r : vec2(0.0);
 
-    float inner = min(uInsideRadius, uRadius - 1.0);
-    float m = 1.0 - smoothstep(max(inner, 0.0), max(uRadius, 1.0), r);
+    // Soft, wide fade-out (min 35% of the radius) so no visible circle edge; soft start at the centre.
+    float R = max(uRadius, 1.0);
+    float inner = min(max(uInsideRadius, 0.0), R - 1.0);
+    float fadeStart = min(inner, R * 0.65);
+    float m = 1.0 - rpSmooth(fadeStart, R, r);
     float fp = uFalloff * 0.01;
     float expn = fp >= 0.0 ? 1.0 + 2.0 * fp : 1.0 / max(1.0 + 2.0 * (-fp), 0.0001);
     m = pow(max(m, 0.0), expn);
+    m *= rpSmooth(0.0, max(min(ww * 0.5, R * 0.2), 1.0), r);
     float edgeDist = min(min(vTex.x, 1.0 - vTex.x), min(vTex.y, 1.0 - vTex.y));
-    if (uPin > 0.5 && uPin < 1.5) m *= smoothstep(0.0, max(uPinWidth * 0.005, 0.001), edgeDist);
-    if (uPin > 1.5) m *= smoothstep(0.0, max(uPinWidth * 0.01 * uRadius, 1.0), r);
+    if (uPin > 0.5 && uPin < 1.5) m *= rpSmooth(0.0, max(uPinWidth * 0.005, 0.001), edgeDist);
+    if (uPin > 1.5) m *= rpSmooth(0.0, max(uPinWidth * 0.01 * R, 1.0), r);
 
     float ph = r / ww - uSpeed * uTime + uPhase;
     float w = rpWave(ph, uWaveform);
@@ -83,27 +92,39 @@ void main() {
     vec2 src = center + vec2(pos.x, pos.y * aspect) / max(refW, 1.0);
     if (r < 0.0001) src = vTex;
 
-    vec4 c = kfWrapSample(uTexture, src, uEdge, uEdge);
+    // 4 rotated-grid taps (+-0.35 px) remove the stair-stepping that made the old ripple look cartoonish.
+    vec2 o1 = vec2(0.35, 0.15) * uTexelSize;
+    vec2 o2 = vec2(-0.15, 0.35) * uTexelSize;
+    vec4 c = kfWrapSample(uTexture, src + o1, uEdge, uEdge)
+           + kfWrapSample(uTexture, src - o1, uEdge, uEdge)
+           + kfWrapSample(uTexture, src + o2, uEdge, uEdge)
+           + kfWrapSample(uTexture, src - o2, uEdge, uEdge);
+    c *= 0.25;
 
-    // Lighting from the wave slope (approximation of the BCC light controls).
+    // Water-like shading from the wave surface normal (Blinn-Phong highlight + gentle diffuse).
     if (uLightLevel > 0.001 && c.a > 0.0001) {
         float e = 0.01;
         float dw = (rpWave(ph + e, uWaveform) - rpWave(ph - e, uWaveform)) / (2.0 * e);
-        float slope = dw * uHeight * 0.0012 * inten * strength;
-        vec2 ldir = vec2(cos(radians(uLightAngle)), sin(radians(uLightAngle)));
-        float lit = clamp(dot(-dir * slope, ldir) * 8.0, -1.0, 1.0);
-        float sharp = mix(1.0, 6.0, clamp((uLightFocus + 100.0) * 0.005, 0.0, 1.0));
-        float spec = pow(max(lit, 0.0), sharp) * clamp(uLightWidth * 0.025, 0.0, 4.0);
-        spec *= 1.0 - 0.5 * clamp(uLightElevation * 0.01, 0.0, 1.0);
-        float L = uLightLevel * 0.01 * m * spec;
-        vec3 rgb = kfUnpremul(c);
+        float slope = dw * hPx * m / max(ww, 1.0);
+        vec3 n = normalize(vec3(-dir * slope * 3.0, 1.0) + 1e-5);
+        float el = radians(mix(8.0, 90.0, clamp(uLightElevation * 0.01, 0.0, 1.0)));
+        float la = radians(uLightAngle);
+        vec3 ldir = normalize(vec3(cos(la) * cos(el), sin(la) * cos(el), sin(el)) + 1e-5);
+        vec3 hv = normalize(ldir + vec3(0.0, 0.0, 1.0) + 1e-5);
+        float focus = clamp((uLightFocus + 100.0) * 0.005, 0.0, 1.0);
+        float sharp = mix(8.0, 140.0, focus) / (0.5 + clamp(uLightWidth, 0.0, 100.0) * 0.015);
+        float spec = pow(max(dot(n, hv), 0.0001), sharp);
+        float flat0 = max(ldir.z, 0.0001);
+        float diff = dot(n, ldir) / flat0 - 1.0;
+        float L = uLightLevel * 0.01 * spec * 6.0;
         float amb = clamp(uAmbient * 0.01, 0.0, 1.0);
-        rgb *= mix(0.5 + 0.5 * lit, 1.0, amb);
+        vec3 rgb = kfUnpremul(c);
+        rgb *= 1.0 + (1.0 - amb) * clamp(diff, -0.6, 0.6);
         if (uApplyMode < 0.5) rgb *= 1.0 + L;
         else if (uApplyMode < 1.5) rgb += vec3(L);
         else if (uApplyMode < 2.5) rgb = 1.0 - (1.0 - rgb) * (1.0 - clamp(L, 0.0, 1.0));
-        else rgb *= 1.0 - clamp(uLightLevel * 0.01 * m * max(-lit, 0.0), 0.0, 1.0);
-        c = kfPremul(rgb, c.a);
+        else rgb *= 1.0 - clamp(uLightLevel * 0.01 * (1.0 - spec) * 0.2 * abs(diff), 0.0, 1.0);
+        c = kfPremul(clamp(rgb, 0.0, 4.0), c.a);
     }
     gl_FragColor = c;
 }

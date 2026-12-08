@@ -22,13 +22,31 @@
       "group": "Shake"
     },
     {
+      "id": "duration",
+      "label": "Duration (s, 0 = never settles)",
+      "type": "scalar",
+      "default": 1.77,
+      "min": 0,
+      "max": 30,
+      "group": "Timing"
+    },
+    {
       "id": "startTime",
       "label": "Start Time (s)",
       "type": "scalar",
       "default": 0,
       "min": 0,
       "max": 60,
-      "group": "Shake"
+      "group": "Timing"
+    },
+    {
+      "id": "motionBlur",
+      "label": "Motion Blur (%)",
+      "type": "scalar",
+      "default": 100,
+      "min": 0,
+      "max": 300,
+      "group": "Motion Blur"
     }
   ],
   "passes": [

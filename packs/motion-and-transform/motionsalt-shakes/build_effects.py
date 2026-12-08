@@ -240,7 +240,7 @@ SHAKE_FREQ = ["frequency", "twitchFreq", "randFreq", "waveFreq", "rgbFreq"]
 def fnum(v):
     return format(float(v), ".6f")
 
-def bake(src, params, values, speed_ids, amount_scale_id, exposed_direct):
+def bake(src, params, values, speed_ids, amount_scale_id, exposed_direct, env=None):
     """Rename every template uniform to kb_<name>; baked ones become const floats, Amount/Speed scale the
     preset value by the exposed percent uniform, exposed_direct stay real uniforms."""
     used_exposed = set()
@@ -252,6 +252,11 @@ def bake(src, params, values, speed_ids, amount_scale_id, exposed_direct):
     for pid in ids:
         u = uname(pid)
         v = values[pid]
+        if env and pid in env:
+            if re.search(r"\b" + u + r"\b", src):
+                src = re.sub(r"\b" + u + r"\b", env[pid], src)
+                used_exposed.add("duration")
+            continue
         if pid in exposed_direct:
             if re.search(r"\b" + u + r"\b", src):
                 used_exposed.add(pid)
@@ -277,6 +282,8 @@ def bake(src, params, values, speed_ids, amount_scale_id, exposed_direct):
         ds.append("uniform float uAmount;")
     if "speed" in used_exposed:
         ds.append("uniform float uSpeed;")
+    if "duration" in used_exposed:
+        ds.append("uniform float uDuration;")
     ds += decl
     block = "\n// baked preset values (original After Effects preset)\n" + "\n".join(ds) + "\n"
     m = re.search(r"uniform vec2 uTexelSize;[ \t]*\n", src)
@@ -284,14 +291,51 @@ def bake(src, params, values, speed_ids, amount_scale_id, exposed_direct):
     src = src[:m.end()] + block + src[m.end():]
     return src, used_exposed
 
-def exposed_params(oneshot, buildup_default=None, speed=True):
+def exposed_params(duration_default, buildup_default=None):
     ps = [S("amount", "Amount (%)", 100, 0, 300, "Shake"),
-          S("speed", "Speed (%)", 100, 0, 400, "Shake")]
-    if oneshot:
-        ps.append(S("startTime", "Start Time (s)", 0, 0, 60, "Shake"))
+          S("speed", "Speed (%)", 100, 0, 400, "Shake"),
+          S("duration", "Duration (s, 0 = never settles)", duration_default, 0, 30, "Timing"),
+          S("startTime", "Start Time (s)", 0, 0, 60, "Timing"),
+          S("motionBlur", "Motion Blur (%)", 100, 0, 300, "Motion Blur")]
     if buildup_default is not None:
-        ps.append(S("rise", "Build Up Time (s)", buildup_default, 0, 10, "Shake"))
+        ps.append(S("rise", "Build Up Time (s)", buildup_default, 0, 10, "Timing"))
     return ps
+
+MB_GLSL = """
+// ---- motion blur: temporal supersampling over the shutter interval (shared by every effect) ----
+uniform float uMotionBlur;
+float kbIgn(vec2 p) {
+    return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); // kf-lint-ignore: res-literal interleaved gradient noise constants
+}
+void main() {
+    float mb = clamp(uMotionBlur, 0.0, 300.0) * 0.01;
+    if (mb < 0.001) {
+        gl_FragColor = kbShade(uTime);
+        return;
+    }
+    // 100 % = 1/48 s shutter (180 degrees at 24 fps). 6..16 taps, stratified with per-pixel jitter.
+    float taps = floor(mix(6.0, 16.0, clamp(mb, 0.0, 1.0)) + 0.5);
+    float shutter = mb * 0.0208333;
+    float j = kbIgn(vTex / max(uTexelSize, vec2(0.00001)));
+    vec4 acc = vec4(0.0);
+    for (int i = 0; i < 16; i++) {
+        if (float(i) >= taps) break;
+        float f = (float(i) + j) / max(taps, 1.0) - 0.5;
+        acc += kbShade(uTime + shutter * f);
+    }
+    gl_FragColor = acc / max(taps, 1.0);
+}
+"""
+
+def to_shade(src):
+    """Turn main() into vec4 kbShade(float uT) so the wrapper can sample it at several times."""
+    i = src.index("void main() {")
+    head, body = src[:i], src[i:]
+    body = body.replace("void main() {", "vec4 kbShade(float uT) {", 1)
+    body = re.sub(r"\buTime\b", "uT", body)
+    body = re.sub(r"gl_FragColor\s*=\s*(.*?);\s*return;", r"return \1;", body, flags=re.S)
+    body = re.sub(r"gl_FragColor\s*=\s*(.*?);", r"return \1;", body, flags=re.S)
+    return head + body + MB_GLSL
 
 def find(pres, pid):
     return dict([p for p in pres if p["id"] == pid][0]["values"])
@@ -333,29 +377,72 @@ def build_all():
         out.mkdir(parents=True)
         passes = []
         exposed = set()
+        settle_used = False
         envmodes = []
         rise_default = None
+        # Duration = total length of the one-hit layers (default = longest original). Constant layers in a
+        # mixed effect (Shake 3) get their own "Settle After" control so the default look is unchanged.
+        def _d0(v):
+            return (v["rise"] + v.get("hold", 0.0) + v["release"]) if v["envMode"] != 0 else 0.0
+        dmax = max([_d0(v) for _, v in layers] + [0.0])
+        has_hit = dmax > 0.0
+        duration_default = round(dmax, 3)
         for n, (tpl, vals) in enumerate(layers):
             folder, params = TEMPLATES[tpl]
             src = (SRC.parent / "templates" / (folder + ".frag")).read_text()
-            direct = {"startTime", "rise"} if (tpl in ("twitch",) and eid == "build_up_shake") else {"startTime"}
-            if vals["envMode"] == 0:
-                direct = set()
-            baked, used = bake(src, params, vals, speed_ids(tpl), amount_id(tpl), direct)
+            vals = dict(vals)
+            if "slideBlur" in vals:
+                vals["slideBlur"] = 0.0      # old built-in slide blur replaced by the shared motion blur
+            if "motionBlur" in vals:
+                vals["motionBlur"] = 0.0
+            direct = {"startTime"}
+            buildup = (tpl == "twitch" and eid == "build_up_shake")
+            if buildup:
+                direct.add("rise")
+            d0 = _d0(vals)
+            ctl = "uSettle" if (d0 <= 0.0001 and has_hit) else "uDuration"
+            env = {"envMode": "(%s > 0.0001 ? 1.0 : 0.0)" % ctl}
+            if d0 > 0.0001:
+                k = "uDuration / %s" % fnum(dmax)
+                if buildup:
+                    env["release"] = "max(uDuration - uRise, 0.02)"
+                    env["hold"] = "0.0"
+                else:
+                    env["rise"] = "(%s * %s)" % (fnum(vals["rise"]), k)
+                    env["hold"] = "(%s * %s)" % (fnum(vals.get("hold", 0.0)), k)
+                    env["release"] = "(%s * %s)" % (fnum(vals["release"]), k)
+                if "morphTime" in vals:
+                    env["morphTime"] = "(uDuration > 0.0001 ? %s * %s : %s)" % (fnum(vals["morphTime"]), k, fnum(vals["morphTime"]))
+            else:
+                env["rise"] = "0.0"
+                env["hold"] = "0.0"
+                env["release"] = ctl
+                if ctl == "uSettle":
+                    settle_used = True
+            baked, used = bake(src, params, vals, speed_ids(tpl), amount_id(tpl), direct, env)
+            if ctl == "uSettle" and "uSettle" in baked is False:
+                pass
+            if "uSettle" in baked:
+                baked = baked.replace("uniform float uAmount;", "uniform float uSettle;\nuniform float uAmount;", 1) if "uniform float uAmount;" in baked else baked.replace("uniform float uSpeed;", "uniform float uSettle;\nuniform float uSpeed;", 1)
+            if baked.count("uDuration") == 1:
+                baked = baked.replace("uniform float uDuration;\n", "")
+            baked = to_shade(baked)
             fname = "pass%d.frag" % n
             (out / fname).write_text(baked)
             passes.append({"shader": fname})
             exposed |= used
             envmodes.append(vals["envMode"])
-            if eid == "build_up_shake":
+            if buildup:
                 rise_default = vals["rise"]
         oneshot = any(m != 0 for m in envmodes)
-        ps = exposed_params(oneshot, buildup_default=rise_default)
+        ps = exposed_params(duration_default, buildup_default=rise_default)
+        if settle_used:
+            ps.insert(3, S("settle", "Settle After (s, 0 = never settles)", 0, 0, 30, "Timing"))
         d = {"id": eid, "name": name, "category": cat, "params": ps, "passes": passes}
         (out / "effect.json").write_text(json.dumps(d, indent=2) + "\n")
         ids.append(eid)
-    manifest = {"format": 1, "api": 1, "id": "motionsalt.shakes", "name": "MOTIONSALT Shakes", "version": "2.0.0",
-                "versionCode": 2, "author": "MOTIONSALT",
+    manifest = {"format": 1, "api": 1, "id": "motionsalt.shakes", "name": "MOTIONSALT Shakes", "version": "2.1.0",
+                "versionCode": 3, "author": "MOTIONSALT",
                 "description": "The 11 original shake presets as ready-made effects with their original names. Apply one, keyframe Amount and Speed.",
                 "license": "CC0-1.0", "effects": ids}
     (SRC / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

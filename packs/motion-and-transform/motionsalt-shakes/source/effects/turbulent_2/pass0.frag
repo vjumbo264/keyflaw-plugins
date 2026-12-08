@@ -17,6 +17,7 @@ uniform vec2 uTexelSize;
 // baked preset values (original After Effects preset)
 uniform float uAmount;
 uniform float uSpeed;
+uniform float uDuration;
 const float kb_uType = 0.000000;
 const float kb_uSize = 200.000000;
 const float kb_uSizeEnd = 200.000000;
@@ -29,11 +30,7 @@ const float kb_uCycleRevs = 1.000000;
 const float kb_uSeed = 0.000000;
 const float kb_uPinning = 0.000000;
 const float kb_uEdge = 0.000000;
-const float kb_uEnvMode = 0.000000;
-const float kb_uStartTime = 0.000000;
-const float kb_uRise = 0.000000;
-const float kb_uHold = 0.000000;
-const float kb_uRelease = 0.500000;
+uniform float uStartTime;
 const float kb_uGap = 0.000000;
 const float kb_uMorphTime = 0.500000;
 const float kb_uShape = 0.000000;
@@ -59,16 +56,15 @@ float tbPin(vec2 uv, float mode) {
     return smoothstep(0.0, band, uv.y);
 }
 
-void main() {
+vec4 kbShade(float uT) {
     float aspect = kfAspect(uTexelSize);
     float refW = kfRefWidth();
-    float span = kb_uRise + kb_uHold + kb_uRelease;
-    float lt = kfLocalTime(uTime, kb_uStartTime, span, kb_uGap, kb_uEnvMode);
-    float lvl = kfEnvLevel(lt, kb_uRise, kb_uHold, kb_uRelease, kb_uShape, kb_uEnvMode);
+    float span = 0.0 + 0.0 + uDuration;
+    float lt = kfLocalTime(uT, uStartTime, span, kb_uGap, (uDuration > 0.0001 ? 1.0 : 0.0));
+    float lvl = kfEnvLevel(lt, 0.0, 0.0, uDuration, kb_uShape, (uDuration > 0.0001 ? 1.0 : 0.0));
     float amount = (50.000000 * uAmount * 0.01) * lvl;
     if (amount < 0.00001) {
-        gl_FragColor = texture2D(uTexture, clamp(vTex, 0.0, 1.0));
-        return;
+        return texture2D(uTexture, clamp(vTex, 0.0, 1.0));
     }
     float mp = kfMorph(lt, kb_uMorphTime, kb_uShape);
     float size = max(mix(kb_uSize, kb_uSizeEnd, mp), 1.0);
@@ -77,7 +73,7 @@ void main() {
     vec2 q = px / size + vec2(kb_uOffsetX, kb_uOffsetY);
     if (kb_uType > 7.5) q = q.yx;
 
-    float e = kb_uEvolution + (3.000000 * uSpeed * 0.01) * uTime;
+    float e = kb_uEvolution + (3.000000 * uSpeed * 0.01) * uT;
     float cyc = max(floor(kb_uCycleRevs + 0.5), 1.0);
     float e0 = floor(e);
     float ef = e - e0;
@@ -105,5 +101,29 @@ void main() {
 
     float mask = tbPin(vTex, kb_uPinning);
     vec2 dUv = vec2(d.x, d.y * aspect) * (amount * mask / max(refW, 1.0));
-    gl_FragColor = kfWrapSample(uTexture, vTex + dUv, kb_uEdge, kb_uEdge);
+    return kfWrapSample(uTexture, vTex + dUv, kb_uEdge, kb_uEdge);
+}
+
+// ---- motion blur: temporal supersampling over the shutter interval (shared by every effect) ----
+uniform float uMotionBlur;
+float kbIgn(vec2 p) {
+    return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); // kf-lint-ignore: res-literal interleaved gradient noise constants
+}
+void main() {
+    float mb = clamp(uMotionBlur, 0.0, 300.0) * 0.01;
+    if (mb < 0.001) {
+        gl_FragColor = kbShade(uTime);
+        return;
+    }
+    // 100 % = 1/48 s shutter (180 degrees at 24 fps). 6..16 taps, stratified with per-pixel jitter.
+    float taps = floor(mix(6.0, 16.0, clamp(mb, 0.0, 1.0)) + 0.5);
+    float shutter = mb * 0.0208333;
+    float j = kbIgn(vTex / max(uTexelSize, vec2(0.00001)));
+    vec4 acc = vec4(0.0);
+    for (int i = 0; i < 16; i++) {
+        if (float(i) >= taps) break;
+        float f = (float(i) + j) / max(taps, 1.0) - 0.5;
+        acc += kbShade(uTime + shutter * f);
+    }
+    gl_FragColor = acc / max(taps, 1.0);
 }

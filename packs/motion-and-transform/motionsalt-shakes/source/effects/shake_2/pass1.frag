@@ -16,6 +16,7 @@ uniform vec2 uTexelSize;
 // baked preset values (original After Effects preset)
 uniform float uAmount;
 uniform float uSpeed;
+uniform float uDuration;
 const float kb_uSeed = 0.000000;
 const float kb_uRandMin = 0.000000;
 const float kb_uBorder = 0.000000;
@@ -26,7 +27,7 @@ const float kb_uSlideAngle = 0.000000;
 const float kb_uSlideSpread = 1.000000;
 const float kb_uSlideTendency = 0.000000;
 const float kb_uRgbSplit = 0.000000;
-const float kb_uSlideBlur = 100.000000;
+const float kb_uSlideBlur = 0.000000;
 const float kb_uSlideSeed = 40.000000;
 const float kb_uSnap = 0.500000;
 const float kb_uLightOn = 1.000000;
@@ -34,11 +35,7 @@ const float kb_uLightAmount = 25.000000;
 const float kb_uLightTwitches = 1.000000;
 const float kb_uLightMode = 0.000000;
 const float kb_uLightSeed = 0.000000;
-const float kb_uEnvMode = 1.000000;
 uniform float uStartTime;
-const float kb_uRise = 0.000000;
-const float kb_uHold = 0.000000;
-const float kb_uRelease = 0.170000;
 const float kb_uGap = 0.000000;
 
 
@@ -84,11 +81,11 @@ float twLight(float t, float rate, float seed) {
     return mix(a, b, k);
 }
 
-void main() {
+vec4 kbShade(float uT) {
     float aspect = kfAspect(uTexelSize);
-    float span = kb_uRise + kb_uHold + kb_uRelease;
-    float lt = kfLocalTime(uTime, uStartTime, span, kb_uGap, kb_uEnvMode);
-    float lvl = kfEnvLevel(lt, kb_uRise, kb_uHold, kb_uRelease, 0.0, kb_uEnvMode);
+    float span = (0.000000 * uDuration / 0.380000) + (0.000000 * uDuration / 0.380000) + (0.170000 * uDuration / 0.380000);
+    float lt = kfLocalTime(uT, uStartTime, span, kb_uGap, (uDuration > 0.0001 ? 1.0 : 0.0));
+    float lvl = kfEnvLevel(lt, (0.000000 * uDuration / 0.380000), (0.000000 * uDuration / 0.380000), (0.170000 * uDuration / 0.380000), 0.0, (uDuration > 0.0001 ? 1.0 : 0.0));
     float total = max((100.000000 * uAmount * 0.01), 0.0) * 0.01 * lvl;
     float em = kb_uBorder < 0.5 ? 2.0 : (kb_uBorder < 1.5 ? 1.0 : (kb_uBorder < 2.5 ? 3.0 : 0.0));
     float rate = max(kb_uSlideTwitches, 0.0) * max((150.000000 * uSpeed * 0.01), 0.0) * 0.01;
@@ -97,8 +94,7 @@ void main() {
     float slideMag = kb_uSlideOn > 0.5 ? total * clamp(kb_uSlideAmount * 0.01, 0.0, 1.0) * 0.25 : 0.0;
     float lightMag = kb_uLightOn > 0.5 ? total * max(kb_uLightAmount, 0.0) * 0.01 : 0.0;
     if (slideMag < 0.00001 && lightMag < 0.00001) {
-        gl_FragColor = texture2D(uTexture, clamp(vTex, 0.0, 1.0));
-        return;
+        return texture2D(uTexture, clamp(vTex, 0.0, 1.0));
     }
 
     float shutter = min(clamp(kb_uSlideBlur * 0.01, 0.0, 1.0) * 0.05, 0.4 / max(rate, 0.01));
@@ -108,7 +104,7 @@ void main() {
     for (int i = 0; i < 8; i++) {
         if (float(i) >= taps) break;
         float dt = taps > 1.5 ? shutter * ((float(i) + 0.5) / taps - 0.5) : 0.0;
-        vec2 d = twSlide(uTime + dt, rate, kb_uSeed + kb_uSlideSeed) * slideMag;
+        vec2 d = twSlide(uT + dt, rate, kb_uSeed + kb_uSlideSeed) * slideMag;
         vec2 shift = vec2(d.x / max(aspect, 0.0001), d.y);
         if (k < 0.0001) {
             acc += kfWrapSample(uTexture, vTex - shift, em, em);
@@ -122,12 +118,36 @@ void main() {
     vec4 c = acc / max(taps, 1.0);
 
     if (lightMag > 0.00001) {
-        float v = twLight(uTime, lrate, kb_uSeed + kb_uLightSeed);
+        float v = twLight(uT, lrate, kb_uSeed + kb_uLightSeed);
         float g = 1.0;
         if (kb_uLightMode < 0.5) g = 1.0 + v * lightMag;
         else if (kb_uLightMode < 1.5) g = max(1.0 - v * lightMag, 0.0);
         else g = max(1.0 + (2.0 * v - 1.0) * lightMag, 0.0);
         c = kfPremul(kfUnpremul(c) * g, c.a);
     }
-    gl_FragColor = c;
+    return c;
+}
+
+// ---- motion blur: temporal supersampling over the shutter interval (shared by every effect) ----
+uniform float uMotionBlur;
+float kbIgn(vec2 p) {
+    return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); // kf-lint-ignore: res-literal interleaved gradient noise constants
+}
+void main() {
+    float mb = clamp(uMotionBlur, 0.0, 300.0) * 0.01;
+    if (mb < 0.001) {
+        gl_FragColor = kbShade(uTime);
+        return;
+    }
+    // 100 % = 1/48 s shutter (180 degrees at 24 fps). 6..16 taps, stratified with per-pixel jitter.
+    float taps = floor(mix(6.0, 16.0, clamp(mb, 0.0, 1.0)) + 0.5);
+    float shutter = mb * 0.0208333;
+    float j = kbIgn(vTex / max(uTexelSize, vec2(0.00001)));
+    vec4 acc = vec4(0.0);
+    for (int i = 0; i < 16; i++) {
+        if (float(i) >= taps) break;
+        float f = (float(i) + j) / max(taps, 1.0) - 0.5;
+        acc += kbShade(uTime + shutter * f);
+    }
+    gl_FragColor = acc / max(taps, 1.0);
 }

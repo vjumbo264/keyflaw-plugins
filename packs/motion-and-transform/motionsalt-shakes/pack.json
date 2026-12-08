@@ -1,7 +1,7 @@
 {
   "name": "MOTIONSALT Shakes",
   "category": "motion-and-transform",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "effects": [
     "build_up_shake",
     "rgb_shake",
@@ -18,5 +18,5 @@
   "formats": [
     "kfplug"
   ],
-  "status": "passed simulation"
+  "status": "needs simulation (source changed)"
 }

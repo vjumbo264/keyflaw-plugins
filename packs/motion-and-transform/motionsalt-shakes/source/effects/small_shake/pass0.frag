@@ -16,6 +16,7 @@ uniform vec2 uTexelSize;
 // baked preset values (original After Effects preset)
 uniform float uAmount;
 uniform float uSpeed;
+uniform float uDuration;
 const float kb_uStyle = 0.000000;
 const float kb_uStillness = 0.700000;
 const float kb_uDrift = 0.300000;
@@ -42,11 +43,7 @@ const float kb_uMotionBlur = 0.000000;
 const float kb_uBlurLen = 1.000000;
 const float kb_uEdgeX = 2.000000;
 const float kb_uEdgeY = 2.000000;
-const float kb_uEnvMode = 0.000000;
-const float kb_uStartTime = 0.000000;
-const float kb_uRise = 0.000000;
-const float kb_uHold = 0.000000;
-const float kb_uRelease = 0.500000;
+uniform float uStartTime;
 const float kb_uGap = 0.000000;
 
 
@@ -60,11 +57,11 @@ const float kb_uGap = 0.000000;
 
 
 
-void main() {
+vec4 kbShade(float uT) {
     float aspect = kfAspect(uTexelSize);
-    float span = kb_uRise + kb_uHold + kb_uRelease;
-    float lt = kfLocalTime(uTime, kb_uStartTime, span, kb_uGap, kb_uEnvMode);
-    float lvl = kfEnvLevel(lt, kb_uRise, kb_uHold, kb_uRelease, 0.0, kb_uEnvMode);
+    float span = 0.0 + 0.0 + uDuration;
+    float lt = kfLocalTime(uT, uStartTime, span, kb_uGap, (uDuration > 0.0001 ? 1.0 : 0.0));
+    float lvl = kfEnvLevel(lt, 0.0, 0.0, uDuration, 0.0, (uDuration > 0.0001 ? 1.0 : 0.0));
     KfShake s;
     s.amp = (2.000000 * uAmount * 0.01) * lvl; s.freq = (2.000000 * uSpeed * 0.01); s.style = kb_uStyle; s.still = kb_uStillness;
     s.twFreq = (2.000000 * uSpeed * 0.01); s.drift = kb_uDrift; s.bias = kb_uCenterBias; s.seed = kb_uSeed; s.phase = kb_uPhase;
@@ -75,8 +72,31 @@ void main() {
     s.rPhase = kb_uRPhase; s.gPhase = kb_uGPhase; s.bPhase = kb_uBPhase; s.rgbRand = kb_uRgbRand; s.rgbFreq = (2.000000 * uSpeed * 0.01);
     s.blurOn = kb_uMotionBlur; s.blurLen = kb_uBlurLen; s.edgeX = kb_uEdgeX; s.edgeY = kb_uEdgeY;
     if (s.amp < 0.00001) {
-        gl_FragColor = texture2D(uTexture, clamp(vTex, 0.0, 1.0));
+        return texture2D(uTexture, clamp(vTex, 0.0, 1.0));
+    }
+    return kfShakeRender(uTexture, vTex, s, uT, aspect);
+}
+
+// ---- motion blur: temporal supersampling over the shutter interval (shared by every effect) ----
+uniform float uMotionBlur;
+float kbIgn(vec2 p) {
+    return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); // kf-lint-ignore: res-literal interleaved gradient noise constants
+}
+void main() {
+    float mb = clamp(uMotionBlur, 0.0, 300.0) * 0.01;
+    if (mb < 0.001) {
+        gl_FragColor = kbShade(uTime);
         return;
     }
-    gl_FragColor = kfShakeRender(uTexture, vTex, s, uTime, aspect);
+    // 100 % = 1/48 s shutter (180 degrees at 24 fps). 6..16 taps, stratified with per-pixel jitter.
+    float taps = floor(mix(6.0, 16.0, clamp(mb, 0.0, 1.0)) + 0.5);
+    float shutter = mb * 0.0208333;
+    float j = kbIgn(vTex / max(uTexelSize, vec2(0.00001)));
+    vec4 acc = vec4(0.0);
+    for (int i = 0; i < 16; i++) {
+        if (float(i) >= taps) break;
+        float f = (float(i) + j) / max(taps, 1.0) - 0.5;
+        acc += kbShade(uTime + shutter * f);
+    }
+    gl_FragColor = acc / max(taps, 1.0);
 }

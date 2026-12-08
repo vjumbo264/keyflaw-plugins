@@ -22,6 +22,25 @@
           "amount": 100,
           "speed": 100,
           "startTime": 0.45
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -40,6 +59,25 @@
           "amount": 100,
           "speed": 100,
           "startTime": 0.45
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -58,6 +96,25 @@
           "amount": 100,
           "speed": 100,
           "startTime": 0.45
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -70,6 +127,25 @@
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -88,6 +164,25 @@
           "amount": 100,
           "speed": 100,
           "startTime": 0.45
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -100,6 +195,25 @@
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -118,6 +232,25 @@
           "amount": 100,
           "speed": 100,
           "startTime": 0.45
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -130,6 +263,25 @@
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -142,6 +294,25 @@
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -160,6 +331,25 @@
           "amount": 100,
           "speed": 100,
           "startTime": 0.45
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     },
@@ -178,6 +368,25 @@
           "amount": 100,
           "speed": 100,
           "startTime": 0.45
+        },
+        "mb-strong": {
+          "amount": 150,
+          "speed": 200,
+          "startTime": 0.45,
+          "motionBlur": 300
+        },
+        "mb-off": {
+          "amount": 100,
+          "startTime": 0.45,
+          "motionBlur": 0
+        },
+        "short-1s": {
+          "duration": 1.0,
+          "startTime": 0.1
+        },
+        "never-settles": {
+          "duration": 0,
+          "startTime": 0.1
         }
       }
     }

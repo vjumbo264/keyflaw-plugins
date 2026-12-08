@@ -75,3 +75,10 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 - Shake 1/2/3 = two passes (S_Shake or DissolveShake, then Twitch) as in the .ffx effect chain order.
 - Decision: Turbulent files have no stored evolution animation, so evolutionSpeed is baked at 3 rev/s so they move; Xenoz/Trurb keep their one-hit release.
 - Decision: validator warnings 'no presets / newInstance' are expected and intentional for this pack.
+
+## 2026-12-08 Shakes round, session 6 (v2.1.0: Duration, Motion Blur, Ripple)
+- Owner feedback: some shakes settle, some never do (the constant presets); wants a length slider, a GOOD motion blur slider, and a nicer ripple (Warp Shake = BCC Ripple looked cartoonish).
+- Duration: `build_effects.py` now maps envMode/rise/hold/release to expressions on `uDuration` (scales original timings so the default = original length; 0 = envMode Constant = never settles). Constant layer in a mixed effect (Shake 3) uses `uSettle` so its default look is unchanged. Build Up keeps `Build Up Time`; release = duration - rise.
+- Motion blur: `to_shade()` turns each template main() into `vec4 kbShade(float uT)` and appends a wrapper main that averages 6-16 stratified, IGN-jittered temporal taps (100 % = 1/48 s). Old internal blur (slideBlur, motionBlur toggle) baked to 0 to avoid double blur. Loop bound is literal 16.
+- Ripple: soft smootherstep radial fade (band >= 35 % of radius), centre fade, 4-tap AA, Blinn-Phong normal lighting. Decision: the visible fade area is a bit larger than the AE inner/outer radius pair; reason = removes the hard circle.
+- Lint lessons: `/ taps` needs max(), `normalize(v)` needs `+ 1e-5`.

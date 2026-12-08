@@ -4,7 +4,7 @@
   "kind": "kfplug",
   "id": "motionsalt.shakes",
   "version": "1.0.0",
-  "source_hash": "44aa80437f6f75ca",
+  "source_hash": "119adc4a9fabfe7e",
   "result": "passed",
   "resolutions": [
     {
@@ -40,9 +40,11 @@
         "newInstance",
         "thumbnail",
         "preset-shake_1",
-        "preset-small_shake"
+        "preset-small_shake",
+        "stress",
+        "rgb-split-mirror"
       ],
-      "renders": 172,
+      "renders": 212,
       "animated": true,
       "failures": 0,
       "warnings": []
@@ -62,9 +64,10 @@
         "preset-shake_3_twitch",
         "preset-rgb_shake",
         "preset-small_constant",
-        "preset-build_up"
+        "preset-build_up",
+        "stress"
       ],
-      "renders": 252,
+      "renders": 272,
       "animated": true,
       "failures": 0,
       "warnings": []
@@ -80,9 +83,10 @@
         "newInstance",
         "thumbnail",
         "preset-shake_2",
-        "preset-shake_3"
+        "preset-shake_3",
+        "stress"
       ],
-      "renders": 172,
+      "renders": 192,
       "animated": true,
       "failures": 0,
       "warnings": []
@@ -99,14 +103,13 @@
         "thumbnail",
         "preset-turbulent_2",
         "preset-xenoz_style",
-        "preset-trurb_shake"
+        "preset-trurb_shake",
+        "stress"
       ],
-      "renders": 192,
+      "renders": 212,
       "animated": true,
       "failures": 0,
-      "warnings": [
-        "uses uTime but the animation does not change over 2s in state 'newInstance' (speed param 0, or uTime unused?)"
-      ]
+      "warnings": []
     },
     {
       "id": "ms_warp_shake",
@@ -118,21 +121,17 @@
         "max",
         "newInstance",
         "thumbnail",
-        "preset-warp_shake"
+        "preset-warp_shake",
+        "stress"
       ],
-      "renders": 152,
+      "renders": 172,
       "animated": true,
       "failures": 0,
       "warnings": []
     }
   ],
   "failures": [],
-  "warnings": [
-    {
-      "effect": "ms_turbulent_shake",
-      "message": "uses uTime but the animation does not change over 2s in state 'newInstance' (speed param 0, or uTime unused?)"
-    }
-  ],
+  "warnings": [],
   "references_compared": [],
   "references_missing": [
     "ms_shake_landscape.png",

@@ -120,8 +120,8 @@
   ],
   "last_session_note": "Session 4: phone rejected v1.0.0 (const int loop bound). Fixed lint+example, released example-starter-v1.0.1 (asset verified: literal bound), CI green on 4ea82a3.",
   "shakes_round": {
-    "status": "blocked",
-    "current_phase": "C5",
+    "status": "complete",
+    "current_phase": "done",
     "queue": [
       {
         "id": "C1",
@@ -150,14 +150,14 @@
       {
         "id": "C5",
         "title": "Verify",
-        "status": "blocked",
-        "notes": "Needs headless GL on Actions; workflow_dispatch and git push are refused by the session proxy (403)."
+        "status": "done",
+        "notes": "Simulate on Actions (runs 48115877104, 48116476303, approve 48116931370): 5 effects, 0 failures, no NaN/blank. Sheets reviewed by eye (default/min identity, presets shake, stress states extreme but finite). Added stress states to test.json; Turbulent new instance animates. Limits in docs/SIMULATOR_LIMITS.md."
       },
       {
         "id": "C6",
         "title": "Build and release",
-        "status": "blocked",
-        "notes": "Release must be created by the release workflow; not possible without push/dispatch."
+        "status": "done",
+        "notes": "Release motionsalt-shakes-v1.0.0, asset motionsalt.shakes-1.0.0.kfplug (35179 B) downloaded and inspected: valid zip, manifest + 5 effects, includes expanded, literal loop bounds, no secrets."
       }
     ],
     "decisions": [
@@ -176,26 +176,49 @@
       {
         "decision": "Hold the pack release until source presets are available",
         "reason": "Named presets and exact defaults are required; inferred settings and single-input substitutes do not verify fidelity."
+      },
+      {
+        "decision": "Ship .kfplug only, no .kfpack",
+        "reason": "The pack relies on named presets, typed controls and //@include shared GLSL; the .kfpack path would need a separate format and cannot carry these cleanly. Not built."
+      },
+      {
+        "decision": "Turbulent new instance gets evolutionSpeed 2",
+        "reason": "AE evolution is manual/keyframed; a frozen new instance looks broken in Keyflaw. Presets keep their own values."
+      },
+      {
+        "decision": "Approved references after visual review",
+        "reason": "Sheets checked by eye; stress states finite and non-blank."
       }
     ],
     "known_issues": [
-      "BLOCKER: session git proxy returns 403 'vjumbo264/keyflaw-plugins is not in this session's authorized repository set' for push and for api.github.com (reads via git clone work). add_repo returns 'link your GitHub account'. The PAT cannot override this.",
-      "Local commit exists but is not pushed; also saved as a git bundle."
+      "Not confirmed on phone: status stays 'passed simulation' until Victor sets STATUS.json.",
+      "Simulator cannot verify: Keyflaw orientation, native motion blur, expandBounds, preview vs export, phone GPU precision/perf (docs/SIMULATOR_LIMITS.md).",
+      "Phone validator is stricter than the simulator; first-install problems, if any, must be reported back and become lint rules.",
+      "Dissolve Shake needs two clip inputs in AE; Keyflaw single input is approximated by dissolving to transparent.",
+      "Twitch is a strong candidate host, identified via tdmn match names; defaults of 3 point params assumed centred.",
+      "Keyframe time base of presets unconfirmed (1000 vs 1024 units/frame); only used for default durations, all user-adjustable."
     ],
     "deployment": {
-      "tag": null,
-      "urls": []
+      "tag": "motionsalt-shakes-v1.0.0",
+      "urls": [
+        "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-shakes-v1.0.0",
+        "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-shakes-v1.0.0/motionsalt.shakes-1.0.0.kfplug"
+      ],
+      "secrets": [
+        "GITHUB_PAT (session env only)"
+      ]
     },
     "last_updated": "2026-12-08",
     "next_steps": [
-      "Link GitHub account to Claude (claude.ai connectors) and add vjumbo264/keyflaw-plugins to the session, then push the local commit.",
-      "Run workflow simulate (pack=motionsalt-shakes), review screenshots, approve, then run release for motionsalt-shakes 1.0.0."
+      "Victor: install motionsalt.shakes-1.0.0.kfplug on the phone and report any Problems text or look differences.",
+      "Then set STATUS.json confirmed_on_phone."
     ],
     "verification": {
       "ci_run": 48002283459,
       "commit": "01cd22743b9704c93500d257151a61621c870c85",
       "tests_passed": 95
     },
-    "last_session_note": "Docs, mapping, README, changelog done locally; push/CI/release blocked by proxy authorization."
+    "last_session_note": "Session 4: pushed backlog, simulated, reviewed, approved, released v1.0.0.",
+    "blocker_resolved": "Earlier proxy 403 blocker gone; PAT worked for push, dispatch, releases."
   }
 }

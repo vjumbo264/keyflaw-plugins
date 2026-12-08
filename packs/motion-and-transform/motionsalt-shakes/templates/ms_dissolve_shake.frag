@@ -27,6 +27,10 @@ uniform float uDissolveTime; uniform float uDissolveSpeed;
 uniform float uEnvMode; uniform float uStartTime; uniform float uRise; uniform float uRelease;
 
 void main() {
+    if (uAmount < 0.0001) {
+        gl_FragColor = texture2D(uTexture, clamp(vTex, 0.0, 1.0));
+        return;
+    }
     float aspect = kfAspect(uTexelSize);
     float span = uRise + uRelease;
     float lt = kfLocalTime(uTime, uStartTime, span, 0.0, uEnvMode);

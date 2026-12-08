@@ -112,11 +112,12 @@ void main() {
         vec3 ldir = normalize(vec3(cos(la) * cos(el), sin(la) * cos(el), sin(el)) + 1e-5);
         vec3 hv = normalize(ldir + vec3(0.0, 0.0, 1.0) + 1e-5);
         float focus = clamp((uLightFocus + 100.0) * 0.005, 0.0, 1.0);
-        float sharp = mix(8.0, 140.0, focus) / (0.5 + clamp(uLightWidth, 0.0, 100.0) * 0.015);
+        float sharp = mix(4.0, 24.0, focus) / (0.5 + clamp(uLightWidth, 0.0, 100.0) * 0.015);
         float spec = pow(max(dot(n, hv), 0.0001), sharp);
+        float specFlat = pow(max(hv.z, 0.0001), sharp);
         float flat0 = max(ldir.z, 0.0001);
         float diff = dot(n, ldir) / flat0 - 1.0;
-        float L = uLightLevel * 0.01 * spec * 6.0;
+        float L = uLightLevel * 0.01 * max(spec - specFlat * 0.75, 0.0) * 4.5;
         float amb = clamp(uAmbient * 0.01, 0.0, 1.0);
         vec3 rgb = kfUnpremul(c);
         rgb *= 1.0 + (1.0 - amb) * clamp(diff, -0.6, 0.6);

@@ -63,6 +63,9 @@ uniform float uStartTime;
 
 
 vec4 kbShade(float uT) {
+    if ((3.500000 * uAmount * 0.01) < 0.0001) {
+        return texture2D(uTexture, clamp(vTex, 0.0, 1.0));
+    }
     float aspect = kfAspect(uTexelSize);
     float span = 0.0 + uSettle;
     float lt = kfLocalTime(uT, uStartTime, span, 0.0, (uSettle > 0.0001 ? 1.0 : 0.0));

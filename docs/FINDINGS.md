@@ -82,3 +82,10 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 - Motion blur: `to_shade()` turns each template main() into `vec4 kbShade(float uT)` and appends a wrapper main that averages 6-16 stratified, IGN-jittered temporal taps (100 % = 1/48 s). Old internal blur (slideBlur, motionBlur toggle) baked to 0 to avoid double blur. Loop bound is literal 16.
 - Ripple: soft smootherstep radial fade (band >= 35 % of radius), centre fade, 4-tap AA, Blinn-Phong normal lighting. Decision: the visible fade area is a bit larger than the AE inner/outer radius pair; reason = removes the hard circle.
 - Lint lessons: `/ taps` needs max(), `normalize(v)` needs `+ 1e-5`.
+
+## 2026-12-08 Shakes round, session 7 (review + finish v2.1.0 simulation & release)
+- Intent: picked up from `fdb27de` (v2.1.0). Checked CI run `48129690694` and simulate run `48129700474`: both failed only on `reference-mismatch` (new v2.1.0 test states changed contact sheet dimensions).
+- Visual review of run `48129700474` `sim-out` (`warp_shake_landscape.png`, `shake_2_landscape.png`, etc.):
+  - `warp_shake` row 7 (`mb-off`, `motionBlur=0`, `startTime=0.45`) showed 3 thin 1-px crisp white concentric circles on the wave crests/troughs because `sharp` (~85.3) + `* 6.0` caused `pow(dot(n, hv), sharp)` to spike at `slope=0` (`hv.z^85 = 0.25`) and drop to 0 in 1 px. Softened `sharp` to `mix(4.0, 24.0, focus) / ...` (~16) and subtracted `0.75 * specFlat` (`* 4.5`) in `templates/ms_warp_shake.frag` so the water highlight stays silky smooth even with `motionBlur=0`.
+  - `shake_2` row 2 (`min`, `Amount=0%`) still punched 20% dissolve holes because `kb_uDissolve=20` was not gated by `uAmount`. Added `if (uAmount < 0.0001)` early identity return in `templates/ms_dissolve_shake.frag`.
+  - Added `host-frontend/index.html` placeholder per prompt rule.

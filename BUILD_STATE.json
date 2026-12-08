@@ -120,14 +120,14 @@
   ],
   "last_session_note": "Session 4: phone rejected v1.0.0 (const int loop bound). Fixed lint+example, released example-starter-v1.0.1 (asset verified: literal bound), CI green on 4ea82a3.",
   "shakes_round": {
-    "status": "in progress",
-    "current_phase": "C4",
+    "status": "blocked",
+    "current_phase": "C2",
     "queue": [
       {
         "id": "C1",
         "title": "Category system",
-        "status": "awaiting CI",
-        "notes": "Migrated starter without changing its source; categories, indexes, metadata, and historical tag lookup pass local tests."
+        "status": "done",
+        "notes": "All 11 folders and metadata/index generation pass GitHub Actions 48002283459; the Starter source history and releases are unchanged, and the v1.0.1 rebuild matches the published asset byte-for-byte."
       },
       {
         "id": "C2",
@@ -138,8 +138,8 @@
       {
         "id": "C3",
         "title": "Shared building blocks",
-        "status": "awaiting CI",
-        "notes": "Shared GLSL implemented; local lint and nested fingerprint tests passed. Actions exercises real GLSL via synthetic fixture. Integration into actual shake packs blocked on C4."
+        "status": "implemented; integration blocked",
+        "notes": "Shared helpers compiled/rendered on GitHub Actions 48002283459 (synthetic opaque, alpha and video-like fixture). Integration into actual converted shake packs is not verified."
       },
       {
         "id": "C4",
@@ -189,6 +189,12 @@
     "next_steps": [
       "Provide Shakes.zip containing the 11 .ffx files as a private attachment, not a public repo commit.",
       "Inspect and diff the actual files, finalize mappings, build and simulate the converted pack, then publish only a verified artifact."
-    ]
+    ],
+    "verification": {
+      "ci_run": 48002283459,
+      "commit": "01cd22743b9704c93500d257151a61621c870c85",
+      "tests_passed": 95
+    },
+    "last_session_note": "Pushed all unblocked work. Awaiting source archive for real preset analysis, conversion, simulation and release."
   }
 }

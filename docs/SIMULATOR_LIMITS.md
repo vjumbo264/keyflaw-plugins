@@ -37,3 +37,8 @@ regress against an approved render**. It does **not** prove an effect works or l
 ## MOTIONSALT Shakes: additional checks needed
 
 The shared-motion test exercises a synthetic fixture, not a conversion of the `.ffx` presets. The simulator can compare generated images and catch compile errors, nonfinite values and blank output; it cannot validate After Effects match names, animation curves, proprietary random sequences or visual parity. A spatial blur or a shader shutter integration reuses the current video texture; this is not proof of Keyflaw's native temporal blur or that preview matches export. Neither expanded geometry nor native shutter timing is certified by these tests. Verify layer sizes, preview and export, installation/literal loop handling, and performance on the actual phone separately.
+
+## Shakes round additions
+- The simulator renders stills and a few synthetic frames: it cannot judge real shake feel, phone GPU speed, preview vs export differences, or true shutter motion blur (blur here is a capped spatial approximation).
+- Dissolve Shake's second input clip cannot be provided; only the single-input approximation is tested.
+- Wiggle-style randomness is checked for non-blank, non-NaN output, not for similarity to Sapphire/Continuum RNG.

@@ -57,3 +57,7 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 - No expressions exist in any file (no 'wiggle' text, no expression chunks). Randomness comes from the host effects.
 - Only Slide (and Light in shake 1/2/3 and small constant) operators are enabled in every Twitch instance; Blur/Color/Scale/Time operators are disabled in all five Twitch uses, so they are not converted.
 - Toolchain notes: sandbox can reach github.com and api.github.com with the PAT via GIT_ASKPASS (HTTP 200 on repo read). No node/xvfb locally, so simulation is run through Actions.
+
+## Shakes round, session 3 (blocker)
+- Intent/result: cloned repo with PAT via GIT_ASKPASS (read OK). `git push --dry-run` fails: "access denied by the git proxy: vjumbo264/keyflaw-plugins is not in this session's authorized repository set". api.github.com calls (dispatch, runs) return HTTP 403 "GitHub access to this repository is not enabled for this session". `add_repo(push)` returns "link your GitHub account to let Claude access repositories". Retried after ~1.5 h: same.
+- Work finished locally without GitHub: specs regenerated from decoded data (tools/gen_shake_docs.py), MAPPING.md, pack README/CHANGELOG 1.0.0, SIMULATOR_LIMITS additions, state. 95 tests pass; pack validates with 0 errors. Simulation (C5) and release (C6) still need Actions.

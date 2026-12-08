@@ -1,14 +1,16 @@
-# Turbulent 2.ffx — provisional intake
+# Turbulent 2.ffx
 
-**Evidence:** The preset binary was not available. This records the owner’s observations and a proposed target, not an inspected or reconstructed preset.
+Evidence: decoded from the real preset with `tools/ffx_decode.py` (numbers in `decoded/Turbulent 2.json`). The .ffx itself is not committed.
 
-| Field | Finding |
-|---|---|
-| Suspected family / stack | Adobe Turbulent Displace (owner report); full effect list and order unknown |
-| Proposed Keyflaw behavior | Turbulent warp |
-| Preset defaults, parameter names and ranges | No per-file values or ranges independently verified |
-| Keyframes and expressions | No timestamps, values, interpolation, or expression text recovered |
+- **Effect chain (match names):** ADBE Turbulent Displace
+- **Keyflaw target:** effect(s) `ms_turbulent_shake`, named preset(s) `turbulent_2`
 
-Adobe documents fractal UV warping driven by displacement type, amount, size, offset, complexity and evolution, plus seed, cycle, pinning and resize controls. Instance count, displacement mode and whether evolution is keyed or expression-driven remain unknown. [Vendor documentation](https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/distort-effects.html).
+## Parameters (name, static value, keyframes)
 
-See [MAPPING.md](MAPPING.md) for the proposed controls and verification requirements.
+| Match | Name | Static | Keys |
+|---|---|---|---|
+| ADBE End of path sentinel | Size |  | 1 |
+
+## Notes
+- No expressions exist in the file; any randomness comes from the host effect.
+- Unknown: exact vendor RNG and exact time base of keyframes (1000 or 1024 raw units per frame assumed). Both are re-created, not copied; see MAPPING.md.

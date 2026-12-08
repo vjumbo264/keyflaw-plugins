@@ -11,11 +11,17 @@
       "states": {
         "stress": {
           "amount": 300,
-          "speed": 400
+          "speed": 400,
+          "startTime": 0.45
         },
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "hit-active": {
+          "amount": 100,
+          "speed": 100,
+          "startTime": 0.45
         }
       }
     },
@@ -23,11 +29,17 @@
       "states": {
         "stress": {
           "amount": 300,
-          "speed": 400
+          "speed": 400,
+          "startTime": 0.45
         },
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "hit-active": {
+          "amount": 100,
+          "speed": 100,
+          "startTime": 0.45
         }
       }
     },
@@ -35,11 +47,17 @@
       "states": {
         "stress": {
           "amount": 300,
-          "speed": 400
+          "speed": 400,
+          "startTime": 0.45
         },
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "hit-active": {
+          "amount": 100,
+          "speed": 100,
+          "startTime": 0.45
         }
       }
     },
@@ -59,11 +77,17 @@
       "states": {
         "stress": {
           "amount": 300,
-          "speed": 400
+          "speed": 400,
+          "startTime": 0.45
         },
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "hit-active": {
+          "amount": 100,
+          "speed": 100,
+          "startTime": 0.45
         }
       }
     },
@@ -83,11 +107,17 @@
       "states": {
         "stress": {
           "amount": 300,
-          "speed": 400
+          "speed": 400,
+          "startTime": 0.45
         },
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "hit-active": {
+          "amount": 100,
+          "speed": 100,
+          "startTime": 0.45
         }
       }
     },
@@ -119,11 +149,17 @@
       "states": {
         "stress": {
           "amount": 300,
-          "speed": 400
+          "speed": 400,
+          "startTime": 0.45
         },
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "hit-active": {
+          "amount": 100,
+          "speed": 100,
+          "startTime": 0.45
         }
       }
     },
@@ -131,11 +167,17 @@
       "states": {
         "stress": {
           "amount": 300,
-          "speed": 400
+          "speed": 400,
+          "startTime": 0.45
         },
         "half": {
           "amount": 50,
           "speed": 50
+        },
+        "hit-active": {
+          "amount": 100,
+          "speed": 100,
+          "startTime": 0.45
         }
       }
     }

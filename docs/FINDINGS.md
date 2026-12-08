@@ -68,3 +68,10 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 - FIX: added `stress` states to test.json per effect (envMode constant, big amplitudes, motion blur, RGB split, dissolve 50); Turbulent new instance now has evolutionSpeed 2 so a freshly applied effect animates (AE original evolution is manual/keyframed; presets keep their own values). The simulator warning "does not animate in newInstance" is resolved by this.
 - Tooling note: simulate dispatch inputs must be strings ("approve":"false"); dispatch returns 204; the bot commits screenshots to main, so `git pull --rebase` before pushing.
 - RESULT: release `motionsalt-shakes-v1.0.0` created by the release workflow (run 48117275138). Asset inspected after download. `.kfpack` deliberately not built (presets + typed controls + shared includes are .kfplug features). All C1-C6 done.
+
+## 2026-12-08 Shakes round, session 5 (OWNER REDESIGN)
+- Owner feedback: the pack must be a preset pack with the 11 ORIGINAL names, minimal controls (amount, speed), exact looks baked in. Selecting the 2nd+ preset in the old effects did nothing on the phone; only the first worked. Cause not proven (likely preset switching in Keyflaw, plus Shake 1/2/3 being split over two effects); the redesign removes presets entirely.
+- Implemented v2.0.0: `build_effects.py` `bake()` renames every template uniform to `kb_u*`, bakes preset values as `const float` (never #define: the phone rejects #define/const-int in loop bounds, so loop bounds stay literals), and rewrites Amount/Speed usages to `(base * uAmount * 0.01)` / `(base * uSpeed * 0.01)`. Speed scales frequency family (shake), `speed` (twitch/warp) and evolutionSpeed (turbulent).
+- Shake 1/2/3 = two passes (S_Shake or DissolveShake, then Twitch) as in the .ffx effect chain order.
+- Decision: Turbulent files have no stored evolution animation, so evolutionSpeed is baked at 3 rev/s so they move; Xenoz/Trurb keep their one-hit release.
+- Decision: validator warnings 'no presets / newInstance' are expected and intentional for this pack.

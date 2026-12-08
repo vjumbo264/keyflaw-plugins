@@ -1,18 +1,24 @@
-# MOTIONSALT Shakes
+# MOTIONSALT Shakes (pack of 11 presets)
 
-Five Keyflaw effects that rebuild 11 After Effects shake presets (Sapphire S_Shake / DissolveShake, Video Copilot Twitch, native Turbulent Displace, Continuum Ripple) as named presets.
+**This is a preset pack, not a shake effect.** Each item is one of Victor's original After Effects shake presets, converted to Keyflaw, with the original name. Apply it and it looks like the original. The user only keyframes the bare minimum.
 
-| Effect | Presets |
-|---|---|
-| MS Shake | Shake 1, Small Shake |
-| MS Twitch Shake | Shake 1/2/3 Twitch, RGB Shake, Small Constant Shake, Build Up Shake |
-| MS Dissolve Shake | Shake 2, Shake 3 |
-| MS Turbulent Shake | Turbulent 2, Xenoz Style Turb, Trurb Shake |
-| MS Warp Shake | Warp Shake |
+| Effect (original name) | Original contents | Controls |
+|---|---|---|
+| Shake 1 | Sapphire S_Shake + Twitch | Amount, Speed, Start Time |
+| Shake 2 | Sapphire S_DissolveShake + Twitch | Amount, Speed, Start Time |
+| Shake 3 | Sapphire S_DissolveShake + Twitch | Amount, Speed, Start Time |
+| Small Shake | Sapphire S_Shake (constant) | Amount, Speed |
+| RGB Shake | Twitch slide + RGB split | Amount, Speed, Start Time |
+| Small Constent Shake | Twitch slide + light (constant) | Amount, Speed |
+| Build Up Shake | Twitch, ramping up | Amount, Speed, Start Time, Build Up Time |
+| Warp Shake | Continuum Ripple (constant) | Amount, Speed |
+| Turbulent 2 | Turbulent Displace | Amount, Speed |
+| Xenoz Style Turb | Turbulent Displace | Amount, Speed, Start Time |
+| Trurb Shake | Turbulent Displace | Amount, Speed, Start Time |
 
-- Format: `.kfplug` (plugin api 1), pack id `motionsalt.shakes`
-- Uses `shared/envelope.glsl`, `noise2.glsl`, `shakecore.glsl`. Parameter mapping: `docs/shake-presets/MAPPING.md`.
-- Regenerate effect files: `python3 packs/motion-and-transform/motionsalt-shakes/build_effects.py`.
+- Amount 100 % and Speed 100 % = the original preset. Keyframe Amount (and Speed) to place the shake.
+- Format `.kfplug`, pack id `motionsalt.shakes`. Parameter mapping: `docs/shake-presets/MAPPING.md`.
+- Regenerate: `python3 packs/motion-and-transform/motionsalt-shakes/build_effects.py` (baked values live in that file; shader templates in `templates/`).
 
 ## Import (Android)
-Download the `.kfplug` from the Releases page (tag `motionsalt-shakes-v<version>`), then import it in Keyflaw (Settings > Plugins > Install from file).
+Download the `.kfplug` from Releases (tag `motionsalt-shakes-v<version>`), then import it in Keyflaw.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates source/manifest.json and source/effects/*/effect.json for MOTIONSALT Shakes.
+"""Generates source/manifest.json, effect.json and baked pass shaders for MOTIONSALT Shakes (v2: one effect per original preset).
 
 The numbers in PRESETS come from tools/ffx_decode.py output (docs/shake-presets/decoded/*.json).
 Time units: preset keyframe spans were read as 1000 (or 1024) raw units per frame at 30 fps; see docs/shake-presets/MAPPING.md.
@@ -221,38 +221,148 @@ P_WARP = [
 ]
 
 
-def make(eid, name, cat, params, presets, new_over, thumb_over):
-    d = {"id": eid, "name": name, "category": cat, "params": params, "presets": presets,
-         "newInstanceValues": new_over, "thumbnailValues": thumb_over,
-         "passes": [{"shader": "pass0.frag"}]}
-    out = SRC / "effects" / eid
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "effect.json").write_text(json.dumps(d, indent=2) + "\n")
+
+# ---------------------------------------------------------------------------
+# v2 design (owner request, 2026-12-08): every original After Effects shake file is ONE effect with the
+# original name and its look BAKED IN. Only Amount, Speed (and Start Time / Build Up Time where the
+# preset is a one-hit) are exposed. No preset dropdowns, no tuning panels. The templates above
+# (SH, SHD, TWITCH, TURB, WARP and the P_* values) are the source of the baked numbers.
+# ---------------------------------------------------------------------------
+import re
 
 
-def vals(pres, pid, **over):
-    v = dict([p for p in pres if p["id"] == pid][0]["values"])
-    v.update(over)
-    return v
+
+def uname(pid):
+    return "u" + pid[0].upper() + pid[1:]
+
+SHAKE_FREQ = ["frequency", "twitchFreq", "randFreq", "waveFreq", "rgbFreq"]
+
+def fnum(v):
+    return format(float(v), ".6f")
+
+def bake(src, params, values, speed_ids, amount_scale_id, exposed_direct):
+    """Rename every template uniform to kb_<name>; baked ones become const floats, Amount/Speed scale the
+    preset value by the exposed percent uniform, exposed_direct stay real uniforms."""
+    used_exposed = set()
+    decl = []
+    ids = [p["id"] for p in params]
+    for pid in ids:
+        u = uname(pid)
+        src = re.sub(r"uniform\s+float\s+" + u + r"\s*;[ \t]*", "", src)
+    for pid in ids:
+        u = uname(pid)
+        v = values[pid]
+        if pid in exposed_direct:
+            if re.search(r"\b" + u + r"\b", src):
+                used_exposed.add(pid)
+                decl.append("uniform float %s;" % u)
+            continue
+        if not re.search(r"\b" + u + r"\b", src):
+            continue
+        if pid == amount_scale_id:
+            expr = "(%s * uAmount * 0.01)" % fnum(v)
+            used_exposed.add("amount")
+        elif pid in speed_ids:
+            expr = "(%s * uSpeed * 0.01)" % fnum(v)
+            used_exposed.add("speed")
+        else:
+            expr = None
+        if expr is None:
+            src = re.sub(r"\b" + u + r"\b", "kb_" + u, src)
+            decl.append("const float kb_%s = %s;" % (u, fnum(v)))
+        else:
+            src = re.sub(r"\b" + u + r"\b", expr, src)
+    ds = []
+    if "amount" in used_exposed:
+        ds.append("uniform float uAmount;")
+    if "speed" in used_exposed:
+        ds.append("uniform float uSpeed;")
+    ds += decl
+    block = "\n// baked preset values (original After Effects preset)\n" + "\n".join(ds) + "\n"
+    m = re.search(r"uniform vec2 uTexelSize;[ \t]*\n", src)
+    assert m, "no uTexelSize line"
+    src = src[:m.end()] + block + src[m.end():]
+    return src, used_exposed
+
+def exposed_params(oneshot, buildup_default=None, speed=True):
+    ps = [S("amount", "Amount (%)", 100, 0, 300, "Shake"),
+          S("speed", "Speed (%)", 100, 0, 400, "Shake")]
+    if oneshot:
+        ps.append(S("startTime", "Start Time (s)", 0, 0, 60, "Shake"))
+    if buildup_default is not None:
+        ps.append(S("rise", "Build Up Time (s)", buildup_default, 0, 10, "Shake"))
+    return ps
+
+def find(pres, pid):
+    return dict([p for p in pres if p["id"] == pid][0]["values"])
+
+TEMPLATES = {"shake": ("ms_shake", SH), "dissolve": ("ms_dissolve_shake", SHD), "twitch": ("ms_twitch", TWITCH),
+             "turb": ("ms_turbulent_shake", TURB), "warp": ("ms_warp_shake", WARP)}
+
+# id, display name (original file name), Keyflaw category, [(template, values, speed ids, amount id)], keep rise exposed
+EFFECTS = [
+    ("shake_1", "Shake 1", "Gerak", [("shake", find(P_SHAKE, "shake_1")), ("twitch", find(P_TWITCH, "shake_1_twitch"))]),
+    ("shake_2", "Shake 2", "Gerak", [("dissolve", find(P_DISS, "shake_2")), ("twitch", find(P_TWITCH, "shake_2_twitch"))]),
+    ("shake_3", "Shake 3", "Gerak", [("dissolve", find(P_DISS, "shake_3")), ("twitch", find(P_TWITCH, "shake_3_twitch"))]),
+    ("small_shake", "Small Shake", "Gerak", [("shake", find(P_SHAKE, "small_shake"))]),
+    ("rgb_shake", "RGB Shake", "Gerak", [("twitch", find(P_TWITCH, "rgb_shake"))]),
+    ("small_constent_shake", "Small Constent Shake", "Gerak", [("twitch", find(P_TWITCH, "small_constant"))]),
+    ("build_up_shake", "Build Up Shake", "Gerak", [("twitch", find(P_TWITCH, "build_up"))]),
+    ("warp_shake", "Warp Shake", "Distorsi", [("warp", dict(find(P_WARP, "warp_shake"), morphTime=0.37))]),
+    ("turbulent_2", "Turbulent 2", "Distorsi", [("turb", dict(find(P_TURB, "turbulent_2"), evolutionSpeed=3))]),
+    ("xenoz_style_turb", "Xenoz Style Turb", "Distorsi", [("turb", dict(find(P_TURB, "xenoz_style"), evolutionSpeed=3))]),
+    ("trurb_shake", "Trurb Shake", "Distorsi", [("turb", dict(find(P_TURB, "trurb_shake"), evolutionSpeed=3))]),
+]
 
 
-make("ms_shake", "MS Shake", "Gerak", SH, P_SHAKE, vals(P_SHAKE, "small_shake"),
-     vals(P_SHAKE, "shake_1", envMode=0, amount=3))
-make("ms_twitch", "MS Twitch Shake", "Gerak", TWITCH, P_TWITCH, vals(P_TWITCH, "small_constant", amount=40),
-     vals(P_TWITCH, "rgb_shake", envMode=0))
-make("ms_dissolve_shake", "MS Dissolve Shake", "Gerak", SHD, P_DISS, vals(P_DISS, "shake_3"),
-     vals(P_DISS, "shake_3", dissolve=35, dissolveEnd=35))
-make("ms_turbulent_shake", "MS Turbulent Shake", "Distorsi", TURB, P_TURB, vals(P_TURB, "turbulent_2", evolutionSpeed=2),
-     vals(P_TURB, "turbulent_2", amount=70, evolutionSpeed=2))
-make("ms_warp_shake", "MS Warp Shake", "Distorsi", WARP, P_WARP, vals(P_WARP, "warp_shake", morphTime=0.01),
-     vals(P_WARP, "warp_shake", morphTime=0.01))
+def amount_id(tpl):
+    return {"shake": "amount", "dissolve": "amount", "twitch": "amount", "turb": "amount", "warp": "amount"}[tpl]
 
-manifest = {"format": 1, "api": 1, "id": "motionsalt.shakes", "name": "MOTIONSALT Shakes", "version": "1.0.0",
-            "versionCode": 1, "author": "MOTIONSALT",
-            "description": "Shake presets rebuilt as Keyflaw effects: Sapphire-style shake, dissolve shake, Twitch-style slide/RGB shakes, turbulent displace and ripple warp.",
-            "license": "CC0-1.0",
-            "effects": ["ms_shake", "ms_twitch", "ms_dissolve_shake", "ms_turbulent_shake", "ms_warp_shake"]}
-(SRC / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-for e in manifest["effects"]:
-    n = len(json.loads((SRC / "effects" / e / "effect.json").read_text())["params"])
-    print(e, n, "params")
+def speed_ids(tpl):
+    return {"shake": SHAKE_FREQ, "dissolve": SHAKE_FREQ, "twitch": ["speed"], "turb": ["evolutionSpeed"],
+            "warp": ["speed"]}[tpl]
+
+def build_all():
+    import shutil
+    eff_root = SRC / "effects"
+    if eff_root.exists():
+        shutil.rmtree(eff_root)
+    ids = []
+    for eid, name, cat, layers in EFFECTS:
+        out = eff_root / eid
+        out.mkdir(parents=True)
+        passes = []
+        exposed = set()
+        envmodes = []
+        rise_default = None
+        for n, (tpl, vals) in enumerate(layers):
+            folder, params = TEMPLATES[tpl]
+            src = (SRC.parent / "templates" / (folder + ".frag")).read_text()
+            direct = {"startTime", "rise"} if (tpl in ("twitch",) and eid == "build_up_shake") else {"startTime"}
+            if vals["envMode"] == 0:
+                direct = set()
+            baked, used = bake(src, params, vals, speed_ids(tpl), amount_id(tpl), direct)
+            fname = "pass%d.frag" % n
+            (out / fname).write_text(baked)
+            passes.append({"shader": fname})
+            exposed |= used
+            envmodes.append(vals["envMode"])
+            if eid == "build_up_shake":
+                rise_default = vals["rise"]
+        oneshot = any(m != 0 for m in envmodes)
+        ps = exposed_params(oneshot, buildup_default=rise_default)
+        d = {"id": eid, "name": name, "category": cat, "params": ps, "passes": passes}
+        (out / "effect.json").write_text(json.dumps(d, indent=2) + "\n")
+        ids.append(eid)
+    manifest = {"format": 1, "api": 1, "id": "motionsalt.shakes", "name": "MOTIONSALT Shakes", "version": "2.0.0",
+                "versionCode": 2, "author": "MOTIONSALT",
+                "description": "The 11 original shake presets as ready-made effects with their original names. Apply one, keyframe Amount and Speed.",
+                "license": "CC0-1.0", "effects": ids}
+    (SRC / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return ids
+
+
+if __name__ == "__main__":
+    for e in build_all():
+        d = json.loads((SRC / "effects" / e / "effect.json").read_text())
+        print(e, [p["id"] for p in d["params"]], len(d["passes"]), "pass(es)")

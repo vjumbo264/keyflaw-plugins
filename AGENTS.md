@@ -89,3 +89,7 @@ Victor imports the asset on his phone from the Releases page or the README index
 
 ## 9. Checklist before you say "done"
 `python3 -m unittest discover -s tests -t .` passes; `kf.py validate` is clean; sim passed on Actions and you looked at the sheets; references approved; CHANGELOG + README written; release exists with the asset; `BUILD_STATE.json` and `docs/FINDINGS.md` updated and pushed. Final message to Victor: what works, what the simulator cannot verify, the release link, and what he must test on the phone.
+
+
+## PACK DESIGN RULE: presets are packs, not tunable effects (owner decision 2026-12-08)
+When Victor converts After Effects presets (.ffx) the result is a **pack of ready-made effects, one per original file, using the ORIGINAL file name** (keep original spelling, even typos). Bake the look into the shader as `const float`s. Expose only the bare minimum: Amount (%), Speed (%), and Start Time (s) for one-hit presets (plus a build-up time where the preset ramps). Defaults = the original look. Do NOT build one big tunable effect with dozens of sliders or a preset dropdown: the `presets` list did not work on the phone when switching to the 2nd+ entry. If an original file held two stacked AE effects, make ONE Keyflaw effect with two passes. Reference implementation: `packs/motion-and-transform/motionsalt-shakes/build_effects.py` (`bake()`).

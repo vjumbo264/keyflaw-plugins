@@ -1,13 +1,19 @@
 {
   "name": "MOTIONSALT Shakes",
   "category": "motion-and-transform",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "effects": [
-    "ms_dissolve_shake",
-    "ms_shake",
-    "ms_turbulent_shake",
-    "ms_twitch",
-    "ms_warp_shake"
+    "shake_1",
+    "shake_2",
+    "shake_3",
+    "small_shake",
+    "rgb_shake",
+    "small_constent_shake",
+    "build_up_shake",
+    "warp_shake",
+    "turbulent_2",
+    "xenoz_style_turb",
+    "trurb_shake"
   ],
   "formats": [
     "kfplug"

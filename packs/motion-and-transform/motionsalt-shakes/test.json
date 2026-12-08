@@ -5,94 +5,137 @@
     "mean": 2.0,
     "fraction": 0.005
   },
-  "allowBlank": [
-    "ms_dissolve_shake:max"
-  ],
+  "allowBlank": [],
   "effects": {
-    "ms_shake": {
+    "shake_1": {
       "states": {
         "stress": {
-          "amount": 5,
-          "xRand": 400,
-          "yRand": 400,
-          "zRand": 300,
-          "tRand": 20,
-          "xWave": 200,
-          "motionBlur": 1,
-          "blurLen": 3,
-          "rAmp": 3,
-          "bAmp": 0,
-          "rPhase": 0.2,
-          "style": 1,
-          "envMode": 0,
-          "edgeX": 1,
-          "edgeY": 0
+          "amount": 300,
+          "speed": 400
         },
-        "rgb-split-mirror": {
-          "amount": 2,
-          "xRand": 120,
-          "yRand": 120,
-          "rAmp": 2,
-          "gAmp": 1,
-          "bAmp": 0,
-          "rPhase": 0.1,
-          "rgbRand": 2,
-          "envMode": 0,
-          "edgeX": 2,
-          "edgeY": 2
+        "half": {
+          "amount": 50,
+          "speed": 50
         }
       }
     },
-    "ms_dissolve_shake": {
+    "shake_2": {
       "states": {
         "stress": {
-          "amount": 5,
-          "xRand": 400,
-          "yRand": 400,
-          "motionBlur": 1,
-          "blurLen": 3,
-          "dissolve": 50,
-          "dissolveEnd": 50,
-          "envMode": 0
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
         }
       }
     },
-    "ms_twitch": {
+    "shake_3": {
       "states": {
         "stress": {
-          "amount": 500,
-          "speed": 500,
-          "slideAmount": 100,
-          "slideTwitches": 50,
-          "rgbSplit": 100,
-          "lightOn": 1,
-          "lightAmount": 150,
-          "envMode": 0
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
         }
       }
     },
-    "ms_turbulent_shake": {
+    "small_shake": {
       "states": {
         "stress": {
-          "amount": 400,
-          "size": 5,
-          "sizeEnd": 5,
-          "complexity": 5,
-          "evolutionSpeed": 10,
-          "envMode": 0
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
         }
       }
     },
-    "ms_warp_shake": {
+    "rgb_shake": {
       "states": {
         "stress": {
-          "amount": 1,
-          "radius": 2000,
-          "waveWidth": 2,
-          "height": 100,
-          "intensity": 1,
-          "lightLevel": 400,
-          "envMode": 0
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
+        }
+      }
+    },
+    "small_constent_shake": {
+      "states": {
+        "stress": {
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
+        }
+      }
+    },
+    "build_up_shake": {
+      "states": {
+        "stress": {
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
+        }
+      }
+    },
+    "warp_shake": {
+      "states": {
+        "stress": {
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
+        }
+      }
+    },
+    "turbulent_2": {
+      "states": {
+        "stress": {
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
+        }
+      }
+    },
+    "xenoz_style_turb": {
+      "states": {
+        "stress": {
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
+        }
+      }
+    },
+    "trurb_shake": {
+      "states": {
+        "stress": {
+          "amount": 300,
+          "speed": 400
+        },
+        "half": {
+          "amount": 50,
+          "speed": 50
         }
       }
     }

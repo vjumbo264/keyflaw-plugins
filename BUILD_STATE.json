@@ -121,7 +121,7 @@
   "last_session_note": "Session 4: phone rejected v1.0.0 (const int loop bound). Fixed lint+example, released example-starter-v1.0.1 (asset verified: literal bound), CI green on 4ea82a3.",
   "shakes_round": {
     "status": "in progress",
-    "current_phase": "C2",
+    "current_phase": "C3",
     "queue": [
       {
         "id": "C1",
@@ -132,8 +132,8 @@
       {
         "id": "C2",
         "title": "Preset analysis",
-        "status": "pending",
-        "notes": ""
+        "status": "blocked",
+        "notes": "11 provisional notes, vendor controls/mapping, and a tested RIFF/RIFX intake utility are in the repo; no actual FFX files to inspect."
       },
       {
         "id": "C3",
@@ -168,6 +168,10 @@
       {
         "decision": "Keep Utilities non-importable",
         "reason": "Shared GLSL and build tools remain at their existing stable paths."
+      },
+      {
+        "decision": "Identify Twitch as a candidate, not a verified match",
+        "reason": "The public documentation matches distinctive control names but cannot identify per-file match names, disabled effects, or stack order."
       }
     ],
     "known_issues": [

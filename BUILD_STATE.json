@@ -111,6 +111,11 @@
       "id": "D14",
       "decision": "MOTIONSALT Shakes v2.0.0: preset pack, 11 effects with original file names, looks baked in, only Amount/Speed(/Start Time, Build Up Time) exposed, no presets list.",
       "reason": "Owner request 2026-12-08; presets 2+ did not work on phone. Rule recorded in AGENTS.md."
+    },
+    {
+      "id": "D15",
+      "decision": "MOTIONSALT Shakes v2.1.0: subtract full flat specular baseline (specFlat) in Warp Shake and gate DissolveShake on uAmount > 0.",
+      "reason": "Visual review of v2.1.0 sim sheets caught 1-px wireframe rings at zero-slope wave crests when motionBlur=0 (mb-off), and 20% dissolve speckles in shake_2 min state when Amount=0."
     }
   ],
   "known_issues": [
@@ -120,10 +125,10 @@
     "Phone validator is stricter than the simulator; v1.0.0 of example-starter fails to install on the phone (superseded by 1.0.1). Further phone-only errors may exist behind the first one."
   ],
   "next_steps": [
-    "Victor: install example-starter 1.0.1 (release example-starter-v1.0.1) and report any new Problems text so it becomes a lint rule.",
+    "Victor: install motionsalt.shakes-2.1.0.kfplug (release motionsalt-shakes-v2.1.0) on the phone, test Duration, Motion Blur, and Warp Shake ripple, and set packs/motion-and-transform/motionsalt-shakes/STATUS.json if confirmed.",
     "Later: emulator run of the real app."
   ],
-  "last_session_note": "2026-12-08: redesigned Shakes to v2.0.0 (11 original-name effects). Release motionsalt-shakes-v2.0.0. Not confirmed on phone.",
+  "last_session_note": "2026-12-08: finished v2.1.0 (Duration + Motion Blur + smooth Warp Shake ripple + gated Dissolve off-state), approved simulation on Actions, released motionsalt-shakes-v2.1.0. Not confirmed on phone.",
   "shakes_round": {
     "status": "complete",
     "current_phase": "done",
@@ -227,6 +232,9 @@
     "blocker_resolved": "Earlier proxy 403 blocker gone; PAT worked for push, dispatch, releases."
   },
   "deployment": {
-    "shakes_v2_release": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-shakes-v2.0.0"
-  }
+    "shakes_v2_release": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-shakes-v2.0.0",
+    "shakes_v2_1_release": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-shakes-v2.1.0",
+    "shakes_v2_1_asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-shakes-v2.1.0/motionsalt.shakes-2.1.0.kfplug"
+  },
+  "last_updated": "2026-12-08"
 }

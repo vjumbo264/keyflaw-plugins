@@ -106,6 +106,11 @@
       "id": "D13",
       "decision": "Loop bounds must be numeric literals (lint ERROR otherwise). Reverses the session-1 decision to allow const int.",
       "reason": "Real Keyflaw rejected const-int bound: 'for loop condition must compare i with a constant' (soft_glow/pass0.frag:41)."
+    },
+    {
+      "id": "D14",
+      "decision": "MOTIONSALT Shakes v2.0.0: preset pack, 11 effects with original file names, looks baked in, only Amount/Speed(/Start Time, Build Up Time) exposed, no presets list.",
+      "reason": "Owner request 2026-12-08; presets 2+ did not work on phone. Rule recorded in AGENTS.md."
     }
   ],
   "known_issues": [
@@ -118,7 +123,7 @@
     "Victor: install example-starter 1.0.1 (release example-starter-v1.0.1) and report any new Problems text so it becomes a lint rule.",
     "Later: emulator run of the real app."
   ],
-  "last_session_note": "Session 4: phone rejected v1.0.0 (const int loop bound). Fixed lint+example, released example-starter-v1.0.1 (asset verified: literal bound), CI green on 4ea82a3.",
+  "last_session_note": "2026-12-08: redesigned Shakes to v2.0.0 (11 original-name effects). Release motionsalt-shakes-v2.0.0. Not confirmed on phone.",
   "shakes_round": {
     "status": "complete",
     "current_phase": "done",
@@ -220,5 +225,8 @@
     },
     "last_session_note": "Session 4: pushed backlog, simulated, reviewed, approved, released v1.0.0.",
     "blocker_resolved": "Earlier proxy 403 blocker gone; PAT worked for push, dispatch, releases."
+  },
+  "deployment": {
+    "shakes_v2_release": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-shakes-v2.0.0"
   }
 }

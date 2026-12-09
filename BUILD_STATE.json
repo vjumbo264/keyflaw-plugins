@@ -124,7 +124,7 @@
   "last_updated": "2026-12-09",
   "new_effects_round": {
     "status": "in_progress",
-    "current_phase": "N8/N9 for packs that do not need N6/N7",
+    "current_phase": "N7 Inferno source port; N6 previously committed, pending simulation",
     "queue": [
       {
         "id": "N1",
@@ -159,14 +159,14 @@
       {
         "id": "N6",
         "title": "Port CrimsonFX",
-        "status": "blocked",
-        "notes": "BLOCKED: CrimsonFX HTML not available in this session (only the prompt .md was uploaded; not in repo or history)."
+        "status": "in_progress",
+        "notes": "Existing harness-derived port at 9782c95; awaiting simulation this session"
       },
       {
         "id": "N7",
         "title": "Port InfernoFX",
-        "status": "blocked",
-        "notes": "BLOCKED: InfernoFX HTML not available in this session (palette LUT and flame maths live only in that file)."
+        "status": "in_progress",
+        "notes": "Inferno harness now attached"
       },
       {
         "id": "N8",
@@ -236,9 +236,10 @@
       ],
       "secrets": [
         "GITHUB_PAT (env GH_TOKEN, never stored)"
-      ]
+      ],
+      "legacy": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/legacy-motion-salt-fx-1.9.2"
     },
     "last_updated": "2026-12-09",
-    "last_session_note": "started"
+    "last_session_note": "Rollback prerelease uploaded; resuming on plugin-format main"
   }
 }

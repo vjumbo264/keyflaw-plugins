@@ -121,3 +121,9 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 - "Can't find Crimson/texture effects": CrimsonFX and InfernoFX did not exist (blocked), and in kfpack the effects sat in different category shelves. kfplug puts every effect on the Plugin shelf.
 - DECISION: switch ALL packs to .kfplug (`tools/kfpack_to_kfplug.py`, ids lowercased ms_*, plugin ids motionsalt.<name>, version 2.0.0, versionCode 1; kfpack 1.0.0 releases stay untouched). release_check skips the versionCode comparison when the previous tag was a kfpack.
 - KNOWN LIMIT of kfplug: no expandBounds, so Shatter pieces / flames cannot leave the layer box; apply to a full-frame or padded layer. Written in README and SIMULATOR_LIMITS.
+
+## 2026-12-09 completion session
+- Resumed from `9782c95`, which already contains the CrimsonFX source port and the .kfplug conversion based on owner feedback. Keep existing 1.0.0 .kfpack releases immutable. Continue the post-feedback plugin branch; the newly supplied Inferno harness unblocks N7. No applet changes.
+- CrimsonFX HTML was not attached this session: use the previously committed, harness-based N6 source and spec and validate them in the simulator; do not claim fresh comparison with the HTML.
+- Legacy release and asset creation both returned HTTP 201. Local ZIP integrity passed; release metadata matches size 26,507 bytes and SHA-256 d72ad9becf40bcbb46307eea306192a7348ef6cda27d4ba1f1dd82bbfdc8fa7e. Original ZIP not committed.
+- N7 intent: port Inferno fuel/heat to a deterministic backward advection pass, retain exact harness palette stops and preset values, then composite with analytic sparks and a small separable halo.

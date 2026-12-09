@@ -113,3 +113,11 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 - Plan: release the four packs that are complete (distortion, blur-and-sharpen, color, masks); stylize 1.0.0 with Low JPEG only, Crimson in 1.1.0; generators when Inferno exists.
 - RESULT: simulate(approve) run 48264764455 success; releases published via release.yml: distortion, blur-and-sharpen, color, masks, stylize (all v1.0.0, .kfpack). Stylize 1.0.0 contains Low JPEG only; CrimsonFX will ship as stylize 1.1.0. Generators has no pack yet (Inferno).
 - Legacy rollback asset (old com.motionsalt.fx 1.9.2 .kfpack) was not uploaded: file not present this session and not in git history by design.
+
+## 2026-12-09 plugin_round, session 3 (OWNER FEEDBACK after the kfpack releases)
+- Owner: wanted PLUGINS (.kfplug), not packs; could not see Ripple light; could not find Crimson / texture effects; Shatter depth (sides) looked empty and its colour could not be changed.
+- Attachments are now present (all 7 HTML files), so N6 (CrimsonFX) and N7 (InfernoFX) are no longer blocked.
+- ROOT-CAUSE HYPOTHESIS (not provable here): Ripple `lightColor` and Shatter `sideColor` were kfpack COLOR (vec3) params. The owner reports an empty colour control for the depth; Ripple light is `spec * lightColor`, so a black/empty colour = no visible light. kfplug has no COLOR type: it uses a `colors` entry over three 0..1 scalars (uXR/uXG/uXB). Converting removes the vec3 path entirely.
+- "Can't find Crimson/texture effects": CrimsonFX and InfernoFX did not exist (blocked), and in kfpack the effects sat in different category shelves. kfplug puts every effect on the Plugin shelf.
+- DECISION: switch ALL packs to .kfplug (`tools/kfpack_to_kfplug.py`, ids lowercased ms_*, plugin ids motionsalt.<name>, version 2.0.0, versionCode 1; kfpack 1.0.0 releases stay untouched). release_check skips the versionCode comparison when the previous tag was a kfpack.
+- KNOWN LIMIT of kfplug: no expandBounds, so Shatter pieces / flames cannot leave the layer box; apply to a full-frame or padded layer. Written in README and SIMULATOR_LIMITS.

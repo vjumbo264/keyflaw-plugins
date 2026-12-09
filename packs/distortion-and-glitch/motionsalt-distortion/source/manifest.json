@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "motionsalt.distortion",
+  "name": "MOTIONSALT Distortion",
+  "version": "2.0.0",
+  "versionCode": 1,
+  "author": "MOTIONSALT",
+  "description": "Optics Compensation, Squeeze, Pinch / Bulge, Ripple and Shatter.",
+  "license": "All rights reserved",
+  "effects": [
+    "ms_optics",
+    "ms_squeeze",
+    "ms_pinch_bulge",
+    "ms_bcc_ripple",
+    "ms_shatter_3d"
+  ]
+}

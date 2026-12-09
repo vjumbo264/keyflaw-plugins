@@ -1,5 +1,6 @@
 {
   "stillTime": 0.5,
   "layerDuration": 2.0,
-  "allowBlank": []
+  "allowBlank": [],
+  "effects": {}
 }

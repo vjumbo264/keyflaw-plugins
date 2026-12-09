@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "motionsalt.blursharpen",
+  "name": "MOTIONSALT Blur and Sharpen",
+  "version": "2.0.0",
+  "versionCode": 1,
+  "author": "MOTIONSALT",
+  "description": "Clarity, Structure and Unsharp Mask.",
+  "license": "All rights reserved",
+  "effects": [
+    "ms_clarity",
+    "ms_structure",
+    "ms_unsharp_mask"
+  ]
+}

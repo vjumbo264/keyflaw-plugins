@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "motionsalt.masks",
+  "name": "MOTIONSALT Masks",
+  "version": "2.0.0",
+  "versionCode": 1,
+  "author": "MOTIONSALT",
+  "description": "Unmult and Channel View.",
+  "license": "All rights reserved",
+  "effects": [
+    "ms_unmult",
+    "ms_channel_view"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ms_lowjpeg",
+  "name": "Low JPEG Quality",
+  "category": "Stilisasi",
+  "params": [
+    {
+      "id": "detail",
+      "label": "Speed Mode",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Fast (4x4)",
+        "Accurate (8x8)"
+      ]
+    },
+    {
+      "id": "quality",
+      "label": "Quality",
+      "type": "scalar",
+      "default": 10.0,
+      "min": 1.0,
+      "max": 100.0,
+      "group": "JPEG"
+    },
+    {
+      "id": "blockScale",
+      "label": "Block Scale (px per coded pixel)",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 1.0,
+      "max": 8.0,
+      "group": "JPEG"
+    },
+    {
+      "id": "chromaSub",
+      "label": "Chroma Subsampling (4:2:0)",
+      "type": "bool",
+      "default": 0,
+      "group": "JPEG"
+    },
+    {
+      "id": "smoothUp",
+      "label": "Smooth Upscale",
+      "type": "bool",
+      "default": 0,
+      "group": "JPEG"
+    },
+    {
+      "id": "errorRate",
+      "label": "Decode Errors (% of blocks)",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "Errors"
+    },
+    {
+      "id": "errorFps",
+      "label": "Error Refresh FPS",
+      "type": "scalar",
+      "default": 12.0,
+      "min": 1.0,
+      "max": 30.0,
+      "group": "Errors"
+    },
+    {
+      "id": "mix",
+      "label": "Blend with Original (%)",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "JPEG"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

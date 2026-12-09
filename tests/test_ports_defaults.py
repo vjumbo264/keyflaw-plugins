@@ -8,11 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def params(pack_path, effect):
     p = ROOT / pack_path / "source" / "effects" / effect / "effect.json"
-    return {q["key"]: q for q in json.loads(p.read_text())["parameters"]}
+    return {q["id"]: q for q in json.loads(p.read_text())["params"]}
 
 
 class RippleDefaults(unittest.TestCase):
-    P = params("packs/distortion-and-glitch/motionsalt-distortion", "MS_bcc_ripple")
+    P = params("packs/distortion-and-glitch/motionsalt-distortion", "ms_bcc_ripple")
 
     def test_distortion_and_chaos_default_zero(self):
         self.assertEqual(self.P["waveDistortion"]["default"], 0.0)
@@ -32,6 +32,12 @@ class RippleDefaults(unittest.TestCase):
     def test_preset_default_is_custom(self):
         self.assertEqual(self.P["preset"]["default"], 0.0)
         self.assertEqual(self.P["preset"]["options"][1], "Liquid Pond")
+
+    def test_light_colour_is_three_scalars_not_vec3(self):
+        """Phone feedback: the vec3 COLOR picker came up empty. kfplug uses a `colors` entry over scalars."""
+        for ch in "RGB":
+            self.assertEqual(self.P["lightColor" + ch]["type"], "scalar")
+            self.assertEqual(self.P["lightColor" + ch]["default"], 1)
 
 
 if __name__ == "__main__":

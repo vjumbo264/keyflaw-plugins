@@ -1,0 +1,21 @@
+{
+  "id": "ms_clarity",
+  "name": "Clarity",
+  "category": "Blur",
+  "params": [
+    {
+      "id": "clarity",
+      "label": "Clarity",
+      "type": "scalar",
+      "default": 0.0,
+      "min": -100.0,
+      "max": 100.0,
+      "group": "Clarity"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

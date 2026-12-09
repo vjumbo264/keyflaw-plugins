@@ -2,16 +2,16 @@
   "stillTime": 0.5,
   "layerDuration": 2.0,
   "allowBlank": [
-    "MS_optics:max",
-    "MS_shatter_3d:f120:transparent",
-    "MS_shatter_3d:f240:transparent",
-    "MS_shatter_3d:pre_glass",
-    "MS_shatter_3d:pre_bricks:transparent",
-    "MS_shatter_3d:detailed:transparent",
-    "MS_shatter_3d:extreme:transparent"
+    "ms_optics:max",
+    "ms_shatter_3d:f120:transparent",
+    "ms_shatter_3d:f240:transparent",
+    "ms_shatter_3d:pre_glass",
+    "ms_shatter_3d:pre_bricks:transparent",
+    "ms_shatter_3d:detailed:transparent",
+    "ms_shatter_3d:extreme:transparent"
   ],
   "effects": {
-    "MS_bcc_ripple": {
+    "ms_bcc_ripple": {
       "states": {
         "pre_pond": {
           "preset": 1
@@ -63,7 +63,7 @@
         }
       }
     },
-    "MS_shatter_3d": {
+    "ms_shatter_3d": {
       "states": {
         "f0": {
           "autoPlay": 0,

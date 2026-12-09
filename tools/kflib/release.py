@@ -75,11 +75,15 @@ def release_check(pack, model, report, diags=None, check_remote=True):
         E("release-version", None, None, f"version {version} is not greater than released {max(higher, key=ver)}")
     if pack.kind == "kfplug" and tags:
         prev = historical_manifest(pack, tags[-1][1])
+        if not prev:
+            prev = None  # earlier release was a .kfpack (suite.json, no versionCode): new plugin id, nothing to compare
         try:
-            pvc = json.loads(prev).get("versionCode")
+            pvc = json.loads(prev).get("versionCode") if prev else None
         except Exception:
             pvc = None
-        if not isinstance(pvc, int):
+        if prev is None:
+            pass
+        elif not isinstance(pvc, int):
             E("release-versioncode", None, None, f"cannot establish previous versionCode from {tags[-1][1]}")
         elif not (isinstance(meta["versionCode"], int) and meta["versionCode"] > pvc):
             E("release-versioncode", None, None, f"versionCode must be greater than {pvc} (released in {tags[-1][1]}); "

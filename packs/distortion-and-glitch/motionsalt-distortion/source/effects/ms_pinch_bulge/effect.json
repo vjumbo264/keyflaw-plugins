@@ -1,0 +1,104 @@
+{
+  "id": "ms_pinch_bulge",
+  "name": "Pinch / Bulge",
+  "category": "Distorsi",
+  "params": [
+    {
+      "id": "centerX",
+      "label": "Center X (%)",
+      "type": "scalar",
+      "default": 50.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "Shape"
+    },
+    {
+      "id": "centerY",
+      "label": "Center Y (%)",
+      "type": "scalar",
+      "default": 50.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "Shape"
+    },
+    {
+      "id": "radius",
+      "label": "Radius (%)",
+      "type": "scalar",
+      "default": 50.0,
+      "min": 0.1,
+      "max": 100.0,
+      "group": "Shape"
+    },
+    {
+      "id": "strength",
+      "label": "Strength",
+      "type": "scalar",
+      "default": 0.0,
+      "min": -100.0,
+      "max": 100.0,
+      "group": "Distortion"
+    },
+    {
+      "id": "taper",
+      "label": "Taper",
+      "type": "scalar",
+      "default": 50.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "Distortion"
+    },
+    {
+      "id": "pinEdges",
+      "label": "Pin Edges",
+      "type": "bool",
+      "default": 1,
+      "group": "Output"
+    },
+    {
+      "id": "edgeMode",
+      "label": "Edge Mode",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Off",
+        "Stretch",
+        "Mirror",
+        "Repeat"
+      ],
+      "group": "Edges"
+    },
+    {
+      "id": "edgeCrop",
+      "label": "Edge Crop (px)",
+      "type": "scalar",
+      "default": 3.0,
+      "min": 0.0,
+      "max": 30.0,
+      "group": "Edges"
+    },
+    {
+      "id": "quality",
+      "label": "Quality",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Fast",
+        "High"
+      ],
+      "group": "Output"
+    }
+  ],
+  "points": [
+    {
+      "label": "Center",
+      "x": "centerX",
+      "y": "centerY"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

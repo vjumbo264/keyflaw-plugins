@@ -1,0 +1,34 @@
+{
+  "id": "ms_channel_view",
+  "name": "Channel View",
+  "category": "Keying",
+  "params": [
+    {
+      "id": "view",
+      "label": "View",
+      "type": "choice",
+      "default": 1,
+      "options": [
+        "Normal",
+        "Red",
+        "Green",
+        "Blue",
+        "Alpha",
+        "Grid (R G B A)"
+      ],
+      "group": "Channel View"
+    },
+    {
+      "id": "tint",
+      "label": "Tint With Channel Color",
+      "type": "bool",
+      "default": 0,
+      "group": "Channel View"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

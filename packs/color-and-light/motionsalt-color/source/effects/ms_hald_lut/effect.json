@@ -1,0 +1,47 @@
+{
+  "id": "ms_hald_lut",
+  "name": "HALD LUT Stealing",
+  "category": "Warna",
+  "params": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "type": "choice",
+      "default": 1,
+      "options": [
+        "Hold",
+        "Apply Left",
+        "Apply Right"
+      ],
+      "group": "HALD LUT"
+    },
+    {
+      "id": "step2",
+      "label": "Read From Corner",
+      "type": "bool",
+      "default": 0,
+      "group": "HALD LUT"
+    },
+    {
+      "id": "cut",
+      "label": "Cut Side (use on the group)",
+      "type": "bool",
+      "default": 0,
+      "group": "HALD LUT"
+    },
+    {
+      "id": "cutWidth",
+      "label": "Cut Width (0.25 = LUT corner)",
+      "type": "scalar",
+      "default": 0.25,
+      "min": 0.0,
+      "max": 1.0,
+      "group": "HALD LUT"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "id": "ms_bcc_ripple",
+  "name": "Ripple",
+  "category": "Distorsi",
+  "params": [
+    {
+      "id": "preset",
+      "label": "Preset (Custom = use sliders)",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Custom",
+        "Liquid Pond",
+        "Shockwave Ring",
+        "Whirlpool Twist",
+        "Chrome Mercury",
+        "Heat Shimmer"
+      ],
+      "group": "Preset"
+    },
+    {
+      "id": "centerX",
+      "label": "Center X",
+      "type": "scalar",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "group": "Center"
+    },
+    {
+      "id": "centerY",
+      "label": "Center Y",
+      "type": "scalar",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "group": "Center"
+    },
+    {
+      "id": "height",
+      "label": "Height",
+      "type": "scalar",
+      "default": 24.0,
+      "min": -80.0,
+      "max": 80.0,
+      "group": "Wave"
+    },
+    {
+      "id": "perpHeight",
+      "label": "Perpendicular Height",
+      "type": "scalar",
+      "default": 6.0,
+      "min": -60.0,
+      "max": 60.0,
+      "group": "Wave"
+    },
+    {
+      "id": "waveWidth",
+      "label": "Wave Width",
+      "type": "scalar",
+      "default": 36.0,
+      "min": 10.0,
+      "max": 120.0,
+      "group": "Wave"
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "type": "scalar",
+      "default": 1.2,
+      "min": -3.0,
+      "max": 3.0,
+      "group": "Wave"
+    },
+    {
+      "id": "phase",
+      "label": "Phase Offset (deg)",
+      "type": "scalar",
+      "default": 0.0,
+      "min": -360.0,
+      "max": 360.0,
+      "group": "Wave"
+    },
+    {
+      "id": "radius",
+      "label": "Radius",
+      "type": "scalar",
+      "default": 85.0,
+      "min": 15.0,
+      "max": 150.0,
+      "group": "Envelope"
+    },
+    {
+      "id": "insideRadius",
+      "label": "Inside Radius",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 90.0,
+      "group": "Envelope"
+    },
+    {
+      "id": "falloff",
+      "label": "Falloff",
+      "type": "scalar",
+      "default": 1.35,
+      "min": 0.2,
+      "max": 3.5,
+      "group": "Envelope"
+    },
+    {
+      "id": "waveform",
+      "label": "Waveform",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Sine",
+        "Triangle",
+        "Sharp Crest",
+        "Stepped Glitch"
+      ],
+      "group": "Shape"
+    },
+    {
+      "id": "waveDistortion",
+      "label": "Wave Distortion",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 90.0,
+      "group": "Shape"
+    },
+    {
+      "id": "chaosBlend",
+      "label": "Chaos Blend",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "Shape"
+    },
+    {
+      "id": "chaosScale",
+      "label": "Chaos Scale",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 3.0,
+      "group": "Shape"
+    },
+    {
+      "id": "lightLevel",
+      "label": "Light Level",
+      "type": "scalar",
+      "default": 65.0,
+      "min": 0.0,
+      "max": 150.0,
+      "group": "Lighting"
+    },
+    {
+      "id": "lightFocus",
+      "label": "Light Focus",
+      "type": "scalar",
+      "default": 28.0,
+      "min": 4.0,
+      "max": 80.0,
+      "group": "Lighting"
+    },
+    {
+      "id": "lightAngle",
+      "label": "Light Angle",
+      "type": "scalar",
+      "default": -45.0,
+      "min": -180.0,
+      "max": 180.0,
+      "group": "Lighting"
+    },
+    {
+      "id": "lightColorR",
+      "label": "Light Color Red",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "displayScale": 255,
+      "group": "Lighting"
+    },
+    {
+      "id": "lightColorG",
+      "label": "Light Color Green",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "displayScale": 255,
+      "group": "Lighting"
+    },
+    {
+      "id": "lightColorB",
+      "label": "Light Color Blue",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "displayScale": 255,
+      "group": "Lighting"
+    },
+    {
+      "id": "chroma",
+      "label": "Chroma",
+      "type": "scalar",
+      "default": 25.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "Lighting"
+    },
+    {
+      "id": "depthShading",
+      "label": "Depth Shading",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "Lighting"
+    },
+    {
+      "id": "lightOnTransparent",
+      "label": "Highlight Transparent Areas",
+      "type": "bool",
+      "default": 0,
+      "group": "Lighting"
+    },
+    {
+      "id": "edgeMode",
+      "label": "Edge Handling",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Transparent",
+        "Mirror Tiles",
+        "Clamp"
+      ],
+      "group": "Edges"
+    }
+  ],
+  "colors": [
+    {
+      "label": "Light Color",
+      "r": "lightColorR",
+      "g": "lightColorG",
+      "b": "lightColorB"
+    }
+  ],
+  "points": [
+    {
+      "label": "Center",
+      "x": "centerX",
+      "y": "centerY"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

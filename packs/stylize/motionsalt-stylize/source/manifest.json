@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "motionsalt.stylize",
+  "name": "MOTIONSALT Stylize",
+  "version": "2.0.0",
+  "versionCode": 1,
+  "author": "MOTIONSALT",
+  "description": "Low JPEG Quality and CrimsonFX.",
+  "license": "All rights reserved",
+  "effects": [
+    "ms_lowjpeg"
+  ]
+}

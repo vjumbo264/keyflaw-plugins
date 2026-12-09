@@ -1,0 +1,258 @@
+{
+  "id": "ms_levels",
+  "name": "Levels",
+  "category": "Warna",
+  "params": [
+    {
+      "id": "preview",
+      "label": "Preview",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Result",
+        "Red only",
+        "Green only",
+        "Blue only",
+        "Alpha only"
+      ],
+      "group": "View"
+    },
+    {
+      "id": "showClip",
+      "label": "Show Clipping (red high, blue low)",
+      "type": "bool",
+      "default": 0,
+      "group": "View"
+    },
+    {
+      "id": "mInBlack",
+      "label": "Input Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Master RGB"
+    },
+    {
+      "id": "mInWhite",
+      "label": "Input White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Master RGB"
+    },
+    {
+      "id": "mGamma",
+      "label": "Gamma",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "group": "Master RGB"
+    },
+    {
+      "id": "mOutBlack",
+      "label": "Output Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Master RGB"
+    },
+    {
+      "id": "mOutWhite",
+      "label": "Output White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Master RGB"
+    },
+    {
+      "id": "rInBlack",
+      "label": "Input Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Red"
+    },
+    {
+      "id": "rInWhite",
+      "label": "Input White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Red"
+    },
+    {
+      "id": "rGamma",
+      "label": "Gamma",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "group": "Red"
+    },
+    {
+      "id": "rOutBlack",
+      "label": "Output Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Red"
+    },
+    {
+      "id": "rOutWhite",
+      "label": "Output White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Red"
+    },
+    {
+      "id": "gInBlack",
+      "label": "Input Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Green"
+    },
+    {
+      "id": "gInWhite",
+      "label": "Input White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Green"
+    },
+    {
+      "id": "gGamma",
+      "label": "Gamma",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "group": "Green"
+    },
+    {
+      "id": "gOutBlack",
+      "label": "Output Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Green"
+    },
+    {
+      "id": "gOutWhite",
+      "label": "Output White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Green"
+    },
+    {
+      "id": "bInBlack",
+      "label": "Input Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Blue"
+    },
+    {
+      "id": "bInWhite",
+      "label": "Input White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Blue"
+    },
+    {
+      "id": "bGamma",
+      "label": "Gamma",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "group": "Blue"
+    },
+    {
+      "id": "bOutBlack",
+      "label": "Output Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Blue"
+    },
+    {
+      "id": "bOutWhite",
+      "label": "Output White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Blue"
+    },
+    {
+      "id": "aInBlack",
+      "label": "Input Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Alpha"
+    },
+    {
+      "id": "aInWhite",
+      "label": "Input White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Alpha"
+    },
+    {
+      "id": "aGamma",
+      "label": "Gamma",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "group": "Alpha"
+    },
+    {
+      "id": "aOutBlack",
+      "label": "Output Black",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Alpha"
+    },
+    {
+      "id": "aOutWhite",
+      "label": "Output White",
+      "type": "scalar",
+      "default": 255.0,
+      "min": 0.0,
+      "max": 255.0,
+      "group": "Alpha"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

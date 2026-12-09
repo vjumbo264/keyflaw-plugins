@@ -1,16 +1,16 @@
 {
   "name": "MOTIONSALT Distortion",
   "category": "distortion-and-glitch",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "effects": [
-    "MS_bcc_ripple",
-    "MS_optics",
-    "MS_pinch_bulge",
-    "MS_shatter_3d",
-    "MS_squeeze"
+    "ms_bcc_ripple",
+    "ms_optics",
+    "ms_pinch_bulge",
+    "ms_shatter_3d",
+    "ms_squeeze"
   ],
   "formats": [
-    "kfpack"
+    "kfplug"
   ],
-  "status": "passed simulation"
+  "status": "needs simulation"
 }

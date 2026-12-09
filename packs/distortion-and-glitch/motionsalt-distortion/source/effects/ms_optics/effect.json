@@ -1,0 +1,97 @@
+{
+  "id": "ms_optics",
+  "name": "Optics Compensation",
+  "category": "Distorsi",
+  "params": [
+    {
+      "id": "fov",
+      "label": "Field of View",
+      "type": "scalar",
+      "default": 90.0,
+      "min": 0.0,
+      "max": 180.0,
+      "group": "Lens"
+    },
+    {
+      "id": "reverseLens",
+      "label": "Reverse Lens Distortion",
+      "type": "bool",
+      "default": 0,
+      "group": "Lens"
+    },
+    {
+      "id": "fovOrientation",
+      "label": "FOV Orientation",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Horizontal",
+        "Vertical",
+        "Diagonal"
+      ],
+      "group": "Lens"
+    },
+    {
+      "id": "viewCenterX",
+      "label": "View Center X",
+      "type": "scalar",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "group": "Lens"
+    },
+    {
+      "id": "viewCenterY",
+      "label": "View Center Y",
+      "type": "scalar",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "group": "Lens"
+    },
+    {
+      "id": "optimalPixels",
+      "label": "Optimal Pixels",
+      "type": "bool",
+      "default": 1,
+      "group": "Output"
+    },
+    {
+      "id": "resize",
+      "label": "Resize",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Off",
+        "Max 2X",
+        "Max 4X",
+        "Unlimited"
+      ],
+      "group": "Output"
+    },
+    {
+      "id": "wrapEdges",
+      "label": "Wrap Edges",
+      "type": "choice",
+      "default": 2,
+      "options": [
+        "Off",
+        "Repeat",
+        "Mirror"
+      ],
+      "group": "Output"
+    }
+  ],
+  "points": [
+    {
+      "label": "View Center",
+      "x": "viewCenterX",
+      "y": "viewCenterY"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "name": "MOTIONSALT Stylize",
   "category": "stylize",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "effects": [
-    "MS_lowjpeg"
+    "ms_lowjpeg"
   ],
   "formats": [
-    "kfpack"
+    "kfplug"
   ],
-  "status": "passed simulation"
+  "status": "needs simulation"
 }

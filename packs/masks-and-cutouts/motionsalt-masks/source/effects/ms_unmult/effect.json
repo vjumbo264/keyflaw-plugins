@@ -1,0 +1,50 @@
+{
+  "id": "ms_unmult",
+  "name": "Unmult",
+  "category": "Keying",
+  "params": [
+    {
+      "id": "mode",
+      "label": "Background",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Black",
+        "White"
+      ],
+      "group": "Unmult"
+    },
+    {
+      "id": "tolerance",
+      "label": "Tolerance",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "Unmult"
+    },
+    {
+      "id": "softness",
+      "label": "Alpha Curve (1 = linear)",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 3.0,
+      "group": "Unmult"
+    },
+    {
+      "id": "mix",
+      "label": "Blend with Original (%)",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "group": "Unmult"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag"
+    }
+  ]
+}

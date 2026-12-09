@@ -1,0 +1,17 @@
+{
+  "id": "MS_structure",
+  "name": "Structure",
+  "category": "Blur",
+  "parameters": [
+    {
+      "key": "structure",
+      "label": "Structure",
+      "default": 0.0,
+      "min": -100.0,
+      "max": 100.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Structure"
+    }
+  ]
+}

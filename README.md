@@ -21,6 +21,7 @@ is validated, linted and rendered headlessly on GitHub Actions, and is published
 
 | Pack | Effects | Version | Preview | Status | Download |
 |---|---|---|---|---|---|
+| [MOTIONSALT Blur and Sharpen](packs/blur-and-sharpen/motionsalt-blur-and-sharpen/)<br>`.kfpack` | Clarity (`MS_clarity`)<br>Structure (`MS_structure`)<br>Unsharp Mask (`MS_unsharp_mask`) | 1.0.0 |  | needs simulation | not released yet |
 | [MOTIONSALT Starter](packs/color-and-light/example-starter/)<br>`.kfplug` | Soft Glow (`soft_glow`)<br>Warmth (`warmth`) | 1.0.1 | <img src="packs/color-and-light/example-starter/screenshots/soft_glow_landscape.png" width="360"> | passed simulation | **[1.0.1](https://github.com/vjumbo264/keyflaw-plugins/releases/download/example-starter-v1.0.1/motionsalt.starter-1.0.1.kfplug)** (latest)<br>older: [1.0.0](https://github.com/vjumbo264/keyflaw-plugins/releases/download/example-starter-v1.0.0/motionsalt.starter-1.0.0.kfplug) |
 | [MOTIONSALT Color](packs/color-and-light/motionsalt-color/)<br>`.kfpack` | HALD LUT Stealing (`MS_hald_lut`)<br>Levels (`MS_levels`) | 1.0.0 |  | needs simulation | not released yet |
 | [MOTIONSALT Distortion](packs/distortion-and-glitch/motionsalt-distortion/)<br>`.kfpack` | Optics Compensation (`MS_optics`)<br>Pinch / Bulge (`MS_pinch_bulge`)<br>Squeeze (`MS_squeeze`) | 1.0.0 |  | needs simulation | not released yet |

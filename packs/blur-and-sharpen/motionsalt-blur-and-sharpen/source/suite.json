@@ -1,0 +1,14 @@
+{
+  "id": "com.motionsalt.blursharpen",
+  "name": "MOTIONSALT Blur and Sharpen",
+  "category": "Blur",
+  "author": "MOTIONSALT",
+  "version": "1.0.0",
+  "minAppVersion": "1.2.4",
+  "description": "Clarity, Structure and Unsharp Mask.",
+  "effects": [
+    "MS_clarity",
+    "MS_structure",
+    "MS_unsharp_mask"
+  ]
+}

@@ -124,7 +124,7 @@
   "last_updated": "2026-12-09",
   "new_effects_round": {
     "status": "in_progress",
-    "current_phase": "N3",
+    "current_phase": "N4",
     "queue": [
       {
         "id": "N1",
@@ -141,8 +141,8 @@
       {
         "id": "N3",
         "title": "Port Clarity, Structure, Unsharp Mask",
-        "status": "pending",
-        "notes": ""
+        "status": "done",
+        "notes": "MS_clarity, MS_structure, MS_unsharp_mask (kfpack, single pass). validate 0 errors, local sim passed, sheets reviewed (default=identity for Clarity/Structure). Spec docs/ports/clarity-structure-unsharp.md. Unsharp is a strided jittered 7x7 Gaussian (no original access in kfpack passes)."
       },
       {
         "id": "N4",
@@ -193,6 +193,11 @@
         "id": "R2",
         "decision": "Presets become a Preset CHOICE param (0=Custom) with baked values",
         "reason": "kfpack has no presets list and the kfplug list failed on 2nd+ entry on the phone."
+      },
+      {
+        "id": "R3",
+        "decision": "Unsharp Mask is one pass with a 7x7 strided jittered Gaussian instead of separable multi-pass",
+        "reason": "kfpack later passes cannot read the original clip; avoids unverified data flow; constant 49 taps for phones"
       }
     ],
     "known_issues": [],

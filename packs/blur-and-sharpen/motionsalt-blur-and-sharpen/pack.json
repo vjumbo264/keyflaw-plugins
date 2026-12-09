@@ -1,0 +1,14 @@
+{
+  "name": "MOTIONSALT Blur and Sharpen",
+  "category": "blur-and-sharpen",
+  "version": "1.0.0",
+  "effects": [
+    "MS_clarity",
+    "MS_structure",
+    "MS_unsharp_mask"
+  ],
+  "formats": [
+    "kfpack"
+  ],
+  "status": "needs simulation"
+}

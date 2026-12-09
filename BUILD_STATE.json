@@ -124,7 +124,7 @@
   "last_updated": "2026-12-09",
   "new_effects_round": {
     "status": "in_progress",
-    "current_phase": "N7 Inferno source port; N6 previously committed, pending simulation",
+    "current_phase": "N9 publishing tested releases",
     "queue": [
       {
         "id": "N1",
@@ -159,31 +159,31 @@
       {
         "id": "N6",
         "title": "Port CrimsonFX",
-        "status": "in_progress",
-        "notes": "Existing harness-derived port at 9782c95; awaiting simulation this session"
+        "status": "done",
+        "notes": "Harness-derived six-pass port in 9782c95; glyph GIF visually reviewed; approved simulation 48339144054."
       },
       {
         "id": "N7",
         "title": "Port InfernoFX",
-        "status": "in_progress",
-        "notes": "Inferno harness now attached"
+        "status": "done",
+        "notes": "Four presets and exact palette stops; glyph GIF visually reviewed; approved simulation 48339144054."
       },
       {
         "id": "N8",
         "title": "Verify (simulator screenshots, GIFs)",
-        "status": "partial",
-        "notes": "CI simulate run 48264764455 passed and approved references/screenshots/GIFs for the 5 existing packs; Ripple/Shatter/Clarity sheets reviewed. Crimson/Inferno not simulated (not built)."
+        "status": "done",
+        "notes": "CI 48339094834 and approved simulation 48339144054 passed for 7 repo packs (6 MOTIONSALT migration packs plus starter); native Android not exercised."
       },
       {
         "id": "N9",
         "title": "Build and release six packs",
         "status": "partial",
-        "notes": "5 of 6 releases published (release runs success). Stylize 1.0.0 has Low JPEG only. Generators not released (needs Inferno). Legacy .kfpack asset not published: original file is not in this session."
+        "notes": "Original rollback prerelease verified by SHA-256; 6 current plugin releases queued; prior .kfpack releases left immutable."
       }
     ],
     "completed": [],
     "next_steps": [
-      "Re-attach CrimsonFX and InfernoFX HTML, then N6, N7, release stylize 1.1.0 and generators 1.0.0"
+      "Verify immutable release workflows and assets"
     ],
     "decisions": [
       {
@@ -205,11 +205,17 @@
         "id": "R4",
         "decision": "Did not invent Crimson/Inferno from the prompt text alone",
         "reason": "Palette LUT, drip and flame maths exist only in the missing HTML files; a guess would burn the immutable 1.0.0 release. Stylize ships 1.0.0 with Low JPEG, Crimson follows as 1.1.0; Generators ships when Inferno exists."
+      },
+      {
+        "id": "R5",
+        "decision": "Preserve five original suite releases and complete the latest plugin conversion",
+        "reason": "Post-migration owner feedback in FINDINGS asks for the Plugin shelf and scalar colour controls; reduced-size independent passes and explicit original/previous inputs are only documented for plugin API 1."
       }
     ],
     "known_issues": [
-      "Resume N6/N7 when Crimson/Inferno HTML files are re-attached.",
-      "Legacy asset legacy-motion-salt-fx-1.9.2 not uploaded: original .kfpack not available this session. Re-attach it to publish as a pre-release."
+      "Native Android install, rendering speed and export are not covered by the headless simulator.",
+      "The CrimsonFX harness was not reattached here; verification used the existing harness-derived port and spec.",
+      "Low JPEG max-state animation is static (legacy shader unchanged)."
     ],
     "deployment": {
       "releases": [

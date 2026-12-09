@@ -1,7 +1,7 @@
 # Port spec: Shatter (AE Shatter Studio)  ->  effect `MS_shatter_3d`, pack MOTIONSALT Distortion
 
 Source: `AE_Shatter_Studio_-_After_Effects_3D_Shatter___Puzzle_Engine.html` (three.js r128, Canvas texture). Ported to one
-GLSL fragment shader, `expandBounds` 0.35 so pieces can leave the layer rectangle.
+GLSL fragment shader. The historical suite uses `expandBounds` 0.35; the plugin edition is limited to the layer render bounds.
 
 ## Controls (id, range, default)
 Preset (Custom, Jigsaw 3D, Glass Burst, Brick Wall, Zero Gravity Float, Hex Cyber).
@@ -9,7 +9,7 @@ Pattern (Jigsaw Puzzle, Glass Shards (Voronoi), Bricks, Hexagons, Triangles). Re
 Force X/Y 0..1 (0.5, the harness' force point, centre by default). Force Radius 15..140 (68). Force Strength 0.1..3.5 (1.35). Force Depth -1..1.5 (0.45).
 Rotation 0..3.5 (1.2). Gravity -0.5..2.5 (0.85). Viscosity 0..0.85 (0.18). Randomness 0..100 (35).
 Timeline: Auto Play (on, uses layer time), Playback Speed 0.1..4 (1), Start Time 0..30 s (0), Frame 0..240 (used when Auto Play is off).
-Look: Side Color (#3B0764, the harness' extrusion colour), 3D Shading 0..100 (100), Search Quality (Fast 3x3 / Detailed 5x5 tiles).
+Look: Side Source (fixed color or layer pixels in the plugin edition), Side Color (#3B0764, the harness' extrusion colour), 3D Shading 0..100 (100), Search Quality (Fast 3x3 / Detailed 5x5 tiles).
 Harness-only and dropped: text, font, surface style, front colour, shape, image upload, wireframe/forces view, orbit camera, tap-to-shatter.
 
 Presets (values from the file; each overrides pattern, repetitions, extrusion, radius, strength, depth, rotation, gravity, viscosity, randomness):

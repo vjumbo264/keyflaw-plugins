@@ -1,0 +1,253 @@
+{
+  "id": "MS_bcc_ripple",
+  "name": "Ripple",
+  "category": "Distorsi",
+  "parameters": [
+    {
+      "key": "preset",
+      "label": "Preset (Custom = use sliders)",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 5.0,
+      "step": 1.0,
+      "type": "CHOICE",
+      "options": [
+        "Custom",
+        "Liquid Pond",
+        "Shockwave Ring",
+        "Whirlpool Twist",
+        "Chrome Mercury",
+        "Heat Shimmer"
+      ],
+      "group": "Preset"
+    },
+    {
+      "key": "centerX",
+      "label": "Center X",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.001,
+      "type": "SCALAR",
+      "group": "Center"
+    },
+    {
+      "key": "centerY",
+      "label": "Center Y",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.001,
+      "type": "SCALAR",
+      "group": "Center"
+    },
+    {
+      "key": "height",
+      "label": "Height",
+      "default": 24.0,
+      "min": -80.0,
+      "max": 80.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Wave"
+    },
+    {
+      "key": "perpHeight",
+      "label": "Perpendicular Height",
+      "default": 6.0,
+      "min": -60.0,
+      "max": 60.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Wave"
+    },
+    {
+      "key": "waveWidth",
+      "label": "Wave Width",
+      "default": 36.0,
+      "min": 10.0,
+      "max": 120.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Wave"
+    },
+    {
+      "key": "speed",
+      "label": "Speed",
+      "default": 1.2,
+      "min": -3.0,
+      "max": 3.0,
+      "step": 0.05,
+      "type": "SCALAR",
+      "group": "Wave"
+    },
+    {
+      "key": "phase",
+      "label": "Phase Offset (deg)",
+      "default": 0.0,
+      "min": -360.0,
+      "max": 360.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Wave"
+    },
+    {
+      "key": "radius",
+      "label": "Radius",
+      "default": 85.0,
+      "min": 15.0,
+      "max": 150.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Envelope"
+    },
+    {
+      "key": "insideRadius",
+      "label": "Inside Radius",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 90.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Envelope"
+    },
+    {
+      "key": "falloff",
+      "label": "Falloff",
+      "default": 1.35,
+      "min": 0.2,
+      "max": 3.5,
+      "step": 0.05,
+      "type": "SCALAR",
+      "group": "Envelope"
+    },
+    {
+      "key": "waveform",
+      "label": "Waveform",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 3.0,
+      "step": 1.0,
+      "type": "CHOICE",
+      "options": [
+        "Sine",
+        "Triangle",
+        "Sharp Crest",
+        "Stepped Glitch"
+      ],
+      "group": "Shape"
+    },
+    {
+      "key": "waveDistortion",
+      "label": "Wave Distortion",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 90.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Shape"
+    },
+    {
+      "key": "chaosBlend",
+      "label": "Chaos Blend",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Shape"
+    },
+    {
+      "key": "chaosScale",
+      "label": "Chaos Scale",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 3.0,
+      "step": 0.05,
+      "type": "SCALAR",
+      "group": "Shape"
+    },
+    {
+      "key": "lightLevel",
+      "label": "Light Level",
+      "default": 65.0,
+      "min": 0.0,
+      "max": 150.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Lighting"
+    },
+    {
+      "key": "lightFocus",
+      "label": "Light Focus",
+      "default": 28.0,
+      "min": 4.0,
+      "max": 80.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Lighting"
+    },
+    {
+      "key": "lightAngle",
+      "label": "Light Angle",
+      "default": -45.0,
+      "min": -180.0,
+      "max": 180.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Lighting"
+    },
+    {
+      "key": "lightColor",
+      "label": "Light Color",
+      "default": "#FFFFFF",
+      "type": "COLOR",
+      "group": "Lighting"
+    },
+    {
+      "key": "chroma",
+      "label": "Chroma",
+      "default": 25.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Lighting"
+    },
+    {
+      "key": "depthShading",
+      "label": "Depth Shading",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Lighting"
+    },
+    {
+      "key": "lightOnTransparent",
+      "label": "Highlight Transparent Areas",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 1.0,
+      "type": "BOOL",
+      "group": "Lighting"
+    },
+    {
+      "key": "edgeMode",
+      "label": "Edge Handling",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 2.0,
+      "step": 1.0,
+      "type": "CHOICE",
+      "options": [
+        "Transparent",
+        "Mirror Tiles",
+        "Clamp"
+      ],
+      "group": "Edges"
+    }
+  ]
+}

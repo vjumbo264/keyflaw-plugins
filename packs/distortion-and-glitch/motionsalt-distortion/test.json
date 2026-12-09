@@ -3,5 +3,59 @@
   "layerDuration": 2.0,
   "allowBlank": [
     "MS_optics:max"
-  ]
+  ],
+  "effects": {
+    "MS_bcc_ripple": {
+      "states": {
+        "pre_pond": {
+          "preset": 1
+        },
+        "pre_shock": {
+          "preset": 2
+        },
+        "pre_whirl": {
+          "preset": 3
+        },
+        "pre_chrome": {
+          "preset": 4
+        },
+        "pre_heat": {
+          "preset": 5
+        },
+        "wave_tri": {
+          "waveform": 1,
+          "waveDistortion": 40
+        },
+        "wave_sharp": {
+          "waveform": 2,
+          "chaosBlend": 50
+        },
+        "wave_step": {
+          "waveform": 3
+        },
+        "edge_mirror": {
+          "edgeMode": 1,
+          "centerX": 0.1,
+          "centerY": 0.1
+        },
+        "edge_clamp": {
+          "edgeMode": 2,
+          "centerX": 0.9,
+          "centerY": 0.9
+        },
+        "ring": {
+          "insideRadius": 60,
+          "height": 50
+        },
+        "transp_light": {
+          "lightOnTransparent": 1,
+          "lightLevel": 150
+        },
+        "depth": {
+          "depthShading": 100,
+          "speed": -2
+        }
+      }
+    }
+  }
 }

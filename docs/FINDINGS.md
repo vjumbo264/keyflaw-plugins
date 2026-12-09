@@ -92,3 +92,11 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 
 - Additional visual review fix on `warp_shake`: subtracting `0.75 * specFlat` left a triangular cusp at `slope=0` crests/troughs, so `ms_warp_shake.frag` was refined to subtract `1.0 * specFlat` with `sharp = mix(3.0, 16.0, focus) / ...` (`* 12.0`). Verified on CI run `48137117850` that `mb-off` now shows smooth directional water highlights with zero wireframe circles.
 - Approved simulation (`simulate` run `48137446953`), updated pack README, and published `motionsalt-shakes-v2.1.0` (`release` run `48137964943`, asset `motionsalt.shakes-2.1.0.kfplug`, 88152 B, 26 entries, 0 unexpanded includes, 0 secrets).
+
+## 2026-12-09 new_effects_round, session 1
+- Intent: N1 remove the shakes. Result: deleted pack folder, docs/shake-presets, docs/BUILD_PROMPT_shakes.md, shared/{shake,shakecore,envelope}.glsl, the ffx decode/inspect/doc tools and their tests, reports/48002283459.md. Deleted GitHub releases + tags motionsalt-shakes-v1.0.0, v2.0.0, v2.1.0 via REST (HTTP 204 each). Remaining tags: example-starter-v1.0.0/1.0.1.
+- Exemption: skills/keyflaw-effect-builder/SKILL.md still contains the word in format-reference patterns (camera-shake maths, s_shake sample). It is the format authority and out of scope to edit, so it is exempt from the N1 text search.
+- AGENTS.md preset-design section rewritten without the removed pack; records that the kfplug `presets` list failed on 2nd+ entry on the phone.
+- DECISION (format): all six new packs stay `.kfpack`. Reasons: (1) the old effects are kfpack and must move unchanged, mixing formats in one pack is forbidden; (2) Inferno and Crimson draw outside the layer and need `expandBounds`, which only kfpack has; (3) kfplug needs lowercase effect ids, so MS_ ids would be renamed. `.kfplug` not built; stated in each pack README.
+- DECISION (presets): kfpack has no presets list, so named looks become a `Preset` CHOICE param (0 = Custom uses the sliders) with values baked in the shader. Values documented in docs/ports and pack READMEs.
+- PAT was supplied in the prompt; kept in env only. docs/BUILD_PROMPT_new_effects.md is stored with the token redacted.

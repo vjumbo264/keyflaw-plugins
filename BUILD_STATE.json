@@ -124,7 +124,7 @@
   "last_updated": "2026-12-09",
   "new_effects_round": {
     "status": "in_progress",
-    "current_phase": "N9 publishing tested releases",
+    "current_phase": "N9 verifying six suites and plugin editions",
     "queue": [
       {
         "id": "N1",
@@ -183,7 +183,7 @@
     ],
     "completed": [],
     "next_steps": [
-      "Verify immutable release workflows and assets"
+      "Verify suite-variants workflow and byte-verify published archives"
     ],
     "decisions": [
       {
@@ -210,6 +210,11 @@
         "id": "R5",
         "decision": "Preserve five original suite releases and complete the latest plugin conversion",
         "reason": "Post-migration owner feedback in FINDINGS asks for the Plugin shelf and scalar colour controls; reduced-size independent passes and explicit original/previous inputs are only documented for plugin API 1."
+      },
+      {
+        "id": "R6",
+        "decision": "Complete .kfpack catalog alongside plugins",
+        "reason": "The supplied prompt also explicitly requests six suites; serial .kfpack variants close the CrimsonFX and InfernoFX gaps without changing past tags or the canonical plugins."
       }
     ],
     "known_issues": [

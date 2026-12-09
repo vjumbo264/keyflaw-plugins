@@ -36,3 +36,6 @@ regress against an approved render**. It does **not** prove an effect works or l
 
 ### InfernoFX
 The simulator checks strict GLSL ES rendering, premultiplied alpha, extrema, snapshots and animation, not the exact Canvas advection history or performance on Android. Inferno uses a fixed streamline reach with procedural turbulence, separable blur, and short seeded spark trajectories rather than a persistent heat grid and particle list. No plugin API 1 effect expands the layer's render bounds; use a full-frame transparent layer or padding.
+
+### Legacy suite variants (Stylize 1.1.0 and Generators 1.0.0)
+The compatibility workflow verifies the serial pass chain on a full-size framebuffer. This is a model of Keyflaw 1.4.9+, not a native test of how the app binds `uTexture` between passes, how it interpolates UVs in expanded bounds, or the phone performance of the larger intermediate frames. Inferno's compatibility suite carries heat, sparks and halo in RGB and cannot blend with the original after pass 0, so it omits the plugin's Amount control.

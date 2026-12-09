@@ -1,0 +1,37 @@
+name: suite-variants
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: suite-variants-main
+  cancel-in-progress: false
+jobs:
+  validate-simulate-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: tools/sim/package-lock.json }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1 libglu1-mesa libxi6 libgles2 libegl1
+      - run: cd tools/sim && npm ci --no-audit --no-fund
+      - name: Validate, test, render and build
+        run: |
+          python3 -m unittest tests.test_suite_variants
+          python3 tools/build_suite_variants.py build/suite-variants
+          python3 tools/kf.py sim --out sim-out --approve build/suite-variants/*
+          python3 tools/kf.py build -o dist build/suite-variants/*
+      - uses: actions/upload-artifact@v4
+        with: { name: suite-verification, path: 'sim-out/', retention-days: 30 }
+      - name: Publish missing compatibility releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then exit 1; fi
+          notes='Keyflaw 1.4.9+ .kfpack compatibility edition. Validated and rendered headlessly; Android performance, bounds padding, and multipass behavior are not confirmed in-app. For documented reduced-size passes, use the corresponding .kfplug release.'
+          gh release create motionsalt-stylize-suite-v1.1.0 dist/com.motionsalt.stylize-1.1.0.kfpack --title 'MOTIONSALT Stylize 1.1.0 (suite)' --notes "$notes" --latest=false --target "$GITHUB_SHA"
+          gh release create motionsalt-generators-suite-v1.0.0 dist/com.motionsalt.generators-1.0.0.kfpack --title 'MOTIONSALT Generators 1.0.0 (suite)' --notes "$notes" --latest=false --target "$GITHUB_SHA"

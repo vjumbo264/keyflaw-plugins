@@ -1,0 +1,65 @@
+{
+  "simulator_version": "1.0.0",
+  "pack": "motionsalt-masks",
+  "kind": "kfpack",
+  "id": "com.motionsalt.masks",
+  "version": "1.0.0",
+  "source_hash": "465bb951562d6887",
+  "result": "passed",
+  "resolutions": [
+    {
+      "name": "landscape",
+      "w": 384,
+      "h": 216
+    },
+    {
+      "name": "portrait",
+      "w": 216,
+      "h": 384
+    }
+  ],
+  "sheet_columns": [
+    "opaque",
+    "transparent",
+    "video1"
+  ],
+  "sheet_rows": "one row per state, in effect.states order",
+  "tolerance": {
+    "mean": 2,
+    "fraction": 0.005
+  },
+  "effects": [
+    {
+      "id": "MS_unmult",
+      "name": "Unmult",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max"
+      ],
+      "renders": 60,
+      "animated": false,
+      "failures": 0,
+      "warnings": []
+    },
+    {
+      "id": "MS_channel_view",
+      "name": "Channel View",
+      "passes": 1,
+      "states": [
+        "default",
+        "min",
+        "max"
+      ],
+      "renders": 60,
+      "animated": false,
+      "failures": 0,
+      "warnings": []
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "references_compared": [],
+  "references_missing": []
+}

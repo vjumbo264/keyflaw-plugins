@@ -8,5 +8,5 @@
   "formats": [
     "kfpack"
   ],
-  "status": "needs simulation"
+  "status": "passed simulation"
 }

@@ -3,12 +3,14 @@
   "category": "distortion-and-glitch",
   "version": "1.0.0",
   "effects": [
+    "MS_bcc_ripple",
     "MS_optics",
     "MS_pinch_bulge",
+    "MS_shatter_3d",
     "MS_squeeze"
   ],
   "formats": [
     "kfpack"
   ],
-  "status": "needs simulation"
+  "status": "passed simulation"
 }

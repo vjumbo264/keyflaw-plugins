@@ -1,10 +1,10 @@
 {
   "simulator_version": "1.0.0",
   "pack": "motionsalt-color",
-  "kind": "kfpack",
-  "id": "com.motionsalt.color",
-  "version": "1.0.0",
-  "source_hash": "b451ca03c5401d17",
+  "kind": "kfplug",
+  "id": "motionsalt.color",
+  "version": "2.0.0",
+  "source_hash": "74c3c9bca96a6135",
   "result": "passed",
   "resolutions": [
     {
@@ -30,7 +30,7 @@
   },
   "effects": [
     {
-      "id": "MS_hald_lut",
+      "id": "ms_hald_lut",
       "name": "HALD LUT Stealing",
       "passes": 1,
       "states": [
@@ -44,7 +44,7 @@
       "warnings": []
     },
     {
-      "id": "MS_levels",
+      "id": "ms_levels",
       "name": "Levels",
       "passes": 1,
       "states": [

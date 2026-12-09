@@ -1,0 +1,60 @@
+{
+  "simulator_version": "1.0.0",
+  "pack": "motionsalt-generators",
+  "kind": "kfplug",
+  "id": "motionsalt.generators",
+  "version": "1.0.0",
+  "source_hash": "5cf1ec85cc1dc5d3",
+  "result": "passed",
+  "resolutions": [
+    {
+      "name": "landscape",
+      "w": 384,
+      "h": 216
+    },
+    {
+      "name": "portrait",
+      "w": 216,
+      "h": 384
+    }
+  ],
+  "sheet_columns": [
+    "opaque",
+    "transparent",
+    "video1"
+  ],
+  "sheet_rows": "one row per state, in effect.states order",
+  "tolerance": {
+    "mean": 2,
+    "fraction": 0.005
+  },
+  "effects": [
+    {
+      "id": "ms_infernofx",
+      "name": "InfernoFX",
+      "passes": 4,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "newInstance",
+        "thumbnail",
+        "preset_cinematic",
+        "preset_wild",
+        "preset_blue",
+        "preset_green",
+        "min_active",
+        "max_active",
+        "no_distortion"
+      ],
+      "renders": 272,
+      "animated": true,
+      "failures": 0,
+      "warnings": []
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "references_compared": [],
+  "references_missing": []
+}

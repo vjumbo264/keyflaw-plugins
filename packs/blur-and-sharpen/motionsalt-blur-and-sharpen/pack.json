@@ -10,5 +10,5 @@
   "formats": [
     "kfplug"
   ],
-  "status": "needs simulation (source changed)"
+  "status": "passed simulation"
 }

@@ -1,10 +1,10 @@
 {
   "simulator_version": "1.0.0",
   "pack": "motionsalt-stylize",
-  "kind": "kfpack",
-  "id": "com.motionsalt.stylize",
-  "version": "1.0.0",
-  "source_hash": "64b613fbea14832f",
+  "kind": "kfplug",
+  "id": "motionsalt.stylize",
+  "version": "2.1.0",
+  "source_hash": "b89f2436b6de3464",
   "result": "passed",
   "resolutions": [
     {
@@ -30,7 +30,7 @@
   },
   "effects": [
     {
-      "id": "MS_lowjpeg",
+      "id": "ms_lowjpeg",
       "name": "Low JPEG Quality",
       "passes": 1,
       "states": [
@@ -44,12 +44,34 @@
       "warnings": [
         "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
       ]
+    },
+    {
+      "id": "ms_crimsonfx",
+      "name": "CrimsonFX",
+      "passes": 6,
+      "states": [
+        "default",
+        "min",
+        "max",
+        "pre_ae",
+        "pre_fresh",
+        "pre_melt",
+        "pre_clot",
+        "t1",
+        "nodrip",
+        "dense",
+        "light"
+      ],
+      "renders": 252,
+      "animated": true,
+      "failures": 0,
+      "warnings": []
     }
   ],
   "failures": [],
   "warnings": [
     {
-      "effect": "MS_lowjpeg",
+      "effect": "ms_lowjpeg",
       "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
     }
   ],

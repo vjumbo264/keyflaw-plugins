@@ -1,10 +1,10 @@
 {
   "simulator_version": "1.0.0",
   "pack": "motionsalt-distortion",
-  "kind": "kfpack",
-  "id": "com.motionsalt.distortion",
-  "version": "1.0.0",
-  "source_hash": "9e25e3c3ee8d5687",
+  "kind": "kfplug",
+  "id": "motionsalt.distortion",
+  "version": "2.0.0",
+  "source_hash": "05820ed8a7d43299",
   "result": "passed",
   "resolutions": [
     {
@@ -30,7 +30,7 @@
   },
   "effects": [
     {
-      "id": "MS_optics",
+      "id": "ms_optics",
       "name": "Optics Compensation",
       "passes": 1,
       "states": [
@@ -44,7 +44,7 @@
       "warnings": []
     },
     {
-      "id": "MS_squeeze",
+      "id": "ms_squeeze",
       "name": "Squeeze",
       "passes": 1,
       "states": [
@@ -58,7 +58,7 @@
       "warnings": []
     },
     {
-      "id": "MS_pinch_bulge",
+      "id": "ms_pinch_bulge",
       "name": "Pinch / Bulge",
       "passes": 1,
       "states": [
@@ -72,7 +72,7 @@
       "warnings": []
     },
     {
-      "id": "MS_bcc_ripple",
+      "id": "ms_bcc_ripple",
       "name": "Ripple",
       "passes": 1,
       "states": [
@@ -99,7 +99,7 @@
       "warnings": []
     },
     {
-      "id": "MS_shatter_3d",
+      "id": "ms_shatter_3d",
       "name": "Shatter",
       "passes": 1,
       "states": [
@@ -126,23 +126,18 @@
         "e12_glass",
         "e12_hex",
         "e12_brick",
-        "e12_tri"
+        "e12_tri",
+        "side_layer",
+        "side_custom"
       ],
-      "renders": 512,
+      "renders": 552,
       "animated": true,
       "failures": 0,
-      "warnings": [
-        "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
-      ]
+      "warnings": []
     }
   ],
   "failures": [],
-  "warnings": [
-    {
-      "effect": "MS_shatter_3d",
-      "message": "uses uTime but the animation does not change over 2s in state 'max' (speed param 0, or uTime unused?)"
-    }
-  ],
+  "warnings": [],
   "references_compared": [],
   "references_missing": []
 }

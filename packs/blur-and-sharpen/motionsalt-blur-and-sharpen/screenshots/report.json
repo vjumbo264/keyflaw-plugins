@@ -1,10 +1,10 @@
 {
   "simulator_version": "1.0.0",
   "pack": "motionsalt-blur-and-sharpen",
-  "kind": "kfpack",
-  "id": "com.motionsalt.blursharpen",
-  "version": "1.0.0",
-  "source_hash": "fe86ef3ba732fbee",
+  "kind": "kfplug",
+  "id": "motionsalt.blursharpen",
+  "version": "2.0.0",
+  "source_hash": "10acdf0b79162fdb",
   "result": "passed",
   "resolutions": [
     {
@@ -30,7 +30,7 @@
   },
   "effects": [
     {
-      "id": "MS_clarity",
+      "id": "ms_clarity",
       "name": "Clarity",
       "passes": 1,
       "states": [
@@ -44,7 +44,7 @@
       "warnings": []
     },
     {
-      "id": "MS_structure",
+      "id": "ms_structure",
       "name": "Structure",
       "passes": 1,
       "states": [
@@ -58,7 +58,7 @@
       "warnings": []
     },
     {
-      "id": "MS_unsharp_mask",
+      "id": "ms_unsharp_mask",
       "name": "Unsharp Mask",
       "passes": 1,
       "states": [

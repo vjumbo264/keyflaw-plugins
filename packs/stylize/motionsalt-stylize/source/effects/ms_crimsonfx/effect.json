@@ -1,0 +1,222 @@
+{
+  "id": "ms_crimsonfx",
+  "name": "CrimsonFX",
+  "category": "Stilisasi",
+  "colors": [
+    {
+      "label": "Blood Core",
+      "r": "coreR",
+      "g": "coreG",
+      "b": "coreB"
+    },
+    {
+      "label": "Blood Rim",
+      "r": "rimR",
+      "g": "rimG",
+      "b": "rimB"
+    }
+  ],
+  "params": [
+    {
+      "id": "preset",
+      "label": "Preset (Custom = use sliders)",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Custom",
+        "AE Original (CC Glass)",
+        "Fresh Arterial",
+        "Heavy Melt",
+        "Dark Coagulated"
+      ],
+      "group": "Preset"
+    },
+    {
+      "id": "dripDensity",
+      "label": "Drip Density",
+      "type": "scalar",
+      "default": 60.0,
+      "min": 0,
+      "max": 100,
+      "group": "Drips"
+    },
+    {
+      "id": "gravity",
+      "label": "Gravity",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 2.8,
+      "group": "Drips"
+    },
+    {
+      "id": "dripLength",
+      "label": "Drip Length",
+      "type": "scalar",
+      "default": 70.0,
+      "min": 15,
+      "max": 100,
+      "group": "Drips"
+    },
+    {
+      "id": "dripSpeed",
+      "label": "Drip Speed",
+      "type": "scalar",
+      "default": 1.0,
+      "min": 0,
+      "max": 3,
+      "group": "Drips"
+    },
+    {
+      "id": "seed",
+      "label": "Seed",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0,
+      "max": 100,
+      "group": "Drips"
+    },
+    {
+      "id": "viscosity",
+      "label": "Viscosity",
+      "type": "scalar",
+      "default": 2.6,
+      "min": 1.2,
+      "max": 7.5,
+      "group": "Liquid"
+    },
+    {
+      "id": "choke",
+      "label": "Choke",
+      "type": "scalar",
+      "default": 11.0,
+      "min": 6,
+      "max": 16,
+      "group": "Liquid"
+    },
+    {
+      "id": "gloss",
+      "label": "Gloss",
+      "type": "scalar",
+      "default": 1.65,
+      "min": 0.2,
+      "max": 3.0,
+      "group": "Glass"
+    },
+    {
+      "id": "coreR",
+      "label": "Blood Core Red",
+      "type": "scalar",
+      "default": 0.2196,
+      "min": 0,
+      "max": 1,
+      "group": "Glass",
+      "displayScale": 255
+    },
+    {
+      "id": "coreG",
+      "label": "Blood Core Green",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0,
+      "max": 1,
+      "group": "Glass",
+      "displayScale": 255
+    },
+    {
+      "id": "coreB",
+      "label": "Blood Core Blue",
+      "type": "scalar",
+      "default": 0.0,
+      "min": 0,
+      "max": 1,
+      "group": "Glass",
+      "displayScale": 255
+    },
+    {
+      "id": "rimR",
+      "label": "Blood Rim Red",
+      "type": "scalar",
+      "default": 0.8392,
+      "min": 0,
+      "max": 1,
+      "group": "Glass",
+      "displayScale": 255
+    },
+    {
+      "id": "rimG",
+      "label": "Blood Rim Green",
+      "type": "scalar",
+      "default": 0.0392,
+      "min": 0,
+      "max": 1,
+      "group": "Glass",
+      "displayScale": 255
+    },
+    {
+      "id": "rimB",
+      "label": "Blood Rim Blue",
+      "type": "scalar",
+      "default": 0.0392,
+      "min": 0,
+      "max": 1,
+      "group": "Glass",
+      "displayScale": 255
+    },
+    {
+      "id": "lightAngle",
+      "label": "Light Angle",
+      "type": "scalar",
+      "default": 62.0,
+      "min": -180,
+      "max": 180,
+      "group": "Glass"
+    },
+    {
+      "id": "lightHeight",
+      "label": "Light Height",
+      "type": "scalar",
+      "default": 0.68,
+      "min": 0.2,
+      "max": 1.5,
+      "group": "Glass"
+    },
+    {
+      "id": "flipY",
+      "label": "Flip Vertical (drips go up? turn on)",
+      "type": "bool",
+      "default": 0,
+      "group": "Orientation"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag",
+      "scale": 0.5,
+      "floatTarget": true
+    },
+    {
+      "shader": "pass1.frag",
+      "scale": 0.5,
+      "floatTarget": true
+    },
+    {
+      "shader": "pass2.frag",
+      "scale": 0.5,
+      "floatTarget": true
+    },
+    {
+      "shader": "pass3.frag",
+      "scale": 0.5,
+      "floatTarget": true
+    },
+    {
+      "shader": "pass4.frag",
+      "scale": 0.5,
+      "floatTarget": true
+    },
+    {
+      "shader": "pass5.frag"
+    }
+  ]
+}

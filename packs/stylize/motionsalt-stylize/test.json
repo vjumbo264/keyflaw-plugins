@@ -1,6 +1,38 @@
 {
   "stillTime": 0.5,
   "layerDuration": 2.0,
-  "allowBlank": [],
-  "effects": {}
+  "allowBlank": [
+    "ms_crimsonfx:min"
+  ],
+  "effects": {
+    "ms_crimsonfx": {
+      "states": {
+        "pre_ae": {
+          "preset": 1
+        },
+        "pre_fresh": {
+          "preset": 2
+        },
+        "pre_melt": {
+          "preset": 3
+        },
+        "pre_clot": {
+          "preset": 4
+        },
+        "t1": {},
+        "nodrip": {
+          "dripDensity": 0
+        },
+        "dense": {
+          "dripDensity": 100,
+          "dripLength": 100,
+          "gravity": 2.8
+        },
+        "light": {
+          "lightAngle": -120,
+          "gloss": 3.0
+        }
+      }
+    }
+  }
 }

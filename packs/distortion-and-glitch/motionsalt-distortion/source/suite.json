@@ -10,6 +10,7 @@
     "MS_optics",
     "MS_squeeze",
     "MS_pinch_bulge",
-    "MS_bcc_ripple"
+    "MS_bcc_ripple",
+    "MS_shatter_3d"
   ]
 }

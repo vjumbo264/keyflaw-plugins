@@ -2,7 +2,13 @@
   "stillTime": 0.5,
   "layerDuration": 2.0,
   "allowBlank": [
-    "MS_optics:max"
+    "MS_optics:max",
+    "MS_shatter_3d:f120:transparent",
+    "MS_shatter_3d:f240:transparent",
+    "MS_shatter_3d:pre_glass",
+    "MS_shatter_3d:pre_bricks:transparent",
+    "MS_shatter_3d:detailed:transparent",
+    "MS_shatter_3d:extreme:transparent"
   ],
   "effects": {
     "MS_bcc_ripple": {
@@ -54,6 +60,115 @@
         "depth": {
           "depthShading": 100,
           "speed": -2
+        }
+      }
+    },
+    "MS_shatter_3d": {
+      "states": {
+        "f0": {
+          "autoPlay": 0,
+          "frame": 0
+        },
+        "f60": {
+          "autoPlay": 0,
+          "frame": 60
+        },
+        "f120": {
+          "autoPlay": 0,
+          "frame": 120
+        },
+        "f240": {
+          "autoPlay": 0,
+          "frame": 240
+        },
+        "pre_jigsaw": {
+          "preset": 1,
+          "autoPlay": 0,
+          "frame": 70
+        },
+        "pre_glass": {
+          "preset": 2,
+          "autoPlay": 0,
+          "frame": 70
+        },
+        "pre_bricks": {
+          "preset": 3,
+          "autoPlay": 0,
+          "frame": 70
+        },
+        "pre_zerog": {
+          "preset": 4,
+          "autoPlay": 0,
+          "frame": 70
+        },
+        "pre_hex": {
+          "preset": 5,
+          "autoPlay": 0,
+          "frame": 70
+        },
+        "pat_tri": {
+          "pattern": 4,
+          "autoPlay": 0,
+          "frame": 70
+        },
+        "detailed": {
+          "quality": 1,
+          "autoPlay": 0,
+          "frame": 120
+        },
+        "force_corner": {
+          "forceX": 0.15,
+          "forceY": 0.85,
+          "autoPlay": 0,
+          "frame": 80
+        },
+        "extreme": {
+          "extrusion": 1.2,
+          "forceStrength": 3.5,
+          "forceRadius": 140,
+          "rotation": 3.5,
+          "forceDepth": 1.5,
+          "randomness": 100,
+          "repetitions": 16,
+          "autoPlay": 0,
+          "frame": 100
+        },
+        "e6": {
+          "autoPlay": 0,
+          "frame": 6
+        },
+        "e12": {
+          "autoPlay": 0,
+          "frame": 12
+        },
+        "e20": {
+          "autoPlay": 0,
+          "frame": 20
+        },
+        "e35": {
+          "autoPlay": 0,
+          "frame": 35
+        },
+        "e12_glass": {
+          "pattern": 1,
+          "autoPlay": 0,
+          "frame": 12,
+          "forceStrength": 1.0
+        },
+        "e12_hex": {
+          "pattern": 3,
+          "autoPlay": 0,
+          "frame": 12
+        },
+        "e12_brick": {
+          "pattern": 2,
+          "autoPlay": 0,
+          "frame": 12
+        },
+        "e12_tri": {
+          "pattern": 4,
+          "autoPlay": 0,
+          "frame": 12
         }
       }
     }

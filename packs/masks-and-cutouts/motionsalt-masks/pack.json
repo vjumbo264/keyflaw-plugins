@@ -1,0 +1,13 @@
+{
+  "name": "MOTIONSALT Masks",
+  "category": "masks-and-cutouts",
+  "version": "1.0.0",
+  "effects": [
+    "MS_channel_view",
+    "MS_unmult"
+  ],
+  "formats": [
+    "kfpack"
+  ],
+  "status": "needs simulation"
+}

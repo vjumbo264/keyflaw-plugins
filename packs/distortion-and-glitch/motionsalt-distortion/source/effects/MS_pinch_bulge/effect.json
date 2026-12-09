@@ -1,0 +1,107 @@
+{
+  "id": "MS_pinch_bulge",
+  "name": "Pinch / Bulge",
+  "category": "Distorsi",
+  "parameters": [
+    {
+      "key": "centerX",
+      "label": "Center X (%)",
+      "default": 50.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "type": "SCALAR",
+      "group": "Shape"
+    },
+    {
+      "key": "centerY",
+      "label": "Center Y (%)",
+      "default": 50.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "type": "SCALAR",
+      "group": "Shape"
+    },
+    {
+      "key": "radius",
+      "label": "Radius (%)",
+      "default": 50.0,
+      "min": 0.1,
+      "max": 100.0,
+      "step": 0.1,
+      "type": "SCALAR",
+      "group": "Shape"
+    },
+    {
+      "key": "strength",
+      "label": "Strength",
+      "default": 0.0,
+      "min": -100.0,
+      "max": 100.0,
+      "step": 0.1,
+      "type": "SCALAR",
+      "group": "Distortion"
+    },
+    {
+      "key": "taper",
+      "label": "Taper",
+      "default": 50.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "type": "SCALAR",
+      "group": "Distortion"
+    },
+    {
+      "key": "pinEdges",
+      "label": "Pin Edges",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "type": "BOOL",
+      "group": "Output"
+    },
+    {
+      "key": "edgeMode",
+      "label": "Edge Mode",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "type": "CHOICE",
+      "options": [
+        "Off",
+        "Stretch",
+        "Mirror",
+        "Repeat"
+      ],
+      "group": "Edges"
+    },
+    {
+      "key": "edgeCrop",
+      "label": "Edge Crop (px)",
+      "default": 3.0,
+      "min": 0.0,
+      "max": 30.0,
+      "step": 0.5,
+      "type": "SCALAR",
+      "group": "Edges"
+    },
+    {
+      "key": "quality",
+      "label": "Quality",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "type": "CHOICE",
+      "options": [
+        "Fast",
+        "High"
+      ],
+      "group": "Output"
+    }
+  ]
+}

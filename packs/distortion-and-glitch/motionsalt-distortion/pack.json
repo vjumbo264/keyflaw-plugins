@@ -1,0 +1,14 @@
+{
+  "name": "MOTIONSALT Distortion",
+  "category": "distortion-and-glitch",
+  "version": "1.0.0",
+  "effects": [
+    "MS_optics",
+    "MS_pinch_bulge",
+    "MS_squeeze"
+  ],
+  "formats": [
+    "kfpack"
+  ],
+  "status": "needs simulation"
+}

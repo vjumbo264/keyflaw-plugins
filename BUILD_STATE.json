@@ -124,7 +124,7 @@
   "last_updated": "2026-12-09",
   "new_effects_round": {
     "status": "in_progress",
-    "current_phase": "N2",
+    "current_phase": "N3",
     "queue": [
       {
         "id": "N1",
@@ -135,8 +135,8 @@
       {
         "id": "N2",
         "title": "Categories and migration",
-        "status": "pending",
-        "notes": ""
+        "status": "done",
+        "notes": "8 effects moved unchanged into 4 kfpack packs (distortion, color, masks, stylize); MS_shatter/MS_ripple deleted; validate 0 errors, sim passed locally, 89 unit tests ok, com.motionsalt.fx gone. Blur/Generators packs created with N3/N7. Legacy .kfpack release asset is done in N9."
       },
       {
         "id": "N3",

@@ -1,0 +1,90 @@
+{
+  "id": "MS_lowjpeg",
+  "name": "Low JPEG Quality",
+  "category": "Stilisasi",
+  "parameters": [
+    {
+      "key": "detail",
+      "label": "Speed Mode",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 1.0,
+      "type": "CHOICE",
+      "options": [
+        "Fast (4x4)",
+        "Accurate (8x8)"
+      ]
+    },
+    {
+      "key": "quality",
+      "label": "Quality",
+      "default": 10.0,
+      "min": 1.0,
+      "max": 100.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "JPEG"
+    },
+    {
+      "key": "blockScale",
+      "label": "Block Scale (px per coded pixel)",
+      "default": 1.0,
+      "min": 1.0,
+      "max": 8.0,
+      "step": 0.5,
+      "type": "SCALAR",
+      "group": "JPEG"
+    },
+    {
+      "key": "chromaSub",
+      "label": "Chroma Subsampling (4:2:0)",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "type": "BOOL",
+      "group": "JPEG"
+    },
+    {
+      "key": "smoothUp",
+      "label": "Smooth Upscale",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "type": "BOOL",
+      "group": "JPEG"
+    },
+    {
+      "key": "errorRate",
+      "label": "Decode Errors (% of blocks)",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.5,
+      "type": "SCALAR",
+      "group": "Errors"
+    },
+    {
+      "key": "errorFps",
+      "label": "Error Refresh FPS",
+      "default": 12.0,
+      "min": 1.0,
+      "max": 30.0,
+      "step": 1.0,
+      "type": "SCALAR",
+      "group": "Errors"
+    },
+    {
+      "key": "mix",
+      "label": "Blend with Original (%)",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.5,
+      "type": "SCALAR",
+      "group": "JPEG"
+    }
+  ]
+}

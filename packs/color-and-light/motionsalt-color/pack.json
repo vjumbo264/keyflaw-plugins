@@ -1,0 +1,13 @@
+{
+  "name": "MOTIONSALT Color",
+  "category": "color-and-light",
+  "version": "1.0.0",
+  "effects": [
+    "MS_hald_lut",
+    "MS_levels"
+  ],
+  "formats": [
+    "kfpack"
+  ],
+  "status": "needs simulation"
+}

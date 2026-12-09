@@ -171,14 +171,14 @@
       {
         "id": "N8",
         "title": "Verify (simulator screenshots, GIFs)",
-        "status": "pending",
-        "notes": ""
+        "status": "partial",
+        "notes": "CI simulate run 48264764455 passed and approved references/screenshots/GIFs for the 5 existing packs; Ripple/Shatter/Clarity sheets reviewed. Crimson/Inferno not simulated (not built)."
       },
       {
         "id": "N9",
         "title": "Build and release six packs",
-        "status": "pending",
-        "notes": ""
+        "status": "partial",
+        "notes": "5 of 6 releases published (release runs success). Stylize 1.0.0 has Low JPEG only. Generators not released (needs Inferno). Legacy .kfpack asset not published: original file is not in this session."
       }
     ],
     "completed": [],
@@ -208,10 +208,32 @@
       }
     ],
     "known_issues": [
-      "Resume N6/N7 when Crimson/Inferno HTML files are re-attached."
+      "Resume N6/N7 when Crimson/Inferno HTML files are re-attached.",
+      "Legacy asset legacy-motion-salt-fx-1.9.2 not uploaded: original .kfpack not available this session. Re-attach it to publish as a pre-release."
     ],
     "deployment": {
-      "releases": [],
+      "releases": [
+        {
+          "tag": "motionsalt-distortion-v1.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-distortion-v1.0.0"
+        },
+        {
+          "tag": "motionsalt-blur-and-sharpen-v1.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-blur-and-sharpen-v1.0.0"
+        },
+        {
+          "tag": "motionsalt-color-v1.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-color-v1.0.0"
+        },
+        {
+          "tag": "motionsalt-masks-v1.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-masks-v1.0.0"
+        },
+        {
+          "tag": "motionsalt-stylize-v1.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-stylize-v1.0.0"
+        }
+      ],
       "secrets": [
         "GITHUB_PAT (env GH_TOKEN, never stored)"
       ]

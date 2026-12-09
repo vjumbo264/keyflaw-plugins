@@ -175,6 +175,17 @@
       "group": "Timeline"
     },
     {
+      "id": "sideSource",
+      "label": "Side Source",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Side Color",
+        "Layer Colors"
+      ],
+      "group": "Look"
+    },
+    {
       "id": "sideColorR",
       "label": "Side Color Red",
       "type": "scalar",

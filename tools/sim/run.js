@@ -213,6 +213,8 @@ function loadEffects(stage, kind, warn) {
       const pid = kind === 'kfplug' ? p.id : p.key;
       const type = String(p.type || 'scalar').toLowerCase();
       if (type === 'color') eff.params.push({ id: pid, type, vec3: true, def: parseColor(p.default), min: [0, 0, 0], max: [1, 1, 1] });
+      else if (type === 'choice') eff.params.push({ id: pid, type, def: Number(p.default), min: 0, max: Math.max(0, (p.options || []).length - 1) });
+      else if (type === 'bool') eff.params.push({ id: pid, type, def: Number(p.default), min: 0, max: 1 });
       else eff.params.push({ id: pid, type, def: Number(p.default), min: Number(p.min), max: Number(p.max) });
     }
     let passDefs;

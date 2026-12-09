@@ -29,6 +29,7 @@ uniform float uFrame;
 uniform float uSideColorR;
 uniform float uSideColorG;
 uniform float uSideColorB;
+uniform float uSideSource;
 uniform float uShading;
 uniform float uQuality;
 
@@ -284,7 +285,9 @@ void shTry(float a, float b, float tri, vec2 P, inout float bestT, inout vec4 be
         vec3 rgb = tx.rgb / max(tx.a, 0.0001);
         bestC = vec4(clamp(rgb * ratio, 0.0, 1.0) * tx.a, tx.a);
     } else {
-        bestC = vec4(clamp(vec3(uSideColorR, uSideColorG, uSideColorB) * clamp(ratio, 0.5, 1.4), 0.0, 1.0), 1.0);
+        vec3 sideCol = vec3(uSideColorR, uSideColorG, uSideColorB);
+        if (uSideSource > 0.5) sideCol = clamp(tx.rgb / max(tx.a, 0.0001) * 0.62, 0.0, 1.0);
+        bestC = vec4(clamp(sideCol * clamp(ratio, 0.5, 1.4), 0.0, 1.0), 1.0);
     }
     bestT = t;
 }

@@ -56,6 +56,23 @@ def historical_manifest(pack, tag):
     return git("show", f"{tag}:{matches[0]}") if len(matches) == 1 else ""
 
 
+def historical_asset(pack, tag, version):
+    """Name the asset from its own tagged metadata, not current format or pack ID."""
+    paths = git("ls-tree", "-r", "--name-only", tag, "--", "packs/").splitlines()
+    for filename, ext in (("manifest.json", "kfplug"), ("suite.json", "kfpack")):
+        suffix = f"/{pack.name}/source/{filename}"
+        matches = [p for p in paths if p.endswith(suffix)]
+        if len(matches) == 1:
+            raw = git("show", f"{tag}:{matches[0]}")
+            try:
+                meta = json.loads(raw)
+                if meta.get("id") and meta.get("version") == version:
+                    return f"{meta['id']}-{version}.{ext}"
+            except (ValueError, TypeError):
+                pass
+    return None
+
+
 def release_check(pack, model, report, diags=None, check_remote=True):
     """Rules every release must satisfy. Returns Diags."""
     diags = diags or Diags()

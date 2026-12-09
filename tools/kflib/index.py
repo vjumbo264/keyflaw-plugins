@@ -16,6 +16,8 @@ is validated, linted and rendered headlessly on GitHub Actions, and is published
 **Import on Android:** open a pack's download link on your phone, then in Keyflaw import the `.kfplug`
 (Settings > Plugins > Install from file) or `.kfpack`.
 
+Original bundle for rollback: [Motion Salt FX 1.9.2](https://github.com/{slug}/releases/tag/legacy-motion-salt-fx-1.9.2).
+
 **Status meanings**
 - `confirmed on phone` - the owner tried this exact version in Keyflaw (only the owner sets this).
 - `passed simulation` - headless render on Actions found no compile errors, blank output or NaN. It does **not**
@@ -88,9 +90,10 @@ def row(pack, tags_fn, prefix):
             shot = f'<img src="{path}/{file}" width="360">'
             break
     tags = tags_fn(pack)
+    companions = release.git('tag', '--list', f'{pack.name}-suite-v*', '--sort=-version:refname').splitlines()
     links = []
     for v, t in reversed(tags):
-        asset = f"{pack.meta()['id']}-{v}.{ext}"
+        asset = release.historical_asset(pack, t, v) or f"{pack.meta()['id']}-{v}.{ext}"
         links.append(f"[{v}](https://github.com/{REPO_SLUG}/releases/download/{t}/{asset})")
     if tags:
         dl = f"**{links[0]}** (latest)" + (f"<br>older: {', '.join(links[1:])}" if len(links) > 1 else "")
@@ -98,6 +101,9 @@ def row(pack, tags_fn, prefix):
             dl += f"<br>_source is {entry['version']}, unreleased_"
     else:
         dl = "not released yet"
+    if companions:
+        suite = companions[0]
+        dl += f"<br>[.kfpack suite](https://github.com/{REPO_SLUG}/releases/tag/{suite})"
     eff = "<br>".join(f"{n} (`{i}`)" for i, n in effects)
     return (f"| [{entry['name'] or pack.name}]({path}/)<br>`.{ext}` | {eff} | {entry['version']} | "
             f"{shot} | {entry['status']} | {dl} |")

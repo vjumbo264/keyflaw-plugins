@@ -2,7 +2,7 @@
   "project": "keyflaw-plugins",
   "repo": "vjumbo264/keyflaw-plugins",
   "owner": "vjumbo264 (Victor, brand MOTIONSALT)",
-  "status": "in_progress",
+  "status": "done",
   "queue": [
     {
       "id": 1,
@@ -117,26 +117,26 @@
   "next_steps": [
     "Later: emulator run of the real app."
   ],
-  "last_session_note": "session 2: N4/N5 verified, N6/N7 blocked on missing HTML inputs",
+  "last_session_note": "Category migration and dual-format releases verified; no native Android testing performed.",
   "deployment": {
     "releases": []
   },
   "last_updated": "2026-12-09",
   "new_effects_round": {
-    "status": "in_progress",
-    "current_phase": "N9 verifying six suites and plugin editions",
+    "status": "done",
+    "current_phase": "complete",
     "queue": [
       {
         "id": "N1",
         "title": "Remove the shakes",
         "status": "done",
-        "notes": "Removed pack, docs, tools, tests, shared pieces; deleted 3 releases + 3 tags (204). Text search finds only BUILD_STATE/FINDINGS (+ exempt SKILL.md)."
+        "notes": "Removed active pack/tooling/releases/tags; no matching release/tag remains. Immutable format skill and archived request retain historical word references."
       },
       {
         "id": "N2",
         "title": "Categories and migration",
         "status": "done",
-        "notes": "8 effects moved unchanged into 4 kfpack packs (distortion, color, masks, stylize); MS_shatter/MS_ripple deleted; validate 0 errors, sim passed locally, 89 unit tests ok, com.motionsalt.fx gone. Blur/Generators packs created with N3/N7. Legacy .kfpack release asset is done in N9."
+        "notes": "Eight surviving effects migrated; legacy IDs preserved in .kfpack. Plugin API 1 requires lowercased effect IDs. Old MS_shatter/MS_ripple replaced; original bundle is rollback-only."
       },
       {
         "id": "N3",
@@ -148,7 +148,7 @@
         "id": "N4",
         "title": "Port Ripple (Wave Distortion and Chaos Blend defaults 0)",
         "status": "done",
-        "notes": "MS_bcc_ripple committed (6b4cdec); defaults Wave Distortion=0, Chaos Blend=0 asserted by tests/test_ports_defaults.py; local sim of distortion pack passed (0 failures)."
+        "notes": "Distortion and Chaos Blend = 0 across Custom defaults and Liquid Pond; those two rendered landscape rows are pixel-identical."
       },
       {
         "id": "N5",
@@ -177,14 +177,22 @@
       {
         "id": "N9",
         "title": "Build and release six packs",
-        "status": "partial",
-        "notes": "Original rollback prerelease verified by SHA-256; 6 current plugin releases queued; prior .kfpack releases left immutable."
+        "status": "done",
+        "notes": "Six current .kfpack suites and six .kfplug editions publicly downloaded, checksum-verified and ZIP-tested; rollback also byte-identical."
       }
     ],
-    "completed": [],
-    "next_steps": [
-      "Verify suite-variants workflow and byte-verify published archives"
+    "completed": [
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
     ],
+    "next_steps": [],
     "decisions": [
       {
         "id": "R1",
@@ -220,37 +228,138 @@
     "known_issues": [
       "Native Android install, rendering speed and export are not covered by the headless simulator.",
       "The CrimsonFX harness was not reattached here; verification used the existing harness-derived port and spec.",
-      "Low JPEG max-state animation is static (legacy shader unchanged)."
+      "Low JPEG max-state animation is static (legacy shader unchanged).",
+      "Legacy serial multipass data flow and expandBounds are modeled or not emulated, respectively; neither was confirmed on-device.",
+      "The request headline calls for eight new effects, but lists only seven distinct ports; no eighth effect was invented."
     ],
     "deployment": {
       "releases": [
         {
-          "tag": "motionsalt-distortion-v1.0.0",
-          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-distortion-v1.0.0"
+          "tag": "motionsalt-blur-and-sharpen-v1.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-blur-and-sharpen-v1.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-blur-and-sharpen-v1.0.0/com.motionsalt.blursharpen-1.0.0.kfpack",
+          "sha256": "817e0d407e2fef493634705be76f7fc5047dd1f8aacca7588b042ec97eb54ec5",
+          "bytes": 5623,
+          "effects": 3
         },
         {
-          "tag": "motionsalt-blur-and-sharpen-v1.0.0",
-          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-blur-and-sharpen-v1.0.0"
+          "tag": "motionsalt-blur-and-sharpen-v2.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-blur-and-sharpen-v2.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-blur-and-sharpen-v2.0.0/motionsalt.blursharpen-2.0.0.kfplug",
+          "sha256": "984c05edd16e7a56cfaa9ed3927688d03f77190ff4afa8580d75e7029a9a67d3",
+          "bytes": 5655,
+          "effects": 3
         },
         {
           "tag": "motionsalt-color-v1.0.0",
-          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-color-v1.0.0"
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-color-v1.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-color-v1.0.0/com.motionsalt.color-1.0.0.kfpack",
+          "sha256": "deabe58a488a7e73a32b5ca41f54904b01efd8d3cf1673148c73c39806b9bc03",
+          "bytes": 6525,
+          "effects": 2
+        },
+        {
+          "tag": "motionsalt-color-v2.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-color-v2.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-color-v2.0.0/motionsalt.color-2.0.0.kfplug",
+          "sha256": "468b01453fa3fb876c649f732861c514eb85825c6ebc2e6247e9419ab74fef38",
+          "bytes": 6512,
+          "effects": 2
+        },
+        {
+          "tag": "motionsalt-distortion-v1.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-distortion-v1.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-distortion-v1.0.0/com.motionsalt.distortion-1.0.0.kfpack",
+          "sha256": "5291118b7d8d6c9e1e7d44e5732facd6aad165f6cb5950e19c025826d47d82b8",
+          "bytes": 18845,
+          "effects": 5
+        },
+        {
+          "tag": "motionsalt-distortion-v2.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-distortion-v2.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-distortion-v2.0.0/motionsalt.distortion-2.0.0.kfplug",
+          "sha256": "2db3ab33c0718ad215caeaf848ec61f039247449ecf1416e7f640a0003c5e99f",
+          "bytes": 19035,
+          "effects": 5
         },
         {
           "tag": "motionsalt-masks-v1.0.0",
-          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-masks-v1.0.0"
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-masks-v1.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-masks-v1.0.0/com.motionsalt.masks-1.0.0.kfpack",
+          "sha256": "9298b474773d6fe083121929713961e8eec95b8ec8f0bc1da03cdcac6f8febc6",
+          "bytes": 2674,
+          "effects": 2
         },
         {
-          "tag": "motionsalt-stylize-v1.0.0",
-          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-stylize-v1.0.0"
+          "tag": "motionsalt-masks-v2.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-masks-v2.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-masks-v2.0.0/motionsalt.masks-2.0.0.kfplug",
+          "sha256": "5eeb509a58bfd891d5ba53c8a00907defa78ef6a1b8efb41cf678797b97527cd",
+          "bytes": 2662,
+          "effects": 2
+        },
+        {
+          "tag": "motionsalt-stylize-suite-v1.1.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-stylize-suite-v1.1.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-stylize-suite-v1.1.0/com.motionsalt.stylize-1.1.0.kfpack",
+          "sha256": "19cccf998811e6b0c19a4a783303518dd2f7be111d75c120133da52675f60b4f",
+          "bytes": 21845,
+          "effects": 2
+        },
+        {
+          "tag": "motionsalt-stylize-v2.1.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-stylize-v2.1.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-stylize-v2.1.0/motionsalt.stylize-2.1.0.kfplug",
+          "sha256": "0df7a60c762f4dbc6b79df241f5d35082d5168458f74902ea29da4401d7a952e",
+          "bytes": 21892,
+          "effects": 2
+        },
+        {
+          "tag": "motionsalt-generators-suite-v1.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-generators-suite-v1.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-generators-suite-v1.0.0/com.motionsalt.generators-1.0.0.kfpack",
+          "sha256": "986b6d2529172e94a7ae87965ff50acecc304088dfd0ac53c35b2c0946aeb4b0",
+          "bytes": 6608,
+          "effects": 1
+        },
+        {
+          "tag": "motionsalt-generators-v1.0.0",
+          "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/motionsalt-generators-v1.0.0",
+          "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/motionsalt-generators-v1.0.0/motionsalt.generators-1.0.0.kfplug",
+          "sha256": "836ea1ecffad6ffbcc4def9dc5481cdf273aceb06b4efd4c361e3a7864953c09",
+          "bytes": 6771,
+          "effects": 1
         }
       ],
       "secrets": [
         "GITHUB_PAT (env GH_TOKEN, never stored)"
       ],
-      "legacy": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/legacy-motion-salt-fx-1.9.2"
+      "legacy": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/legacy-motion-salt-fx-1.9.2",
+      "rollback": {
+        "tag": "legacy-motion-salt-fx-1.9.2",
+        "url": "https://github.com/vjumbo264/keyflaw-plugins/releases/tag/legacy-motion-salt-fx-1.9.2",
+        "asset": "https://github.com/vjumbo264/keyflaw-plugins/releases/download/legacy-motion-salt-fx-1.9.2/legacy-motion-salt-fx-1.9.2.kfpack",
+        "sha256": "d72ad9becf40bcbb46307eea306192a7348ef6cda27d4ba1f1dd82bbfdc8fa7e",
+        "bytes": 26507,
+        "effects": 10
+      },
+      "verification": {
+        "ci_source": 48339094834,
+        "approved_simulation": 48339144054,
+        "ci_variants": 48340391006,
+        "suite_workflow": 48340470808,
+        "plugin_releases": [
+          48339558994,
+          48339656985,
+          48339769490,
+          48339844073,
+          48339925548,
+          48340028190
+        ],
+        "local_unit_tests": 99
+      }
     },
     "last_updated": "2026-12-09",
-    "last_session_note": "Rollback prerelease uploaded; resuming on plugin-format main"
+    "last_session_note": "All nine queue items verified within the headless simulator scope."
   }
 }

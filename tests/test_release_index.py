@@ -1,5 +1,6 @@
 """release-check rules and README index status logic (no GL needed)."""
 import json
+from unittest.mock import patch
 import re
 
 from tests.helpers import PackCase  # noqa: E402  (importing helpers puts tools/ on sys.path)
@@ -114,6 +115,12 @@ class IndexCase(PackCase):
         self.assertRegex(md, r"releases/download/demo-pack-v0\.2\.0/motionsalt\.demo-pack-0\.2\.0\.kfplug")
         self.assertIn("demo-pack-v0.1.0/motionsalt.demo-pack-0.1.0.kfplug", md)
         self.assertIn("unreleased", md)  # source is 0.1.0 but latest tag is 0.2.0 -> flagged
+
+    def test_download_link_uses_historical_asset_format(self):
+        with patch.object(release, "git", side_effect=["", "packs/color-and-light/demo-pack/source/suite.json\n",
+                                                      '{"id":"com.motionsalt.suite","version":"0.1.0"}']):
+            self.assertIn("demo-pack-v0.1.0/com.motionsalt.suite-0.1.0.kfpack",
+                          self.md([("0.1.0", "demo-pack-v0.1.0")]))
 
     def test_not_released_yet(self):
         self.assertIn("not released yet", self.md())

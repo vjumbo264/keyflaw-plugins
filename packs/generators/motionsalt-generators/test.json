@@ -1,0 +1,56 @@
+{
+  "stillTime": 0.5,
+  "layerDuration": 2,
+  "effects": {
+    "ms_infernofx": {
+      "states": {
+        "preset_cinematic": {
+          "amount": 1,
+          "preset": 1
+        },
+        "preset_wild": {
+          "amount": 1,
+          "preset": 2
+        },
+        "preset_blue": {
+          "amount": 1,
+          "preset": 3
+        },
+        "preset_green": {
+          "amount": 1,
+          "preset": 4
+        },
+        "min_active": {
+          "amount": 1,
+          "flameHeight": 20,
+          "turbulence": 0.4,
+          "wind": 0,
+          "distortion": 0,
+          "coreVisibility": 15,
+          "embers": 0,
+          "quality": 1,
+          "speed": 0
+        },
+        "max_active": {
+          "amount": 1,
+          "flameHeight": 100,
+          "turbulence": 2.6,
+          "wind": 2.5,
+          "distortion": 100,
+          "coreVisibility": 100,
+          "embers": 100,
+          "quality": 5,
+          "speed": 3
+        },
+        "no_distortion": {
+          "amount": 1,
+          "distortion": 0
+        }
+      },
+      "animation": {
+        "image": "glyphs",
+        "state": "newInstance"
+      }
+    }
+  }
+}

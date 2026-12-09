@@ -70,6 +70,17 @@ function makeImage(kind, W, H) {
         if (Math.hypot((x - 0.2 * W) / m, (y - 0.3 * H) / m) < 0.06) { r = g = b = 0; }
         if (Math.abs(y - 0.5 * H) < Math.max(1, H * 0.004)) { r = g = b = 1; }
         if (v > 0.92) { r = g = b = u; }
+      } else if (kind === 'glyphs') {
+        // Font-free block glyphs (FX), centred with transparent headroom.
+        const xx = (x + 0.5 - W * 0.5) / m;
+        const yy = (y + 0.5 - H * 0.55) / m;
+        const rect = (x0, x1, y0, y1) => smooth(-1 / m, 1 / m,
+          Math.min(xx - x0, x1 - xx, yy - y0, y1 - yy));
+        const diag = 1 - smooth(0.034, 0.034 + 1 / m,
+          Math.min(Math.abs(xx - 0.17 - yy * 0.72), Math.abs(xx - 0.17 + yy * 0.72)));
+        a = Math.max(rect(-0.27, -0.20, -0.15, 0.15), rect(-0.25, -0.04, -0.15, -0.08),
+          rect(-0.25, -0.08, -0.025, 0.045), diag * rect(0.02, 0.32, -0.15, 0.15));
+        r = g = b = 1;
       } else if (kind === 'transparent') {
         const dx = (x - 0.5 * W) / m, dy = (y - 0.5 * H) / m;
         const d = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
@@ -486,20 +497,24 @@ function main() {
     if (eff.usesTime) {
       try {
         const res = RESOLUTIONS[0];
-        const input = getInput(res, 'opaque');
-        const st = states.find((s) => s.name === 'newInstance') || states.find((s) => s.name === 'max');
+        const anim = ((testCfg.effects || {})[eff.id] || {}).animation || {};
+        const image = anim.image || 'opaque';
+        if (![...ALL_IMAGES, 'glyphs'].includes(image)) throw new Error('unknown animation fixture: ' + image);
+        const input = getInput(res, image);
+        const st = states.find((s) => s.name === (anim.state || 'newInstance')) || (!anim.state && states.find((s) => s.name === 'max'));
+        if (!st) throw new Error('unknown animation state: ' + anim.state);
         const gif = GIFEncoder();
         let firstFrame = null, moved = 0;
         for (let f = 0; f < GIF_FRAMES; f++) {
           const t = (f / GIF_FRAMES) * layerDuration;
           const fdata = renderPipeline(engine, eff, st.values, input.tex, res.w, res.h, res.w, res.h, t, true, layerDuration);
           const fa = analyzeFloat(flipRows(fdata, res.w, res.h), res.w, res.h);
-          if (fa.nonFinite > 0) failures.push({ rule: 'nan-inf', effect: eff.id, state: st.name, image: 'opaque', resolution: res.name, message: `animation frame t=${t.toFixed(2)}s has ${fa.nonFinite} non-finite pixel(s)` });
+          if (fa.nonFinite > 0) failures.push({ rule: 'nan-inf', effect: eff.id, state: st.name, image, resolution: res.name, message: `animation frame t=${t.toFixed(2)}s has ${fa.nonFinite} non-finite pixel(s)` });
           const bdata = renderPipeline(engine, eff, st.values, input.tex, res.w, res.h, res.w, res.h, t, false, layerDuration);
           const disp = toDisplay(flipRows(bdata, res.w, res.h), res.w, res.h);
           er.renders += 2;
           if (!firstFrame) firstFrame = disp.data;
-          else { let d = 0; for (let i = 0; i < disp.data.length; i += 16) d += Math.abs(disp.data[i] - firstFrame[i]); moved += d; }
+          else { let d = 0; for (let i = 0; i < disp.data.length; i += 16) for (let c = 0; c < 3; c++) d += Math.abs(disp.data[i + c] - firstFrame[i + c]); moved += d; }
           const pal = quantize(disp.data, 256);
           gif.writeFrame(applyPalette(disp.data, pal), disp.w, disp.h, { palette: pal, delay: Math.round(layerDuration / GIF_FRAMES * 1000) });
         }

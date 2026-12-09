@@ -40,5 +40,29 @@ class RippleDefaults(unittest.TestCase):
             self.assertEqual(self.P["lightColor" + ch]["default"], 1)
 
 
+
+
+class InfernoDefaults(unittest.TestCase):
+    ROOT = ROOT / 'packs/generators/motionsalt-generators'
+    EFFECT = json.loads((ROOT / 'source/effects/ms_infernofx/effect.json').read_text())
+
+    def test_harness_controls_and_preset_choices(self):
+        ps = {p['id']: p for p in self.EFFECT['params']}
+        for key, expected in dict(flameHeight=(20,100,55), turbulence=(0.4,2.6,1.45),
+                                  wind=(0,2.5,1.2), distortion=(0,100,45), coreVisibility=(15,100,85),
+                                  embers=(0,100,45), quality=(1,5,3)).items():
+            self.assertEqual(tuple(ps[key][k] for k in ('min','max','default')), expected, key)
+        self.assertEqual(ps['preset']['options'], ['Custom','Cinematic Fire','Wild Raging','Blue Plasma','Hellfire Green'])
+        self.assertEqual(ps['palette']['options'], ['Natural Fire','Blue Plasma','Emerald Hellfire'])
+
+    def test_inactive_path_and_bounded_pass_sizes(self):
+        self.assertEqual(self.EFFECT['params'][0]['default'], 0)
+        self.assertEqual(self.EFFECT['newInstanceValues']['amount'], 1)
+        passes = self.EFFECT['passes']
+        self.assertEqual([p['scale'] for p in passes], [0.5, 0.25, 0.25, 1])
+        self.assertTrue(all(p['requiredParam'] == 'amount' for p in passes[:3]))
+        self.assertEqual(passes[-1]['prevPass'], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

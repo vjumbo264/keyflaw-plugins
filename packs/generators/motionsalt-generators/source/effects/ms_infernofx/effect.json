@@ -1,0 +1,173 @@
+{
+  "id": "ms_infernofx",
+  "name": "InfernoFX",
+  "category": "Generator",
+  "params": [
+    {
+      "id": "amount",
+      "label": "Amount",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "group": "Effect",
+      "decimals": 2,
+      "displayScale": 100
+    },
+    {
+      "id": "preset",
+      "label": "Preset (Custom = use sliders)",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Custom",
+        "Cinematic Fire",
+        "Wild Raging",
+        "Blue Plasma",
+        "Hellfire Green"
+      ],
+      "group": "Effect"
+    },
+    {
+      "id": "flameHeight",
+      "label": "Flame Height",
+      "type": "scalar",
+      "default": 55,
+      "min": 20,
+      "max": 100,
+      "group": "Flame",
+      "decimals": 0
+    },
+    {
+      "id": "turbulence",
+      "label": "Turbulence",
+      "type": "scalar",
+      "default": 1.45,
+      "min": 0.4,
+      "max": 2.6,
+      "group": "Flame",
+      "decimals": 2
+    },
+    {
+      "id": "wind",
+      "label": "Wind",
+      "type": "scalar",
+      "default": 1.2,
+      "min": 0,
+      "max": 2.5,
+      "group": "Flame",
+      "decimals": 2
+    },
+    {
+      "id": "distortion",
+      "label": "Distortion",
+      "type": "scalar",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "group": "Flame",
+      "decimals": 0
+    },
+    {
+      "id": "coreVisibility",
+      "label": "Core Visibility",
+      "type": "scalar",
+      "default": 85,
+      "min": 15,
+      "max": 100,
+      "group": "Flame",
+      "decimals": 0
+    },
+    {
+      "id": "embers",
+      "label": "Embers",
+      "type": "scalar",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "group": "Flame",
+      "decimals": 0
+    },
+    {
+      "id": "palette",
+      "label": "Palette",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Natural Fire",
+        "Blue Plasma",
+        "Emerald Hellfire"
+      ],
+      "group": "Flame"
+    },
+    {
+      "id": "quality",
+      "label": "Quality",
+      "type": "scalar",
+      "default": 3,
+      "min": 1,
+      "max": 5,
+      "group": "Performance",
+      "decimals": 0
+    },
+    {
+      "id": "speed",
+      "label": "Animation Speed",
+      "type": "scalar",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "group": "Animation",
+      "decimals": 2
+    },
+    {
+      "id": "seed",
+      "label": "Seed",
+      "type": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "group": "Animation",
+      "decimals": 2
+    },
+    {
+      "id": "flipY",
+      "label": "Flip Vertical",
+      "type": "bool",
+      "default": 0,
+      "group": "Orientation"
+    }
+  ],
+  "passes": [
+    {
+      "shader": "pass0.frag",
+      "scale": 0.5,
+      "requiredParam": "amount",
+      "requiredMinimum": 1e-05
+    },
+    {
+      "shader": "pass1.frag",
+      "scale": 0.25,
+      "requiredParam": "amount",
+      "requiredMinimum": 1e-05
+    },
+    {
+      "shader": "pass2.frag",
+      "scale": 0.25,
+      "requiredParam": "amount",
+      "requiredMinimum": 1e-05
+    },
+    {
+      "shader": "pass3.frag",
+      "scale": 1,
+      "prevPass": 0
+    }
+  ],
+  "newInstanceValues": {
+    "amount": 1
+  },
+  "thumbnailValues": {
+    "amount": 1
+  },
+  "thumbnailStyle": "full"
+}

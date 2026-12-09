@@ -1,0 +1,12 @@
+{
+  "name": "MOTIONSALT Generators",
+  "category": "generators",
+  "version": "1.0.0",
+  "effects": [
+    "ms_infernofx"
+  ],
+  "formats": [
+    "kfplug"
+  ],
+  "status": "needs simulation"
+}

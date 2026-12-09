@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "api": 1,
+  "id": "motionsalt.generators",
+  "name": "MOTIONSALT Generators",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "author": "MOTIONSALT",
+  "description": "InfernoFX: animated flames, smoke glow and ember sparks from layer alpha.",
+  "license": "All rights reserved",
+  "effects": [
+    "ms_infernofx"
+  ]
+}

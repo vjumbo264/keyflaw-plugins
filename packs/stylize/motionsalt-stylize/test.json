@@ -32,6 +32,10 @@
           "lightAngle": -120,
           "gloss": 3.0
         }
+      },
+      "animation": {
+        "image": "glyphs",
+        "state": "default"
       }
     }
   }

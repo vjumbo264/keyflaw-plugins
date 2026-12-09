@@ -33,3 +33,6 @@ regress against an approved render**. It does **not** prove an effect works or l
 - `blank-output`: output max alpha == 0 or max colour == 0 in the 8-bit render. A legitimately blank state (e.g. brightness at minimum) must be listed in `allowBlank`.
 - `reference-mismatch`: contact sheet vs approved sheet; also fires when the sheet size changes (a state/param was added) - re-approve after reviewing.
 - Premultiplied check, animation-static check and pass-setting notes are warnings only.
+
+### InfernoFX
+The simulator checks strict GLSL ES rendering, premultiplied alpha, extrema, snapshots and animation, not the exact Canvas advection history or performance on Android. Inferno uses a fixed streamline reach with procedural turbulence, separable blur, and short seeded spark trajectories rather than a persistent heat grid and particle list. No plugin API 1 effect expands the layer's render bounds; use a full-frame transparent layer or padding.

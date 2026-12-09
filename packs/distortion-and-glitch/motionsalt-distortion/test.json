@@ -61,6 +61,10 @@
           "depthShading": 100,
           "speed": -2
         }
+      },
+      "animation": {
+        "image": "opaque",
+        "state": "default"
       }
     },
     "ms_shatter_3d": {
@@ -169,7 +173,26 @@
           "pattern": 4,
           "autoPlay": 0,
           "frame": 12
+        },
+        "side_layer": {
+          "sideSource": 1,
+          "frame": 12,
+          "autoPlay": 0,
+          "extrusion": 0.8
+        },
+        "side_custom": {
+          "sideSource": 0,
+          "sideColorR": 0.1,
+          "sideColorG": 0.9,
+          "sideColorB": 0.8,
+          "frame": 12,
+          "autoPlay": 0,
+          "extrusion": 0.8
         }
+      },
+      "animation": {
+        "image": "transparent",
+        "state": "default"
       }
     }
   }

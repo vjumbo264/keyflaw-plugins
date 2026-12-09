@@ -106,3 +106,8 @@ Append-only log of discoveries, failures (exact errors) and decisions. Newest at
 - Blur and Generators pack folders are created when their first effect exists (empty kfpack fails validation).
 - Local simulator works in this sandbox: xvfb-run + `npm ci` in tools/sim; 1 s per pack. Use `python3 tools/kf.py sim <pack> --out /tmp/x`.
 - N3 (Clarity/Structure/Unsharp): both Clarity copies identical. Harness GLSL = 32-tap golden-angle bilateral (fine 4.5 px, coarse 32 px) + separable Gaussian + AE composite. Ported single pass in kfpack. Lint lessons: `pow(max(vec3,..))` is not recognised, write scalar `pow(max(c.r,0.0),p)`; `sqrt(max(x,0.0))` needed even for `fi/32.0`; radii 4.5/1080 and 32/1080 written as height fractions to avoid the res-literal rule. First sim at 24 taps showed a dotted pattern on the Clarity max state, raised to the harness's 32.
+
+## 2026-12-09 new_effects_round, session 2
+- Intent/result: resumed; BUILD_STATE said N4 pending although N4 (6b4cdec) and N5 (0eebf66) were committed. Re-verified: 93 unit tests ok, validate 0 errors, local sim distortion (1044 renders) and blur (180 renders) pass. State corrected.
+- BLOCKER for N6/N7: the only upload this session was the prompt .md. The CrimsonFX and InfernoFX HTML harnesses are not in the sandbox, repo or git history. Their maths, defaults and the Inferno palette LUT exist only there, so no port was written (a guess would consume the immutable 1.0.0 tag). Resume by re-attaching both files.
+- Plan: release the four packs that are complete (distortion, blur-and-sharpen, color, masks); stylize 1.0.0 with Low JPEG only, Crimson in 1.1.0; generators when Inferno exists.

@@ -117,14 +117,14 @@
   "next_steps": [
     "Later: emulator run of the real app."
   ],
-  "last_session_note": "2026-12-09: new_effects_round started. N1 removed the earlier motion-effects pack, its docs/tooling and its three releases/tags (owner request).",
+  "last_session_note": "session 2: N4/N5 verified, N6/N7 blocked on missing HTML inputs",
   "deployment": {
     "releases": []
   },
   "last_updated": "2026-12-09",
   "new_effects_round": {
     "status": "in_progress",
-    "current_phase": "N4",
+    "current_phase": "N8/N9 for packs that do not need N6/N7",
     "queue": [
       {
         "id": "N1",
@@ -147,26 +147,26 @@
       {
         "id": "N4",
         "title": "Port Ripple (Wave Distortion and Chaos Blend defaults 0)",
-        "status": "pending",
-        "notes": ""
+        "status": "done",
+        "notes": "MS_bcc_ripple committed (6b4cdec); defaults Wave Distortion=0, Chaos Blend=0 asserted by tests/test_ports_defaults.py; local sim of distortion pack passed (0 failures)."
       },
       {
         "id": "N5",
         "title": "Port Shatter",
-        "status": "pending",
-        "notes": ""
+        "status": "done",
+        "notes": "MS_shatter_3d committed (0eebf66); spec docs/ports/shatter.md; local sim passed, 1 warning (max state has speed 0, so no animation) logged."
       },
       {
         "id": "N6",
         "title": "Port CrimsonFX",
-        "status": "pending",
-        "notes": ""
+        "status": "blocked",
+        "notes": "BLOCKED: CrimsonFX HTML not available in this session (only the prompt .md was uploaded; not in repo or history)."
       },
       {
         "id": "N7",
         "title": "Port InfernoFX",
-        "status": "pending",
-        "notes": ""
+        "status": "blocked",
+        "notes": "BLOCKED: InfernoFX HTML not available in this session (palette LUT and flame maths live only in that file)."
       },
       {
         "id": "N8",
@@ -182,7 +182,9 @@
       }
     ],
     "completed": [],
-    "next_steps": [],
+    "next_steps": [
+      "Re-attach CrimsonFX and InfernoFX HTML, then N6, N7, release stylize 1.1.0 and generators 1.0.0"
+    ],
     "decisions": [
       {
         "id": "R1",
@@ -198,9 +200,16 @@
         "id": "R3",
         "decision": "Unsharp Mask is one pass with a 7x7 strided jittered Gaussian instead of separable multi-pass",
         "reason": "kfpack later passes cannot read the original clip; avoids unverified data flow; constant 49 taps for phones"
+      },
+      {
+        "id": "R4",
+        "decision": "Did not invent Crimson/Inferno from the prompt text alone",
+        "reason": "Palette LUT, drip and flame maths exist only in the missing HTML files; a guess would burn the immutable 1.0.0 release. Stylize ships 1.0.0 with Low JPEG, Crimson follows as 1.1.0; Generators ships when Inferno exists."
       }
     ],
-    "known_issues": [],
+    "known_issues": [
+      "Resume N6/N7 when Crimson/Inferno HTML files are re-attached."
+    ],
     "deployment": {
       "releases": [],
       "secrets": [
